@@ -568,3 +568,27 @@ body.is-welcome, body.is-welcome .shell { background: var(--neon); }
 .item { gap: 12px; }
 .fineprint { font-size: .78rem; color: var(--muted); margin-top: 18px; }
 .welcome-foot a { color: inherit; text-decoration: none; }
+
+/* ---------- Accueil « affiche » ---------- */
+.home { padding: 0 0 calc(var(--safe-b) + 16px); }
+.home .hero {
+  background: #0A0A0A;
+  height: min(48dvh, 104vw, 460px);
+  padding-top: var(--safe-t);
+  display: flex; align-items: flex-end; justify-content: center;
+  overflow: hidden;
+}
+.home .hero svg { height: 92%; width: auto; max-width: 100%; }
+.home .welcome-body { margin-top: 0; padding: 30px 28px 0; display: flex; flex-direction: column; flex: 1; }
+.home .display { margin-top: 0; font-size: clamp(3.2rem, 16vw, 4.4rem); line-height: .92; }
+.home .lead { margin-top: 16px; font-size: .95rem; color: var(--ink-2); }
+.home .welcome-actions { margin-top: auto; padding-top: 28px; }
+@media (max-width: 360px) {
+  .home .welcome-body { padding: 22px 22px 0; }
+  .home .display { font-size: 2.9rem; }
+}
+@media (max-height: 640px) {
+  .home .hero { height: 40dvh; }
+  .home .welcome-body { padding-top: 20px; }
+  .home .welcome-actions { padding-top: 16px; margin-top: 12px; }
+}
