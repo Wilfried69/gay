@@ -31,12 +31,12 @@ public/
   assets/css/app.css     toute la charte : couleurs, typographie, composants
   assets/js/common.js    stockage, photos (redimension + suppression GPS), feuilles, toasts
   assets/js/*.js         un fichier par page + icônes + contenus
-  assets/fonts/          Fraunces + Inter, hébergées sur le serveur (aucun appel à Google)
+  assets/fonts/          Instrument Serif + Instrument Sans, hébergées sur le serveur (aucun appel à Google)
 ```
 
 ## Charte
 
-- Typographies : **Fraunces** (titres, italiques dorés) et **Inter** (texte).
+- Typographies : **Instrument Serif** (titres, italiques dorés) et **Instrument Sans** (texte).
 - Couleurs : ivoire et encre en clair, noir chaud en sombre, accent bronze / or. Toutes définies en variables dans `app.css` (`:root`).
 - Mode clair / sombre automatique, ou forcé depuis le profil.
 
