@@ -37,7 +37,7 @@ function commons() {
   const intention = INTENTIONS.find((i) => i.id === m.intention)?.label;
   const checks = [
     ['intention', 'Recherche', same('intention') && intention],
-    ['couple', 'Le couple', same('couple') && m.couple],
+    ['couple', 'La relation', same('couple') && m.couple],
     ['position', 'Positions', positionsMatch() && 'Compatibles'],
     ['visibility', 'Visibilité', same('visibility') && m.visibility],
     ['children', 'Enfants', same('children') && m.children],
@@ -111,7 +111,7 @@ function render() {
 
         <dl class="facts">${[
           ['intention', 'Recherche', intention?.label],
-          ['couple', 'Le couple pour moi', m.couple],
+          ['couple', 'La relation pour moi', m.couple],
           ['position', 'Position', m.position],
           ['visibility', 'Visibilité', m.visibility],
           ['job', 'Métier', m.job],

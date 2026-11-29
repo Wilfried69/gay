@@ -225,7 +225,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   $('#next').addEventListener('click', () => go(1));
 
   // Points en commun (avec un profil d'exemple : le visiteur)
-  const SHARED = [['Recherche', 'Relation'], ['Le couple', 'Ouvert'], ['Positions', 'Compatibles'], ['Langues', 'Français'], ['Intérêts', 'Cuisine · Voyages'], ['Ville', 'Lyon']];
+  const SHARED = [['Recherche', 'Relation'], ['La relation', 'Ouvert'], ['Positions', 'Compatibles'], ['Langues', 'Français'], ['Intérêts', 'Cuisine · Voyages'], ['Ville', 'Lyon']];
   const TOTAL = 8;
   $('#gauge').innerHTML = Array.from({ length: TOTAL }, (_, i) => `<i class="${i < SHARED.length ? 'on' : ''}"></i>`).join('');
   $('#c-count').textContent = SHARED.length;
@@ -239,7 +239,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   // Infos (carré jaune = en commun)
   const FACTS = [
-    ['Recherche', 'Relation', 1], ['Le couple pour moi', 'Ouvert', 1], ['Position', 'Actif', 1], ['Visibilité', 'Out', 0],
+    ['Recherche', 'Relation', 1], ['La relation pour moi', 'Ouvert', 1], ['Position', 'Actif', 1], ['Visibilité', 'Out', 0],
     ['Métier', 'Architecte d’intérieur', 0], ['Signe astro', 'Bélier', 0], ['Taille', '1,80 m', 0], ['Poids', '75 kg', 0],
     ['Langues', 'Français, anglais', 1], ['Enfants', 'Un jour, peut-être', 0],
   ];
