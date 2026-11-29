@@ -65,6 +65,18 @@ function render() {
       <h1 class="title">${greeting()}, <em>${esc(u.firstName)}</em>.</h1>
     </header>
 
+    ${state.settings.guideDone ? '' : `
+      <section class="guide" aria-label="Comment ça marche">
+        <p class="eyebrow">Comment ça marche</p>
+        <ol class="guide-steps">
+          <li><b>Intéressé</b><span>Il est prévenu si c’est réciproque. Répondez à sa question au passage.</span></li>
+          <li><b>Clin d’œil</b><span>Un geste léger : « Vous m’intriguez ». 10 par jour.</span></li>
+          <li><b>Passer</b><span>Le profil ne vous sera plus proposé.</span></li>
+          <li><b>C’est réciproque</b><span>La conversation s’ouvre. Quand le courant passe, proposez un verre.</span></li>
+        </ol>
+        <button class="btn btn-ghost btn-block" type="button" data-guide-done>J’ai compris</button>
+      </section>`}
+
     ${verified ? '' : `
       <div class="notice">
         ${ICON.clock}
@@ -130,6 +142,7 @@ function winksBlock() {
 }
 
 app.addEventListener('click', (e) => {
+  if (e.target.closest('[data-guide-done]')) { state.settings.guideDone = true; save(state); render(); return; }
   const id = e.target.closest('[data-wink-back]')?.dataset.winkBack;
   if (!id) return;
   const r = sendWink(state, id);

@@ -1,4 +1,4 @@
-import { $, load, applySettings, registerSW, toast } from './common.js';
+import { $, load, applySettings, registerSW } from './common.js';
 
 const state = load();
 applySettings(state.settings);
@@ -10,10 +10,4 @@ if (state.user) {
   cta.querySelector('span').textContent = 'Continuer';
   cta.href = 'app.html';
   $('#login').hidden = true;
-} else {
-  // Pas encore de connexion réelle : elle arrivera avec l'API PHP (lien envoyé par email).
-  $('#login').addEventListener('click', (e) => {
-    e.preventDefault();
-    toast('Bientôt disponible');
-  });
 }

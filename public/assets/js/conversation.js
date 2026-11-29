@@ -1,6 +1,6 @@
 import { $, esc, load, save, applySettings, registerSW, toast, openSheet } from './common.js';
 import { ICON, ARROW, SILHOUETTE } from './icons.js';
-import { MEMBERS, COFFEE_SLOTS, DEMO_REPLIES } from './data.js';
+import { MEMBERS, COFFEE_SLOTS, DEMO_REPLIES, REPORT_REASONS } from './data.js';
 
 const state = load();
 applySettings(state.settings);
@@ -43,6 +43,7 @@ function render() {
           <span><strong>${esc(m.firstName)} ${m.verified ? `<span class="verified">${ICON.verified}</span>` : ''}</strong><small>${esc(m.city)} ${esc(m.district || '')}</small></span>
         </a>
         <button class="icon-btn" type="button" data-act="coffee" aria-label="Proposer un verre" ${coffeePending() || coffeeAccepted() ? 'disabled' : ''}>${CUP}</button>
+        <button class="icon-btn" type="button" data-act="more" aria-label="Signaler ou bloquer">${ICON.more}</button>
       </header>
 
       <div class="chat-body" id="body">
@@ -152,8 +153,45 @@ function openCoffee() {
   msg.focus();
 }
 
+/* ---------- Signaler / Bloquer ---------- */
+function block() {
+  state.blocked = [...new Set([...(state.blocked || []), id])];
+  delete state.chats[id];
+  save(state);
+  toast(`${m.firstName} est bloqué`);
+  setTimeout(() => (location.href = 'messages.html'), 1100);
+}
+function openSafety() {
+  const { sheet, close } = openSheet(`
+    <h2 class="h2">${esc(m.firstName)}</h2>
+    <p class="muted small">Il ne sera pas prévenu.</p>
+    <div class="actions">
+      <button class="btn btn-ghost btn-block" type="button" id="s-report">Signaler</button>
+      <button class="btn btn-ghost btn-block" type="button" id="s-block">Bloquer</button>
+      <button class="btn btn-link btn-block" type="button" data-close>Annuler</button>
+    </div>`);
+  $('#s-block', sheet).addEventListener('click', () => { close(); block(); });
+  $('#s-report', sheet).addEventListener('click', () => {
+    close();
+    const r = openSheet(`
+      <h2 class="h2">Signaler ${esc(m.firstName)}</h2>
+      <fieldset class="choices" style="border:0;padding:0;margin:16px 0 0">
+        <legend class="sr-only">Motif</legend>
+        ${REPORT_REASONS.map((x, i) => `<label class="choice"><input type="radio" name="reason" value="${i}"><span class="dot"></span><span>${esc(x)}</span></label>`).join('')}
+      </fieldset>
+      <div class="actions">
+        <button class="btn btn-primary btn-block" type="button" id="send" disabled><span>Signaler et bloquer</span>${ARROW}</button>
+        <button class="btn btn-link btn-block" type="button" data-close>Annuler</button>
+      </div>`);
+    r.sheet.addEventListener('change', () => { $('#send', r.sheet).disabled = false; });
+    // Plus tard : envoi à la modération avec les derniers messages de la conversation.
+    $('#send', r.sheet).addEventListener('click', () => { r.close(); toast('Merci. Notre équipe vérifie sous 24 h'); block(); });
+  });
+}
+
 app.addEventListener('click', (e) => {
   if (e.target.closest('[data-act=coffee]')) openCoffee();
+  if (e.target.closest('[data-act=more]')) openSafety();
 });
 
 render();

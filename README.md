@@ -23,7 +23,9 @@ Pour tester sur ton téléphone : sois sur le même Wi-Fi, lance `php -S 0.0.0.0
 | Messages | `public/messages.html` | Toutes les conversations ouvertes |
 | Mon profil | `public/profil.html` | Point d'entrée simple : photo, statut, jauge « Fiche complétée », Éditer ma fiche profil, Gérer mon compte |
 | Éditer ma fiche | `public/editer.html` | Photos (principale, ajout, retrait), infos, recherche, présentation, intérêts, ma question et réponses reçues, voix ; une ligne par information, un panneau pour la modifier |
-| Mon compte | `public/compte.html` | Mode discret, pause, déconnexion, suppression |
+| Mon compte | `public/compte.html` | Email, confidentialité, notifications, comptes bloqués, conseils de sécurité, téléchargement des données, déconnexion, suppression |
+| Connexion | `public/connexion.html` | Sans mot de passe : lien envoyé par email |
+| Conditions / Confidentialité | `public/conditions.html`, `public/confidentialite.html` | Textes courts et clairs (version de travail, à faire relire par un juriste) |
 | Profil d'un membre | `public/membre.html?id=maxime` | Ce que l'on voit d'un autre membre : photos, intention, questions, infos, boutons Passer / Intéressé, signaler ou bloquer (démo : Maxime, 29 ans) |
 | Conversation | `public/conversation.html?id=maxime` | Ouverte quand l'intérêt est réciproque. Le verre se propose ici : une phrase + lieu + créneau. Liens et numéros refusés tant qu'un verre n'est pas accepté |
 
