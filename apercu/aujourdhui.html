@@ -147,7 +147,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   const DAY = [
     { name: 'Maxime', age: 29, place: 'Lyon 4e', near: 'Proche', n: 6, noticed: true, colors: ['#2B2622', '#7A6A5C'], href: MAXIME },
     { name: 'Hugo', age: 27, place: 'Lyon 4e', near: 'Proche', n: 6, colors: ['#2E2A35', '#7F7890'] },
-    { name: 'Romain', age: 33, place: 'Lyon 1er', near: 'Arrondissement voisin', n: 6, colors: ['#2A2421', '#80695A'] },
+    { name: 'Romain', age: 33, place: 'Lyon 1er', near: 'Voisins', n: 6, colors: ['#2A2421', '#80695A'] },
   ];
   $('#day').innerHTML = DAY.map((m) => `
     <a class="card" href="${m.href || '#'}" ${m.href ? 'target="_blank" rel="noopener"' : 'data-demo'}>

@@ -918,3 +918,19 @@ body:has(.tabbar) #app { padding-bottom: calc(var(--safe-b) + 92px); }
   .near-id .noticed { font-size: .46rem; letter-spacing: .06em; }
   .near-name { font-size: 1.2rem; }
 }
+
+/* ---------- Proches : un profil par ligne ---------- */
+.near-list { display: grid; gap: 10px; }
+.near-row { display: flex; gap: 14px; padding: 10px; background: var(--surface); border: 1px solid var(--line); transition: opacity .25s, transform .25s; }
+.near-row.leaving { opacity: 0; transform: translateX(-16px); }
+.near-thumb { position: relative; display: block; flex: none; width: 96px; aspect-ratio: 3/4; overflow: hidden; }
+.near-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.near-info .near-name { display: flex; align-items: center; gap: 6px; font: 400 1.5rem/1.05 var(--serif); color: var(--ink); text-decoration: none; }
+.near-info .near-place { font-size: .82rem; color: var(--muted); }
+.near-meta { font-size: .78rem; color: var(--ink-2); }
+.near-meta em { font: italic 400 1.15rem/1 var(--serif); color: var(--neon); margin-right: 2px; }
+.near-meta b { font-weight: 600; color: var(--neon); }
+.near-info .near-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border-top: 0; }
+.near-info .near-btn { min-height: 40px; border: 1px solid var(--line); }
+.near-info .near-btn.like { border-color: var(--neon); }
+.near-info .near-sent { min-height: 40px; }

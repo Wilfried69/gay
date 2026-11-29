@@ -16,7 +16,7 @@ const me = { ...DEMO_ME, ...(state.user || {}) };
 const place = (m) => `${m.city}${m.district ? ` ${m.district}` : ''}`;
 const GROUPS = [
   [0, 'Proche'],
-  [1, 'Arrondissements voisins'],
+  [1, 'Voisins'],
   [2, 'Ailleurs'],
 ];
 
@@ -32,22 +32,20 @@ function list() {
 
 function card({ m, n, liked }) {
   const [a, b] = m.photos[0];
+  const href = `membre.html?id=${encodeURIComponent(m.id)}`;
   return `
-    <article class="near-card" data-id="${esc(m.id)}">
-      <a class="near-photo" href="membre.html?id=${encodeURIComponent(m.id)}" aria-label="Voir le profil de ${esc(m.firstName)}">
-        <span class="portrait" style="--a:${a};--b:${b}">${SILHOUETTE}</span>
-        <span class="near-common"><em>${n}</em> en commun</span>
-        <span class="near-id">
-          ${m.likedYou ? '<span class="noticed">Il vous a remarqué</span>' : ''}
-          <span class="near-name">${esc(m.firstName)} <span class="age">${m.age}</span>${m.verified ? `<span class="verified">${ICON.verified}</span>` : ''}</span>
-          <span class="near-place">${esc(place(m))}</span>
-        </span>
-      </a>
-      <div class="near-actions">
-        ${liked
-          ? '<span class="near-sent">Intérêt envoyé</span>'
-          : `<button class="near-btn" type="button" data-pass="${esc(m.id)}" aria-label="Passer ${esc(m.firstName)}">${ICON.x}<span>Passer</span></button>
-             <a class="near-btn like" href="membre.html?id=${encodeURIComponent(m.id)}&act=like">Intéressé</a>`}
+    <article class="near-row" data-id="${esc(m.id)}">
+      <a class="near-thumb portrait" href="${href}" style="--a:${a};--b:${b}" aria-label="Voir le profil de ${esc(m.firstName)}">${SILHOUETTE}</a>
+      <div class="near-info">
+        <a class="near-name" href="${href}">${esc(m.firstName)} <span class="age">${m.age}</span>${m.verified ? `<span class="verified">${ICON.verified}</span>` : ''}</a>
+        <span class="near-place">${esc(place(m))}</span>
+        <span class="near-meta"><em>${n}</em> en commun${m.likedYou ? ' · <b>Il vous a remarqué</b>' : ''}</span>
+        <div class="near-actions">
+          ${liked
+            ? '<span class="near-sent">Intérêt envoyé</span>'
+            : `<button class="near-btn" type="button" data-pass="${esc(m.id)}" aria-label="Passer ${esc(m.firstName)}">Passer</button>
+               <a class="near-btn like" href="${href}&act=like">Intéressé</a>`}
+        </div>
       </div>
     </article>`;
 }
@@ -65,7 +63,7 @@ function render() {
     ${groups.length ? groups.map(([label, g]) => `
       <section class="near-group">
         <p class="eyebrow">${esc(label)} · ${g.length}</p>
-        <div class="near-grid">${g.map(card).join('')}</div>
+        <div class="near-list">${g.map(card).join('')}</div>
       </section>`).join('')
       : `<div class="empty">
            <p class="eyebrow">Vous avez tout vu</p>
@@ -79,7 +77,7 @@ function render() {
 app.addEventListener('click', (e) => {
   const id = e.target.closest('[data-pass]')?.dataset.pass;
   if (!id) return;
-  const el = app.querySelector(`.near-card[data-id="${CSS.escape(id)}"]`);
+  const el = app.querySelector(`.near-row[data-id="${CSS.escape(id)}"]`);
   state.passed = [...new Set([...(state.passed || []), id])];
   save(state);
   toast(`${MEMBERS[id]?.firstName || 'Profil'} passé`);
