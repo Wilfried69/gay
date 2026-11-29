@@ -404,9 +404,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       { k: 'visibility', l: 'Visibilité', t: 'choice', o: ['Out', 'Out auprès des proches', 'Discret'], opt: 1, priv: 1 },
     ]],
     ['Ma présentation', [
-      { k: 'prompt', l: 'Question de présentation', t: 'text' },
       { k: 'interests', l: 'Intérêts', t: 'multi', o: ['Cuisine', 'Voyages', 'Cinéma', 'Lecture', 'Musique', 'Sport', 'Randonnée', 'Art', 'Vin', 'Photo'], max: 5 },
-      { k: 'question', l: 'Ma question', t: 'text', q: 1 },
+      { k: 'question', l: 'Posez une question aux candidats', t: 'text', q: 1 },
     ]],
   ];
   const FIELDS = SECTIONS.flatMap(([, f]) => f);

@@ -1,5 +1,5 @@
 // Champs de la fiche profil : définition commune à « Mon profil » (jauge) et à l'éditeur.
-import { INTENTIONS, PROMPTS, INTERESTS, POSITIONS, VISIBILITY, COUPLE, ZODIAC, LANGUAGES, PLACES } from './data.js';
+import { INTENTIONS, INTERESTS, POSITIONS, VISIBILITY, COUPLE, ZODIAC, LANGUAGES, PLACES } from './data.js';
 
 export const placeLabel = (u) => (u.city ? `${u.city}${u.district ? ` ${u.district}` : ''}` : '');
 
@@ -20,9 +20,8 @@ export const SECTIONS = [
     { key: 'visibility', label: 'Visibilité', type: 'choice', options: VISIBILITY, optional: true, private: true },
   ] },
   { title: 'Ma présentation', fields: [
-    { key: 'prompt', label: 'Question de présentation', type: 'prompt', options: PROMPTS, get: (u) => u.answer ? `${u.prompt} : ${u.answer}` : '' },
     { key: 'interests', label: 'Intérêts', type: 'multi', options: INTERESTS, maxPick: 5 },
-    { key: 'question', label: 'Ma question', type: 'question', hint: 'Seules les personnes qui montrent leur intérêt pourront y répondre.' },
+    { key: 'question', label: 'Posez une question aux candidats', type: 'question', hint: 'Seules les personnes qui montrent leur intérêt pourront y répondre.' },
   ] },
 ];
 
