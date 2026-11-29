@@ -83,12 +83,37 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .conv-side time { font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .dot { width: 8px; height: 8px; background: var(--neon); }
 
+/* Bouton contour */
+.btn-outline { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 14px; border: 1px solid var(--line); font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; }
+
+/* Vue Voisins : un profil par ligne */
+.intro { margin: 0; font-size: .85rem; color: var(--muted); }
+.group { margin-bottom: 28px; }
+.group .eyebrow { margin-bottom: 12px; }
+.list { display: grid; gap: 10px; }
+.line { display: flex; gap: 14px; padding: 10px; background: var(--surface); border: 1px solid var(--line); transition: opacity .25s, transform .25s; }
+.line.leaving { opacity: 0; transform: translateX(-16px); }
+.line .photo { position: relative; flex: none; width: 96px; aspect-ratio: 3/4; }
+.info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.info .nm { display: flex; align-items: center; gap: 6px; font: 400 1.5rem/1.05 var(--serif); text-decoration: none; }
+.info .nm .age { opacity: .75; }
+.info .nm svg { width: 16px; height: 16px; flex: none; }
+.info .pl { font-size: .82rem; color: var(--muted); }
+.info .meta { font-size: .78rem; color: var(--ink-2); }
+.info .meta em { font: italic 400 1.15rem/1 var(--serif); color: var(--neon); margin-right: 2px; }
+.info .meta b { font-weight: 600; color: var(--neon); }
+.acts { margin-top: auto; padding-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.act { display: grid; place-items: center; min-height: 40px; border: 1px solid var(--line); font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.act.like { background: var(--neon); border-color: var(--neon); color: #0A0A0A; }
+.sent { grid-column: span 2; display: grid; place-items: center; min-height: 40px; font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--neon); }
+@media (max-width: 360px) { .act { font-size: .56rem; letter-spacing: .06em; } }
+
 /* Barre d'onglets */
-.tabbar { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line); }
-.tab { position: relative; text-decoration: none; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 62px; color: var(--muted); font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.tabbar { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line); }
+.tab { position: relative; text-decoration: none; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 62px; color: var(--muted); font-size: .58rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .tab svg { width: 22px; height: 22px; }
 .tab[aria-current="page"] { color: var(--ink); }
-.tab[aria-current="page"]::before { content: ""; position: absolute; top: -1px; left: 30%; right: 30%; height: 2px; background: var(--neon); }
+.tab[aria-current="page"]::before { content: ""; position: absolute; top: -1px; left: 26%; right: 26%; height: 2px; background: var(--neon); }
 .tab .pip { position: absolute; top: 12px; left: calc(50% + 9px); width: 8px; height: 8px; background: var(--neon); }
 
 .toast { position: fixed; z-index: 20; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 40px); padding: 12px 18px; background: var(--ink); color: var(--bg); font-size: .88rem; font-weight: 500; animation: toast 2.8s ease forwards; }
@@ -99,6 +124,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 <div class="shell">
   <div class="brand"><svg viewBox="36 36 128 128" overflow="visible" aria-hidden="true"><defs><clipPath id="lgc"><circle cx="100" cy="100" r="64"/></clipPath></defs><circle cx="100" cy="100" r="64" fill="#0A0A0A"/><g clip-path="url(#lgc)"><defs><clipPath id="lga"><rect x="0" y="0" width="200" height="146"/></clipPath><clipPath id="lgs"><circle cx="100" cy="98" r="72"/></clipPath></defs>  <g clip-path="url(#lga)">    <circle cx="100" cy="100" r="64" fill="#DFFF1F"/>    <g transform="translate(11.111111111111114 12.8888888888889) scale(0.8888888888888888)">      <g fill="#0A0A0A"><circle cx="80" cy="88" r="20"/><rect x="37" y="114.4" width="86" height="80" rx="30"/></g>      <g fill="none" stroke="#DFFF1F" stroke-width="12" clip-path="url(#lgs)"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g>      <g fill="#0A0A0A"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g>    </g>  </g>  <rect x="24" y="144.5" width="152" height="3" fill="#DFFF1F"/></g><rect x="45.5" y="144.5" width="11" height="3" fill="#DFFF1F"/><rect x="143.5" y="144.5" width="11" height="3" fill="#DFFF1F"/><circle cx="100" cy="100" r="64" fill="none" stroke="#0A0A0A" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><span>Solaire</span><small>Aperçu</small></div>
 
+  <div id="view-today">
   <header class="hello">
     <p class="eyebrow" id="date">Aujourd’hui</p>
     <h1><span id="greet">Bonjour</span>, <em>Julien</em>.</h1>
@@ -108,6 +134,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     <div class="block-head"><p class="eyebrow" id="h-day">Vos propositions du jour · 3</p></div>
     <div class="row" id="day"></div>
     <p class="fine">Les plus proches de chez vous d’abord. Nouvelles propositions demain.</p>
+    <a class="btn-outline" href="#voisins">Voir tous les voisins</a>
   </section>
 
   <section class="block" aria-labelledby="h-noticed">
@@ -119,11 +146,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     <div class="block-head"><p class="eyebrow" id="h-conv">Conversations</p><a class="block-link" href="#" data-demo>Tout voir</a></div>
     <div class="convs" id="convs"></div>
   </section>
+  </div>
+
+  <div id="view-near" hidden>
+    <header class="hello">
+      <h1>Voisins</h1>
+      <p class="intro">Les profils autour de vous, à partir de Lyon 4e. Seul l’arrondissement est affiché, jamais la position.</p>
+    </header>
+    <div id="near"></div>
+  </div>
 
   <p class="note">Aperçu de démonstration : Julien est à Lyon 4e. Les photos sont des silhouettes, aucune vraie personne.</p>
 
   <nav class="tabbar" aria-label="Navigation principale">
-    <a class="tab" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="13" r="5"/><path d="M3 18h18M12 3v3M4.9 6.9l2.1 2.1M19.1 6.9 17 9"/></svg><span>Aujourd’hui</span></a>
+    <a class="tab" href="#aujourdhui" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="13" r="5"/><path d="M3 18h18M12 3v3M4.9 6.9l2.1 2.1M19.1 6.9 17 9"/></svg><span>Aujourd’hui</span></a>
+    <a class="tab" href="#voisins" data-tab="near"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><rect x="11" y="11" width="2" height="2" fill="currentColor" stroke="none"/></svg><span>Voisins</span></a>
     <a class="tab" href="#" data-demo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Messages</span><i class="pip" aria-label="1 nouveau message"></i></a>
     <a class="tab" href="#" data-demo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Profil</span></a>
   </nav>
@@ -171,8 +208,75 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       <span class="conv-side"><time>18:42</time><i class="dot" aria-label="Nouveau message"></i></span>
     </a>`;
 
+  // Vue Voisins (calculée par l'app : proximité puis points en commun ; Adrien, qui vous a passé, n'apparaît pas)
+  const NEAR = [
+    ['Proche', [
+      { id: 'maxime', name: 'Maxime', age: 29, place: 'Lyon 4e', n: 6, noticed: true, colors: ['#2B2622', '#7A6A5C'], href: MAXIME },
+      { id: 'hugo', name: 'Hugo', age: 27, place: 'Lyon 4e', n: 6, colors: ['#2E2A35', '#7F7890'] },
+    ]],
+    ['Voisins', [
+      { id: 'romain', name: 'Romain', age: 33, place: 'Lyon 1er', n: 6, colors: ['#2A2421', '#80695A'] },
+      { id: 'nathan', name: 'Nathan', age: 30, place: 'Lyon 9e', n: 6, colors: ['#1F2621', '#5E7466'] },
+    ]],
+    ['Ailleurs', [
+      { id: 'thomas', name: 'Thomas', age: 35, place: 'Lyon 2e', n: 6, noticed: true, colors: ['#2C2A22', '#857F60'] },
+      { id: 'karim', name: 'Karim', age: 31, place: 'Lyon 3e', n: 4, noticed: true, colors: ['#22262B', '#66737D'] },
+      { id: 'louis', name: 'Louis', age: 36, place: 'Villeurbanne', n: 3, colors: ['#262626', '#6E6E6E'] },
+    ]],
+  ];
+  const passed = new Set(), liked = new Set();
+  const line = (m) => {
+    const link = m.href ? `href="${m.href}" target="_blank" rel="noopener"` : 'href="#" data-demo';
+    return `
+    <article class="line" data-id="${m.id}">
+      <a class="photo" style="--a:${m.colors[0]};--b:${m.colors[1]}" ${link} aria-label="Voir le profil de ${m.name}">${SIL}</a>
+      <div class="info">
+        <a class="nm" ${link}>${m.name} <span class="age">${m.age}</span>${BADGE}</a>
+        <span class="pl">${m.place}</span>
+        <span class="meta"><em>${m.n}</em> en commun${m.noticed ? ' · <b>Il vous a remarqué</b>' : ''}</span>
+        <div class="acts">${liked.has(m.id)
+          ? '<span class="sent">Intérêt envoyé</span>'
+          : `<button class="act" type="button" data-pass="${m.id}">Passer</button><button class="act like" type="button" data-like="${m.id}">Intéressé</button>`}</div>
+      </div>
+    </article>`;
+  };
+  const renderNear = () => {
+    const groups = NEAR.map(([label, list]) => [label, list.filter((m) => !passed.has(m.id))]).filter(([, l]) => l.length);
+    $('#near').innerHTML = groups.length
+      ? groups.map(([label, l]) => `<section class="group"><p class="eyebrow">${label} · ${l.length}</p><div class="list">${l.map(line).join('')}</div></section>`).join('')
+      : '<p class="intro">Vous avez tout vu. De nouveaux profils arrivent chaque jour.</p>';
+  };
+  renderNear();
+
+  // Navigation entre les deux vues par l'adresse (#voisins)
+  const show = () => {
+    const near = location.hash === '#voisins';
+    $('#view-today').hidden = near;
+    $('#view-near').hidden = !near;
+    document.querySelectorAll('[data-tab]').forEach((t) => {
+      if ((t.dataset.tab === 'near') === near) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener('hashchange', show);
+  show();
+
   const toast = (msg) => { document.querySelectorAll('.toast').forEach((t) => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2900); };
   document.addEventListener('click', (e) => {
+    const p = e.target.closest('[data-pass]');
+    if (p) {
+      const id = p.dataset.pass, el = p.closest('.line');
+      passed.add(id); el.classList.add('leaving');
+      toast(`${el.querySelector('.nm').firstChild.textContent.trim()} passé`);
+      setTimeout(renderNear, 260);
+      return;
+    }
+    const l = e.target.closest('[data-like]');
+    if (l) {
+      const id = l.dataset.like; liked.add(id); renderNear();
+      toast(id === 'maxime' || id === 'thomas' || id === 'karim' ? 'C’est réciproque. Il vous avait remarqué.' : 'Il sera prévenu si c’est réciproque');
+      return;
+    }
     const d = e.target.closest('[data-demo]');
     if (d) { e.preventDefault(); toast('Aperçu : seul le profil de Maxime est ouvert'); }
   });
