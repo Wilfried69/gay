@@ -41,6 +41,14 @@ public/
 - Couleurs : noir `#0A0A0A` et jaune fluo `#DFFF1F`, thème unique toujours sombre. L'accueil est inversé (fond jaune, texte noir). Tout est en variables dans `app.css` (`:root`).
 - Aucun arrondi : angles droits partout.
 
+## Fonctions pour faire parler les membres (démo)
+
+- **En commun** : sur le profil d'un membre, intérêts, intention et signe partagés avec toi.
+- **Il t'a remarqué** : repère sur le profil, et rangée « Ils t'ont remarqué » sur Mon profil.
+- **Question du jour** : la même question pour tous ; ta réponse apparaît sur ton profil.
+- **Présentation vocale** : 15 s au micro sur Mon profil ; lecteur sur le profil d'un membre (démo : voix de synthèse).
+- **Proposer un café** : quand l'intérêt est réciproque, choix du lieu et du créneau.
+
 ## À venir (serveur PHP + MySQL)
 
 Pour l'instant les données restent dans le navigateur (`localStorage`). Prochaines étapes :

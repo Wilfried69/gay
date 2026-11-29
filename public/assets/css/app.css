@@ -631,3 +631,55 @@ body.is-welcome, body.is-welcome .shell { background: var(--neon); }
 body:has(.m-actions) .toast { bottom: calc(var(--safe-b) + 96px); }
 /* Infos : si leur nombre est impair, la dernière prend toute la largeur */
 .facts > div:last-child:nth-child(odd) { grid-column: span 2; }
+
+/* ---------- Il t'a remarqué / En commun ---------- */
+.noticed {
+  display: inline-block; margin-bottom: 10px; padding: 5px 9px;
+  background: var(--neon); color: #0A0A0A;
+  font: 600 .66rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase;
+}
+.common { padding: 0 0 20px; }
+.common .eyebrow { margin-bottom: 10px; }
+.common .chip { border-color: var(--ink); color: var(--ink); }
+
+/* ---------- Présentation vocale ---------- */
+.voice {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px; margin-bottom: 20px;
+  border: 1px solid var(--line); background: var(--surface);
+}
+.voice-play {
+  flex: none; width: 48px; height: 48px; display: grid; place-items: center;
+  background: var(--neon); color: #0A0A0A; font-size: 1rem;
+}
+.voice-play svg { width: 22px; height: 22px; }
+.voice-wave { flex: 1; height: 34px; display: flex; align-items: center; gap: 3px; }
+.voice-wave i { flex: 1; height: var(--h); background: var(--muted); transform-origin: center; }
+.voice.playing .voice-wave i { background: var(--ink); animation: wave .9s ease-in-out infinite alternate; }
+.voice.playing .voice-wave i:nth-child(3n) { animation-delay: -.3s; }
+.voice.playing .voice-wave i:nth-child(3n+1) { animation-delay: -.6s; }
+@keyframes wave { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+.voice-time { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.voice.recording .voice-play { background: var(--danger); color: #0A0A0A; }
+.rec-dot { width: 10px; height: 10px; background: var(--danger); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Question du jour ---------- */
+.daily-q { margin: 0 0 10px; color: var(--ink-2); font-size: .95rem; }
+.daily-card { padding: 18px 16px; margin-bottom: 14px; border: 1px solid var(--line); background: var(--surface); }
+.daily-card .eyebrow { margin-bottom: 8px; }
+.daily-card blockquote { margin: 0 0 4px; font: italic 400 1.3rem/1.3 var(--serif); }
+.daily-card .voice { margin: 0; border: 0; padding: 0; background: transparent; }
+
+/* ---------- Ils t'ont remarqué (mon profil) ---------- */
+.noticed-block { margin-bottom: 22px; }
+.noticed-block .eyebrow { margin-bottom: 12px; }
+.noticed-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); }
+.noticed-row::-webkit-scrollbar { display: none; }
+.noticed-item { flex: none; width: 96px; text-decoration: none; font-size: .82rem; color: var(--ink-2); }
+.noticed-item .portrait { display: block; width: 96px; height: 120px; margin-bottom: 8px; border: 1px solid var(--neon); }
+
+/* ---------- C'est réciproque / actions ---------- */
+.match-title { margin: 6px 0 10px; font: 400 3rem/1 var(--serif); letter-spacing: -.02em; }
+.match-title em { font-style: italic; color: var(--neon); }
+.m-actions.single { grid-template-columns: 1fr; }

@@ -15,7 +15,6 @@ export const COUPLE = ['Exclusif', 'Ouvert', 'À discuter'];
 export const ZODIAC = ['Bélier', 'Taureau', 'Gémeaux', 'Cancer', 'Lion', 'Vierge', 'Balance', 'Scorpion', 'Sagittaire', 'Capricorne', 'Verseau', 'Poissons'];
 
 export const PROMPTS = [
-  'Mon dimanche idéal',
   'Ce que je cherche',
   'On s’entendra si',
   'Je suis fier de',
@@ -46,7 +45,7 @@ export const MEMBERS = {
     verified: true,
     intention: 'durable',
     position: 'Actif',
-    couple: 'Exclusif',
+    couple: 'Ouvert',
     visibility: 'Out',
     zodiac: 'Bélier',
     facts: [
@@ -56,7 +55,6 @@ export const MEMBERS = {
       ['Enfants', 'Un jour, peut-être'],
     ],
     prompts: [
-      { q: 'Mon dimanche idéal', a: 'Un marché, un long déjeuner, et personne pressé de partir.' },
       { q: 'On s’entendra si', a: 'Tu préfères une vraie conversation à cent messages.' },
     ],
     interests: ['Cuisine', 'Voyages', 'Cinéma', 'Course à pied'],
@@ -65,8 +63,49 @@ export const MEMBERS = {
       ['#1F2428', '#5E6B74'],
       ['#2A2620', '#6F6656'],
     ],
+    likedYou: true, // « Il t'a remarqué »
+    daily: 'Une expo photo aux Subsistances. Je suis ressorti avec l’envie de voyager.',
+    // Démo : la présentation vocale est lue par la synthèse vocale du téléphone
+    voice: { duration: 14, script: 'Salut, moi c’est Maxime. J’aime cuisiner pour les gens que j’aime, et je cherche quelqu’un avec qui prendre le temps.' },
+  },
+  karim: {
+    id: 'karim', firstName: 'Karim', age: 31, city: 'Lyon', district: '3e', verified: true,
+    intention: 'serieux', position: 'Versatile', couple: 'À discuter', visibility: 'Out', zodiac: 'Balance',
+    facts: [['Métier', 'Médecin'], ['Taille', '1,76 m']],
+    prompts: [{ q: 'On s’entendra si', a: 'Tu aimes les longues marches et les silences confortables.' }],
+    interests: ['Musique', 'Lecture', 'Randonnée'],
+    photos: [['#22262B', '#66737D']],
+    likedYou: true,
+    daily: 'Le dernier album de Feu! Chatterton, en boucle.',
+  },
+  thomas: {
+    id: 'thomas', firstName: 'Thomas', age: 35, city: 'Lyon', district: '2e', verified: true,
+    intention: 'durable', position: 'Passif', couple: 'Exclusif', visibility: 'Out auprès des proches', zodiac: 'Cancer',
+    facts: [['Métier', 'Avocat'], ['Taille', '1,85 m']],
+    prompts: [{ q: 'Je suis fier de', a: 'Avoir appris à dire ce que je ressens.' }],
+    interests: ['Vin', 'Théâtre', 'Cuisine'],
+    photos: [['#2C2A22', '#857F60']],
+    likedYou: true,
+  },
+  hugo: {
+    id: 'hugo', firstName: 'Hugo', age: 27, city: 'Lyon', district: '4e', verified: true,
+    intention: 'amitie', position: 'Versatile', couple: 'Ouvert', visibility: 'Out', zodiac: 'Gémeaux',
+    facts: [['Métier', 'Musicien']],
+    prompts: [{ q: 'Mon plus beau voyage', a: 'Lisbonne, un carnet, aucun plan.' }],
+    interests: ['Musique', 'Voyages', 'Danse'],
+    photos: [['#2E2A35', '#7F7890']],
+    likedYou: false,
   },
 };
+
+// Question du jour (la même pour tous, change chaque jour côté serveur)
+export const DAILY_QUESTION = 'Ton dernier coup de cœur culturel ?';
+
+// Profil de démonstration utilisé pour les points communs tant qu'on n'est pas inscrit
+export const DEMO_ME = { intention: 'durable', interests: ['Cuisine', 'Voyages', 'Lecture'], zodiac: 'Bélier' };
+
+// Proposer un café : créneaux rapides
+export const COFFEE_SLOTS = ['Ce soir', 'Demain midi', 'Samedi après-midi', 'Dimanche matin'];
 
 export const REPORT_REASONS = [
   'Faux profil',

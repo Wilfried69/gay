@@ -1,6 +1,6 @@
 import { $, esc, load, save, reset, applySettings, registerSW, ageFrom, toast, openSheet } from './common.js';
-import { ICON, ARROW } from './icons.js';
-import { INTENTIONS } from './data.js';
+import { ICON, ARROW, SILHOUETTE } from './icons.js';
+import { INTENTIONS, MEMBERS, DAILY_QUESTION } from './data.js';
 
 const state = load();
 applySettings(state.settings);
@@ -35,7 +35,23 @@ function render() {
         </span>
       </div>`}
 
-    <p class="eyebrow" style="margin-bottom:12px">Aperçu</p>
+    ${noticedBlock()}
+
+    <section class="daily-card">
+      <p class="eyebrow">Question du jour</p>
+      <p class="daily-q">${esc(DAILY_QUESTION)}</p>
+      ${u.daily && !editingDaily
+        ? `<blockquote>${esc(u.daily)}</blockquote><button class="btn btn-link" type="button" data-act="dailyEdit" style="padding:0">Modifier</button>`
+        : `<textarea class="textarea" id="daily" maxlength="140" placeholder="Ta réponse, visible sur ton profil aujourd’hui">${esc(u.daily || '')}</textarea>
+           <button class="btn btn-primary btn-block" type="button" data-act="dailySave" style="margin-top:10px"><span>Publier</span>${ARROW}</button>`}
+    </section>
+
+    <section class="daily-card">
+      <p class="eyebrow">Ma voix · 15 s</p>
+      ${voiceRecBlock(u)}
+    </section>
+
+    <p class="eyebrow" style="margin:28px 0 12px">Aperçu</p>
     <article class="card">
       <div class="card-photo portrait" style="--a:#2E2822;--b:#9C8466">
         ${main ? `<img src="${esc(main)}" alt="Ta photo principale">` : ''}
@@ -52,6 +68,12 @@ function render() {
           <p class="eyebrow">${esc(u.prompt)}</p>
           <blockquote>${esc(u.answer)}</blockquote>
         </div>
+        ${u.daily ? `
+          <div class="prompt">
+            <p class="eyebrow">Question du jour</p>
+            <p class="daily-q">${esc(DAILY_QUESTION)}</p>
+            <blockquote>${esc(u.daily)}</blockquote>
+          </div>` : ''}
         ${u.interests?.length ? `
           <div class="prompt">
             <p class="eyebrow">Intérêts</p>
@@ -81,6 +103,67 @@ function render() {
   `;
 }
 
+/* ---------- Ils t'ont remarqué ---------- */
+function noticedBlock() {
+  const list = Object.values(MEMBERS).filter((x) => x.likedYou);
+  if (!list.length) return '';
+  return `
+    <section class="noticed-block">
+      <p class="eyebrow">Ils t’ont remarqué · ${list.length}</p>
+      <div class="noticed-row">
+        ${list.map((x) => `
+          <a class="noticed-item" href="membre.html?id=${encodeURIComponent(x.id)}">
+            <span class="portrait" style="--a:${x.photos[0][0]};--b:${x.photos[0][1]}">${SILHOUETTE}</span>
+            <span>${esc(x.firstName)}, ${x.age}</span>
+          </a>`).join('')}
+      </div>
+    </section>`;
+}
+
+/* ---------- Ma voix (15 s) ---------- */
+let editingDaily = false;
+let recorder = null;
+let recTimer = null;
+function voiceRecBlock(u) {
+  if (recorder) {
+    return `<div class="voice recording"><button class="voice-play" type="button" data-act="voiceStop" aria-label="Arrêter">■</button><span class="rec-dot"></span><span class="voice-time" id="rec-time">0:00</span></div>`;
+  }
+  if (u.voice) {
+    return `<div class="voice"><audio id="my-voice" src="${u.voice}" preload="metadata"></audio>
+      <button class="voice-play" type="button" data-act="voicePlay" aria-label="Écouter">▶</button>
+      <span class="muted small" style="flex:1">Ta présentation vocale</span>
+      <button class="btn btn-link" type="button" data-act="voiceDel" style="padding:0">Supprimer</button></div>`;
+  }
+  return `<button class="btn btn-ghost btn-block" type="button" data-act="voiceRec">Enregistrer ma voix</button>
+    <p class="fineprint">Dis bonjour, parle de toi. 15 secondes maximum.</p>`;
+}
+
+async function startRecording() {
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return toast('Micro indisponible sur cet appareil');
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { return toast('Accès au micro refusé'); }
+  const chunks = [];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  recorder.onstop = () => {
+    stream.getTracks().forEach((t) => t.stop());
+    clearInterval(recTimer);
+    const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+    recorder = null;
+    const fr = new FileReader();
+    fr.onload = () => { state.user.voice = fr.result; if (!save(state)) toast('Enregistrement trop lourd'); render(); };
+    fr.readAsDataURL(blob);
+  };
+  recorder.start();
+  const t0 = Date.now();
+  render();
+  recTimer = setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000);
+    const el = $('#rec-time'); if (el) el.textContent = `0:${String(s).padStart(2, '0')}`;
+    if (s >= 15) recorder?.stop();
+  }, 250);
+}
+
 function toggle(key, label, on) {
   return `<label class="item">
     <span class="item-main">${label}</span>
@@ -104,6 +187,16 @@ app.addEventListener('click', (e) => {
 });
 
 const ACTIONS = {
+  dailyEdit() { editingDaily = true; render(); $('#daily')?.focus(); },
+  dailySave() {
+    const v = $('#daily').value.trim();
+    if (v.length < 2) return toast('Écris quelques mots');
+    state.user.daily = v; editingDaily = false; save(state); render(); toast('Réponse publiée');
+  },
+  voiceRec: () => startRecording(),
+  voiceStop: () => recorder?.stop(),
+  voicePlay() { $('#my-voice')?.play(); },
+  voiceDel() { delete state.user.voice; save(state); render(); },
   edit: () => toast('Bientôt disponible'),
   simulate() {
     state.verification = 'verified';
