@@ -77,7 +77,6 @@ function render() {
     return;
   }
   const intention = INTENTIONS.find((i) => i.id === m.intention);
-  const [p1, p2, p3] = m.photos;
   const [q1, q2] = m.prompts;
   const common = commons();
   const mark = (key) => common.keys.has(key) ? ' class="shared"' : '';
@@ -95,7 +94,8 @@ function render() {
       </div>
 
       <section class="m-hero">
-        ${photo(p1, '', `Photo de ${m.firstName}`)}
+        <div class="m-track" id="track">${m.photos.map((ph, i) => photo(ph, 'm-slide', `Photo ${i + 1} de ${m.firstName}`)).join('')}</div>
+        ${m.photos.length > 1 ? `<div class="m-dots" aria-hidden="true">${m.photos.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>` : ''}
         <div class="m-id">
           ${m.likedYou && !matched ? '<span class="noticed">Il vous a remarqué</span>' : ''}
           ${matched ? '<span class="noticed">C’est réciproque</span>' : ''}
@@ -131,13 +131,9 @@ function render() {
             <blockquote>${esc(m.daily)}</blockquote>
           </div>` : ''}
 
-        ${p2 ? photo(p2, 'm-inline', `Photo 2 de ${m.firstName}`) : ''}
-
         ${promptBlock(q2)}
 
         ${m.interests.length ? `<div class="prompt"><p class="eyebrow">Intérêts</p><div class="chips">${m.interests.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div></div>` : ''}
-
-        ${p3 ? photo(p3, 'm-inline', `Photo 3 de ${m.firstName}`) : ''}
 
         <button class="btn btn-link btn-block m-report" type="button" data-act="report">Signaler ou bloquer ${esc(m.firstName)}</button>
       </div>
@@ -258,6 +254,14 @@ function openMatch() {
       <button class="btn btn-link btn-block" type="button" data-close>Plus tard</button>
     </div>`);
 }
+
+// Carrousel : met à jour l'indicateur de photo
+app.addEventListener('scroll', (e) => {
+  const t = e.target;
+  if (t.id !== 'track') return;
+  const i = Math.round(t.scrollLeft / t.clientWidth);
+  app.querySelectorAll('.m-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+}, true);
 
 app.addEventListener('click', (e) => {
   const act = e.target.closest('[data-act]')?.dataset.act;
