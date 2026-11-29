@@ -1,5 +1,5 @@
 // Champs de la fiche profil : définition commune à « Mon profil » (jauge) et à l'éditeur.
-import { INTENTIONS, PROMPTS, INTERESTS, POSITIONS, VISIBILITY, COUPLE, ZODIAC, LANGUAGES, CHILDREN, PLACES } from './data.js';
+import { INTENTIONS, PROMPTS, INTERESTS, POSITIONS, VISIBILITY, COUPLE, ZODIAC, LANGUAGES, PLACES } from './data.js';
 
 export const placeLabel = (u) => (u.city ? `${u.city}${u.district ? ` ${u.district}` : ''}` : '');
 
@@ -11,7 +11,6 @@ export const SECTIONS = [
     { key: 'height', label: 'Taille', type: 'number', unit: 'cm', min: 100, max: 230, format: (v) => `${(v / 100).toFixed(2).replace('.', ',')} m` },
     { key: 'weight', label: 'Poids', type: 'number', unit: 'kg', min: 30, max: 250, format: (v) => `${v} kg`, optional: true },
     { key: 'languages', label: 'Langues', type: 'multi', options: LANGUAGES, maxPick: 4 },
-    { key: 'children', label: 'Enfants', type: 'choice', options: CHILDREN },
     { key: 'zodiac', label: 'Signe astro', type: 'choice', options: ZODIAC, optional: true },
   ] },
   { title: 'Ce que je recherche', fields: [

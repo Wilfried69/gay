@@ -13,7 +13,6 @@ export function commons(me, m) {
     ['couple', 'La relation', same('couple') && m.couple],
     ['position', 'Positions', POSITIONS_OK(me.position, m.position) && 'Compatibles'],
     ['visibility', 'Visibilité', same('visibility') && m.visibility],
-    ['children', 'Enfants', same('children') && m.children],
     ['languages', 'Langues', inter('languages').join(', ')],
     ['interests', 'Intérêts', inter('interests').join(' · ')],
     ['city', 'Ville', same('city') && m.city],

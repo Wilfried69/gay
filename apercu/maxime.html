@@ -235,7 +235,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   // Points en commun (avec un profil d'exemple : le visiteur)
   const SHARED = [['Recherche', 'Relation'], ['La relation', 'Ouvert'], ['Positions', 'Compatibles'], ['Langues', 'Français'], ['Intérêts', 'Cuisine · Voyages'], ['Ville', 'Lyon']];
-  const TOTAL = 8;
+  const TOTAL = 7;
   $('#gauge').innerHTML = Array.from({ length: TOTAL }, (_, i) => `<i class="${i < SHARED.length ? 'on' : ''}"></i>`).join('');
   $('#c-count').textContent = SHARED.length;
   $('#c-list').innerHTML = SHARED.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
@@ -250,7 +250,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   const FACTS = [
     ['Recherche', 'Relation', 1], ['La relation pour moi', 'Ouvert', 1], ['Position', 'Actif', 1], ['Visibilité', 'Out', 0],
     ['Métier', 'Visual merchandiser', 0], ['Signe astro', 'Bélier', 0], ['Taille', '1,20 m', 0], ['Poids', '30 kg', 0],
-    ['Langues', 'Français, anglais', 1], ['Enfants', 'Un jour, peut-être', 0],
+    ['Langues', 'Français, anglais', 1],
   ];
   $('#facts').innerHTML = FACTS.map(([k, v, s]) => `<div${s ? ' class="shared"' : ''}><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 

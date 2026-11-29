@@ -97,7 +97,6 @@ function render() {
           ['height', 'Taille', m.height],
           ['weight', 'Poids', m.weight],
           ['languages', 'Langues', (m.languages || []).join(', ')],
-          ['children', 'Enfants', m.children],
         ].filter(([, , v]) => v).map(([key, k, v]) => `<div${mark(key)}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 
         ${promptBlock(q1)}
