@@ -12,13 +12,14 @@ Puis ouvrir http://localhost:8000. La caméra (vérification selfie) ne fonction
 
 Pour tester sur ton téléphone : sois sur le même Wi-Fi, lance `php -S 0.0.0.0:8000 -t public` et ouvre l'adresse IP de ton ordinateur. Sans HTTPS, la caméra sera bloquée : utilise le bouton « Continuer sans caméra (démo) ».
 
-## Les 3 pages
+## Les pages
 
 | Page | Fichier | Rôle |
 |---|---|---|
 | Accueil | `public/index.html` | Présentation, accès à l'inscription |
 | Inscription | `public/inscription.html` | 4 étapes : identité (18 ans minimum), intention et présentation, photos, selfie de vérification avec geste aléatoire |
 | Mon profil | `public/profil.html` | Aperçu « comme les autres te voient », statut de vérification, confidentialité, suppression du compte |
+| Profil d'un membre | `public/membre.html?id=maxime` | Ce que l'on voit d'un autre membre : photos, intention, questions, infos, boutons Passer / Intéressé, signaler ou bloquer (démo : Maxime, 29 ans) |
 
 ## Structure
 

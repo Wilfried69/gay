@@ -589,3 +589,43 @@ body.is-welcome, body.is-welcome .shell { background: var(--neon); }
   .home .welcome-body { padding: 28px 22px 0; }
   .home .display { font-size: calc((100vw - 44px) / 4.1); }
 }
+
+/* ---------- Profil d'un membre ---------- */
+.member { position: relative; padding-bottom: calc(var(--safe-b) + 96px); }
+.m-top {
+  position: absolute; z-index: 3;
+  top: calc(var(--safe-t) + 8px); left: 8px; right: 8px;
+  display: flex; justify-content: space-between;
+}
+.m-top .icon-btn { color: #F4F4EF; background: rgba(10,10,10,.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.m-hero { position: relative; aspect-ratio: 4/5; }
+.m-hero .portrait { position: absolute; inset: 0; }
+.m-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, rgba(10,10,10,.85) 0%, rgba(10,10,10,0) 45%);
+}
+.m-id { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 20px; color: #F4F4EF; }
+.m-id h1 {
+  margin: 0; display: flex; align-items: center; gap: 10px;
+  font: 400 2.8rem/1 var(--serif); letter-spacing: -.02em;
+}
+.m-id h1 .age { opacity: .75; }
+.m-id .verified { color: var(--neon); --badge-check: #0A0A0A; }
+.m-id p { margin: 8px 0 0; font-size: .9rem; color: #CFCFC8; }
+.m-body { padding: 22px var(--gutter) 0; }
+.m-body > .chips { margin-bottom: 4px; }
+.m-body .facts { margin: 4px 0 26px; }
+.m-inline { position: relative; aspect-ratio: 4/5; margin: 0 calc(var(--gutter) * -1) 4px; }
+.m-report { margin-top: 28px; color: var(--muted); text-decoration-color: var(--line); }
+.m-actions {
+  position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px;
+  padding: 14px var(--gutter) calc(var(--safe-b) + 14px);
+  background: linear-gradient(to top, var(--bg) 72%, rgba(10,10,10,0));
+}
+.m-actions .btn { min-height: 56px; padding: 0 18px; }
+.m-actions .btn-ghost { border-color: var(--line); color: var(--ink); }
+.m-actions .btn[disabled] { opacity: 1; background: var(--surface-2); border-color: var(--line); color: var(--muted); }
+/* Sur le profil d'un membre, la notification passe au-dessus de la barre d'actions */
+body:has(.m-actions) .toast { bottom: calc(var(--safe-b) + 96px); }

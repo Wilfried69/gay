@@ -26,3 +26,41 @@ export const GESTURES = [
   { ico: '👍', label: 'Pouce levé près de la joue' },
   { ico: '☝️', label: 'Index pointé vers le haut' },
 ];
+
+// Membres de démonstration (remplacés plus tard par l'API PHP). Photos : silhouettes, aucune vraie personne.
+export const MEMBERS = {
+  maxime: {
+    id: 'maxime',
+    firstName: 'Maxime',
+    age: 29,
+    city: 'Lyon',
+    distanceKm: 3, // toujours arrondie côté serveur
+    verified: true,
+    intention: 'durable',
+    facts: [
+      ['Métier', 'Architecte d’intérieur'],
+      ['Taille', '1,80 m'],
+      ['Langues', 'Français, anglais'],
+      ['Enfants', 'Un jour, peut-être'],
+    ],
+    prompts: [
+      { q: 'Mon dimanche idéal', a: 'Un marché, un long déjeuner, et personne pressé de partir.' },
+      { q: 'On s’entendra si', a: 'Tu préfères une vraie conversation à cent messages.' },
+    ],
+    interests: ['Cuisine', 'Voyages', 'Cinéma', 'Course à pied'],
+    photos: [
+      ['#2B2622', '#7A6A5C'],
+      ['#1F2428', '#5E6B74'],
+      ['#2A2620', '#6F6656'],
+    ],
+  },
+};
+
+export const REPORT_REASONS = [
+  'Faux profil',
+  'Photos inappropriées',
+  'Propos déplacés ou harcèlement',
+  'Arnaque ou demande d’argent',
+  'Semble mineur',
+  'Autre',
+];
