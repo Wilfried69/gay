@@ -803,3 +803,7 @@ body:has(.composer) .toast { bottom: calc(var(--safe-b) + 84px); }
 .answer-text { display: block; margin-top: 4px; font: italic 400 1.15rem/1.35 var(--serif); }
 .private { display: flex; align-items: center; gap: 8px; }
 .private svg { width: 14px; height: 14px; flex: none; color: var(--neon); }
+
+/* Logo rond de l'accueil : bordure noire de 1 px, le soleil remplit le cercle */
+.home .hero { border: 1px solid #0A0A0A; }
+.home .hero svg { display: block; width: 100%; height: 100%; }
