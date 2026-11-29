@@ -763,3 +763,12 @@ body:has(.composer) .toast { bottom: calc(var(--safe-b) + 84px); }
 }
 .cc-head[aria-expanded="true"] .cc-plus { background: var(--neon); color: #0A0A0A; }
 .cc-list:not([hidden]) { animation: fade .3s var(--ease); }
+
+/* « Vous avez 7 points en commun » : phrase discrète, chiffre très grand */
+.cc-title { font: 400 1.12rem/1 var(--serif); letter-spacing: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; }
+.cc-title em { font-size: 4.2rem; line-height: .78; margin: 0 4px 0 2px; letter-spacing: -.03em; }
+.cc-title { flex-wrap: nowrap; white-space: nowrap; }
+@media (max-width: 360px) {
+  .cc-title { font-size: .95rem; }
+  .cc-title em { font-size: 3.4rem; }
+}
