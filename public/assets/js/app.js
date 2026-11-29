@@ -1,0 +1,114 @@
+// Page « Aujourd'hui » : ce que voit l'utilisateur après sa connexion.
+import { $, esc, load, save, applySettings, registerSW, tabbar } from './common.js';
+import { ICON, SILHOUETTE } from './icons.js';
+import { MEMBERS, DEMO_ME } from './data.js';
+import { commons } from './match.js';
+
+const state = load();
+applySettings(state.settings);
+registerSW();
+
+if (!state.user) location.replace('index.html');
+
+const app = $('#app');
+// Démo : les champs absents de votre profil sont complétés par un profil d'exemple
+const me = { ...DEMO_ME, ...(state.user || {}) };
+
+// Démo : 3 propositions par jour (côté serveur, choisies selon la compatibilité)
+const TODAY = ['maxime', 'karim', 'hugo'].map((id) => MEMBERS[id]).filter(Boolean);
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 5 ? 'Bonsoir' : h < 18 ? 'Bonjour' : 'Bonsoir';
+}
+const today = () => new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+const place = (m) => `${m.city}${m.district ? ` ${m.district}` : ''}`;
+const last = (thread) => [...thread].reverse().find((x) => x.type === 'text' || x.type === 'coffee');
+
+function card(m) {
+  const n = commons(me, m).shared.length;
+  const [a, b] = m.photos[0];
+  return `
+    <a class="day-card" href="membre.html?id=${encodeURIComponent(m.id)}">
+      <span class="portrait" style="--a:${a};--b:${b}">${SILHOUETTE}</span>
+      <span class="day-id">
+        ${m.likedYou ? '<span class="noticed">Il vous a remarqué</span>' : ''}
+        <span class="day-name">${esc(m.firstName)} <span class="age">${m.age}</span>${m.verified ? `<span class="verified">${ICON.verified}</span>` : ''}</span>
+        <span class="day-place">${esc(place(m))}</span>
+      </span>
+      <span class="day-common"><em>${n}</em> en commun</span>
+    </a>`;
+}
+
+function render() {
+  const u = state.user;
+  const verified = state.verification === 'verified';
+  const noticed = Object.values(MEMBERS).filter((x) => x.likedYou);
+  const chats = Object.entries(state.chats || {})
+    .map(([id, thread]) => ({ m: MEMBERS[id], thread, last: last(thread) }))
+    .filter((x) => x.m);
+
+  app.innerHTML = `
+    <div class="topbar">
+      <a class="brand" href="app.html" aria-label="Solaire, aujourd’hui">${ICON.mark}<span class="brand-name">Solaire</span></a>
+    </div>
+
+    <header class="hello">
+      <p class="eyebrow">${esc(today())}</p>
+      <h1 class="title">${greeting()}, <em>${esc(u.firstName)}</em>.</h1>
+    </header>
+
+    ${verified ? '' : `
+      <div class="notice">
+        ${ICON.clock}
+        <span><strong>Vérification en cours</strong>Votre profil sera visible après validation.</span>
+      </div>`}
+
+    <section class="block">
+      <div class="block-head">
+        <p class="eyebrow">Vos propositions du jour · ${TODAY.length}</p>
+      </div>
+      <div class="day-row">${TODAY.map(card).join('')}</div>
+      <p class="fineprint">Nouvelles propositions demain. Prenez le temps de les découvrir.</p>
+    </section>
+
+    ${noticed.length ? `
+      <section class="block noticed-block">
+        <p class="eyebrow">Ils vous ont remarqué · ${noticed.length}</p>
+        <div class="noticed-row">
+          ${noticed.map((x) => `
+            <a class="noticed-item" href="membre.html?id=${encodeURIComponent(x.id)}">
+              <span class="portrait" style="--a:${x.photos[0][0]};--b:${x.photos[0][1]}">${SILHOUETTE}</span>
+              <span>${esc(x.firstName)}, ${x.age}</span>
+            </a>`).join('')}
+        </div>
+      </section>` : ''}
+
+    <section class="block">
+      <div class="block-head">
+        <p class="eyebrow">Conversations</p>
+        ${chats.length ? '<a class="block-link" href="messages.html">Tout voir</a>' : ''}
+      </div>
+      ${chats.length ? `<div class="conv-list">${chats.slice(0, 3).map(convRow).join('')}</div>`
+        : '<p class="empty-line">Quand un intérêt est réciproque, la conversation s’ouvre ici.</p>'}
+    </section>
+
+    ${tabbar('today', { messages: chats.filter((c) => c.last?.from === 'them').length })}
+  `;
+}
+
+export function convRow({ m, last: l }) {
+  const [a, b] = m.photos[0];
+  const text = !l ? 'Dites-lui bonjour' : l.type === 'coffee' ? 'Proposition : un verre' : `${l.from === 'me' ? 'Vous : ' : ''}${l.text}`;
+  return `
+    <a class="conv" href="conversation.html?id=${encodeURIComponent(m.id)}">
+      <span class="portrait conv-avatar" style="--a:${a};--b:${b}">${SILHOUETTE}</span>
+      <span class="conv-main">
+        <span class="conv-name">${esc(m.firstName)}</span>
+        <span class="conv-text">${esc(text)}</span>
+      </span>
+      ${l?.from === 'them' ? '<i class="conv-dot" aria-label="Nouveau message"></i>' : ''}
+    </a>`;
+}
+
+render();

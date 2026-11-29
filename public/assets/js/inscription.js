@@ -7,7 +7,7 @@ applySettings(state.settings);
 registerSW();
 
 // Inscription déjà envoyée : direction le profil.
-if (state.user && state.verification !== 'none') location.replace('profil.html');
+if (state.user && state.verification !== 'none') location.replace('app.html');
 
 const app = $('#app');
 const TOTAL = 4;
@@ -331,7 +331,7 @@ function finish() {
     state.user.photos = state.user.photos.slice(0, 1);
     save(state);
   }
-  location.href = 'profil.html';
+  location.href = 'app.html';
 }
 
 render();

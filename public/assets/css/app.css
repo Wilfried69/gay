@@ -807,3 +807,77 @@ body:has(.composer) .toast { bottom: calc(var(--safe-b) + 84px); }
 /* Logo rond de l'accueil : dessiné en SVG (cercle, bordure 1 px, horizon qui dépasse) */
 .home .hero { background: none; border-radius: 0; overflow: visible; }
 .home .hero svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ---------- Barre d'onglets ---------- */
+body:has(.tabbar) #app { padding-bottom: calc(var(--safe-b) + 92px); }
+.tabbar {
+  position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  padding-bottom: var(--safe-b);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+}
+.tab {
+  position: relative; display: grid; justify-items: center; align-content: center; gap: 4px;
+  min-height: 62px; text-decoration: none; color: var(--muted);
+  font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+}
+.tab svg { width: 22px; height: 22px; }
+.tab[aria-current="page"] { color: var(--ink); }
+.tab[aria-current="page"]::before { content: ""; position: absolute; top: -1px; left: 30%; right: 30%; height: 2px; background: var(--neon); }
+.tab .pip { position: absolute; top: 12px; left: calc(50% + 9px); width: 8px; height: 8px; background: var(--neon); }
+
+/* ---------- Page « Aujourd'hui » ---------- */
+.hello { margin: 4px 0 22px; }
+.hello .eyebrow { margin-bottom: 8px; }
+.hello .title { font-size: 2.6rem; line-height: 1; }
+.hello .title em { font-style: italic; color: var(--neon); }
+.block { margin-bottom: 30px; }
+.block-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.block-head .eyebrow { margin: 0; }
+.block-link { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-underline-offset: 5px; text-decoration-color: var(--muted); }
+.day-row {
+  display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); scroll-padding: 0 var(--gutter);
+}
+.day-row::-webkit-scrollbar { display: none; }
+.day-card {
+  position: relative; flex: 0 0 78%; aspect-ratio: 3/4; max-width: 340px;
+  scroll-snap-align: start; overflow: hidden; text-decoration: none; color: #F4F4EF;
+}
+.day-card .portrait { position: absolute; inset: 0; }
+.day-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,.85), rgba(10,10,10,0) 50%); }
+.day-id { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; display: grid; justify-items: start; }
+.day-id .noticed { margin-bottom: 8px; }
+.day-name { display: flex; align-items: center; gap: 8px; font: 400 2rem/1 var(--serif); letter-spacing: -.02em; }
+.day-name .age { opacity: .75; }
+.day-name .verified { width: 20px; height: 20px; color: var(--neon); --badge-check: #0A0A0A; }
+.day-name .verified svg { width: 20px; height: 20px; }
+.day-place { margin-top: 6px; font-size: .85rem; color: #CFCFC8; }
+.day-common {
+  position: absolute; z-index: 2; top: 14px; right: 14px;
+  display: flex; align-items: baseline; gap: 5px; padding: 6px 10px;
+  background: rgba(10,10,10,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+}
+.day-common em { font: italic 400 1.6rem/.8 var(--serif); letter-spacing: 0; color: var(--neon); text-transform: none; }
+.empty-line { margin: 0; color: var(--muted); font-size: .9rem; }
+
+/* ---------- Liste de conversations ---------- */
+.conv-list { border-top: 1px solid var(--line); }
+.conv { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.conv-avatar { position: relative; display: block; flex: none; width: 52px; height: 52px; }
+.conv-avatar .silhouette { height: 90%; }
+.conv-main { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.conv-name { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.conv-name .verified { width: 16px; height: 16px; color: var(--neon); --badge-check: #0A0A0A; }
+.conv-name .verified svg { width: 16px; height: 16px; }
+.conv-text { font-size: .9rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.conv-side { display: grid; justify-items: end; gap: 6px; flex: none; }
+.conv-side time { font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.conv-dot { width: 8px; height: 8px; background: var(--neon); flex: none; }
+.empty { display: grid; gap: 12px; justify-items: start; padding: 24px 0; }
+.empty .eyebrow { margin: 0; }
+.empty p { margin: 0; }

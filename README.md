@@ -18,6 +18,8 @@ Pour tester sur ton téléphone : sois sur le même Wi-Fi, lance `php -S 0.0.0.0
 |---|---|---|
 | Accueil | `public/index.html` | Présentation, accès à l'inscription |
 | Inscription | `public/inscription.html` | 4 étapes : identité (18 ans minimum), intention et présentation, photos, selfie de vérification avec geste aléatoire |
+| Aujourd'hui | `public/app.html` | Page d'accueil après connexion : 3 propositions du jour (points en commun), « Ils vous ont remarqué », dernières conversations, barre d'onglets |
+| Messages | `public/messages.html` | Toutes les conversations ouvertes |
 | Mon profil | `public/profil.html` | Aperçu « comme les autres te voient », statut de vérification, confidentialité, suppression du compte |
 | Profil d'un membre | `public/membre.html?id=maxime` | Ce que l'on voit d'un autre membre : photos, intention, questions, infos, boutons Passer / Intéressé, signaler ou bloquer (démo : Maxime, 29 ans) |
 | Conversation | `public/conversation.html?id=maxime` | Ouverte quand l'intérêt est réciproque. Le verre se propose ici : une phrase + lieu + créneau. Liens et numéros refusés tant qu'un verre n'est pas accepté |

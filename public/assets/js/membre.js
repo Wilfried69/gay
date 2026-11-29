@@ -1,6 +1,7 @@
 import { $, esc, load, save, applySettings, registerSW, toast, openSheet } from './common.js';
 import { ICON, ARROW, SILHOUETTE } from './icons.js';
 import { INTENTIONS, MEMBERS, REPORT_REASONS, DEMO_ME } from './data.js';
+import { commons } from './match.js';
 
 const state = load();
 applySettings(state.settings);
@@ -25,31 +26,7 @@ const photo = ([a, b], cls, label) =>
 
 const promptBlock = (p) => p ? `<div class="prompt"><p class="eyebrow">${esc(p.q)}</p><blockquote>${esc(p.a)}</blockquote></div>` : '';
 
-/* ---------- 1. Points communs ---------- */
-const same = (k) => me[k] && m[k] && me[k] === m[k];
-const inter = (k) => (m[k] || []).filter((x) => (me[k] || []).includes(x));
-// Actif ↔ Passif, Versatile ↔ tous
-const positionsMatch = () => {
-  const a = me.position, b = m.position;
-  if (!a || !b) return false;
-  return a === 'Versatile' || b === 'Versatile' || (a === 'Actif' && b === 'Passif') || (a === 'Passif' && b === 'Actif');
-};
-function commons() {
-  const intention = INTENTIONS.find((i) => i.id === m.intention)?.label;
-  const checks = [
-    ['intention', 'Recherche', same('intention') && intention],
-    ['couple', 'La relation', same('couple') && m.couple],
-    ['position', 'Positions', positionsMatch() && 'Compatibles'],
-    ['visibility', 'Visibilité', same('visibility') && m.visibility],
-    ['children', 'Enfants', same('children') && m.children],
-    ['languages', 'Langues', inter('languages').join(', ')],
-    ['interests', 'Intérêts', inter('interests').join(' · ')],
-    ['city', 'Ville', same('city') && m.city],
-  ];
-  const shared = checks.filter(([, , v]) => v).map(([key, label, value]) => ({ key, label, value }));
-  return { shared, total: checks.length, keys: new Set(shared.map((x) => x.key)) };
-}
-
+/* ---------- 1. Points communs (calcul partagé dans match.js) ---------- */
 function commonCard({ shared, total }) {
   if (!shared.length) return '';
   return `
@@ -79,7 +56,7 @@ function render() {
   }
   const intention = INTENTIONS.find((i) => i.id === m.intention);
   const [q1, q2] = m.prompts;
-  const common = commons();
+  const common = commons(me, m);
   const mark = (key) => common.keys.has(key) ? ' class="shared"' : '';
 
   const actions = matched

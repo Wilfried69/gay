@@ -1,4 +1,4 @@
-import { $, esc, load, save, reset, applySettings, registerSW, ageFrom, toast, openSheet } from './common.js';
+import { $, esc, load, save, reset, applySettings, registerSW, ageFrom, toast, openSheet, tabbar } from './common.js';
 import { ICON, ARROW, SILHOUETTE } from './icons.js';
 import { INTENTIONS, MEMBERS } from './data.js';
 
@@ -21,7 +21,7 @@ function render() {
 
   app.innerHTML = `
     <div class="topbar">
-      <a class="brand" href="index.html" aria-label="Accueil Solaire">${ICON.mark}<span class="brand-name">Solaire</span></a>
+      <a class="brand" href="app.html" aria-label="Solaire, aujourd’hui">${ICON.mark}<span class="brand-name">Solaire</span></a>
       <button class="icon-btn" type="button" data-act="edit" aria-label="Modifier mon profil">${ICON.edit}</button>
     </div>
 
@@ -34,8 +34,6 @@ function render() {
           <br><button type="button" data-act="simulate">Valider (démo)</button>
         </span>
       </div>`}
-
-    ${noticedBlock()}
 
     <section class="daily-card">
       <p class="eyebrow">Ma question</p>
@@ -100,6 +98,7 @@ function render() {
       <button class="item danger" type="button" data-act="delete"><span class="item-main">Supprimer le compte</span></button>
     </div>
 
+    ${tabbar('profile')}
   `;
 }
 
