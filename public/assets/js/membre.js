@@ -14,6 +14,7 @@ const me = { ...DEMO_ME, ...(state.user || {}) };
 // Une conversation existe déjà : l'intérêt est réciproque
 let matched = !!state.chats?.[id];
 let liked = matched;
+let commonOpen = false; // la liste des points communs se dévoile avec « + »
 
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
@@ -54,8 +55,11 @@ function commonCard({ shared, total }) {
   return `
     <section class="common-card" aria-label="Points en commun">
       <div class="cc-gauge" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i class="${i < shared.length ? 'on' : ''}"></i>`).join('')}</div>
-      <p class="cc-title">Vous avez <em>${shared.length}</em> point${shared.length > 1 ? 's' : ''} en commun</p>
-      <dl class="cc-list">${shared.map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('')}</dl>
+      <button class="cc-head" type="button" data-act="common" aria-expanded="${commonOpen}" aria-controls="cc-list">
+        <span class="cc-title">Vous avez <em>${shared.length}</em> point${shared.length > 1 ? 's' : ''} en commun</span>
+        <span class="cc-plus" aria-hidden="true">${commonOpen ? '−' : '+'}</span>
+      </button>
+      <dl class="cc-list" id="cc-list" ${commonOpen ? '' : 'hidden'}>${shared.map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('')}</dl>
     </section>`;
 }
 
@@ -153,6 +157,13 @@ function stopVoice() {
 }
 
 const ACTIONS = {
+  common() {
+    commonOpen = !commonOpen;
+    const btn = $('.cc-head');
+    btn.setAttribute('aria-expanded', String(commonOpen));
+    btn.querySelector('.cc-plus').textContent = commonOpen ? '−' : '+';
+    $('#cc-list').hidden = !commonOpen;
+  },
   voice() {
     if (speaking) return stopVoice();
     if (!('speechSynthesis' in window)) return toast('Lecture indisponible sur cet appareil');
