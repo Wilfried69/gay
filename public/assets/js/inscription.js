@@ -46,6 +46,9 @@ function render() {
   window.scrollTo(0, 0);
 }
 
+// L'erreur disparaît dès que la personne corrige.
+app.addEventListener('input', () => { const err = $('#err'); if (err) err.textContent = ''; });
+
 app.addEventListener('click', (e) => {
   if (!e.target.closest('[data-back]')) return;
   if (step > 1) { step--; render(); } else { location.href = 'index.html'; }

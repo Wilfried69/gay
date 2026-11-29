@@ -13,7 +13,7 @@ const KEY = 'alcove:v1';
 const DEFAULTS = {
   user: null,               // { firstName, birthdate, email, intention, bio, prompt, interests, photos: [thumb] }
   verification: 'none',     // none | pending | verified | rejected
-  settings: { discreet: false, showDistance: true, paused: false, theme: 'auto' },
+  settings: { discreet: false, showDistance: true, paused: false },
 };
 
 export function load() {
@@ -31,10 +31,8 @@ export function reset() {
   try { localStorage.removeItem(KEY); } catch { /* rien */ }
 }
 
-/* ---------- Thème et mode discret ---------- */
+/* ---------- Mode discret ---------- */
 export function applySettings(settings) {
-  const root = document.documentElement;
-  if (settings.theme === 'auto') delete root.dataset.theme; else root.dataset.theme = settings.theme;
   // Mode discret : un titre d'onglet neutre.
   document.title = settings.discreet ? 'Carnet' : (document.body.dataset.title || 'Alcôve');
 }

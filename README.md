@@ -18,7 +18,7 @@ Pour tester sur ton téléphone : sois sur le même Wi-Fi, lance `php -S 0.0.0.0
 |---|---|---|
 | Accueil | `public/index.html` | Présentation, accès à l'inscription |
 | Inscription | `public/inscription.html` | 4 étapes : identité (18 ans minimum), intention et présentation, photos, selfie de vérification avec geste aléatoire |
-| Mon profil | `public/profil.html` | Aperçu « comme les autres te voient », statut de vérification, confidentialité, thème, suppression du compte |
+| Mon profil | `public/profil.html` | Aperçu « comme les autres te voient », statut de vérification, confidentialité, suppression du compte |
 
 ## Structure
 
@@ -37,8 +37,8 @@ public/
 ## Charte
 
 - Typographies : **Instrument Serif** (titres, italiques dorés) et **Instrument Sans** (texte).
-- Couleurs : ivoire et encre en clair, noir chaud en sombre, accent bronze / or. Toutes définies en variables dans `app.css` (`:root`).
-- Mode clair / sombre automatique, ou forcé depuis le profil.
+- Couleurs : noir `#0A0A0A` et jaune fluo `#DFFF1F`, thème unique toujours sombre. L'accueil est inversé (fond jaune, texte noir). Tout est en variables dans `app.css` (`:root`).
+- Aucun arrondi : angles droits partout.
 
 ## À venir (serveur PHP + MySQL)
 

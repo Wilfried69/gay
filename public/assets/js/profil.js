@@ -73,14 +73,6 @@ function render() {
       ${toggle('paused', ICON.pause, 'Mettre mon profil en pause', 'Tu deviens invisible, tes conversations restent', s.paused)}
     </div>
 
-    <p class="eyebrow" style="margin-top:28px">Apparence</p>
-    <div class="group" style="padding:12px">
-      <div class="segmented" role="group" aria-label="Thème">
-        ${[['auto', 'Automatique'], ['light', 'Clair'], ['dark', 'Sombre']].map(([v, l]) =>
-          `<button type="button" data-theme="${v}" aria-pressed="${s.theme === v}">${l}</button>`).join('')}
-      </div>
-    </div>
-
     <p class="eyebrow" style="margin-top:28px">Compte</p>
     <div class="group">
       <button class="item" type="button" data-act="edit">${ICON.edit}<span class="item-main">Modifier mon profil</span><span class="chev">${ICON.chevR}</span></button>
@@ -112,14 +104,6 @@ app.addEventListener('change', (e) => {
 });
 
 app.addEventListener('click', (e) => {
-  const theme = e.target.closest('[data-theme]')?.dataset.theme;
-  if (theme) {
-    state.settings.theme = theme;
-    save(state);
-    applySettings(state.settings);
-    render();
-    return;
-  }
   const act = e.target.closest('[data-act]')?.dataset.act;
   if (act) ACTIONS[act]?.();
 });
