@@ -48,7 +48,7 @@ function render() {
       <div class="chat-body" id="body">
         <div class="chat-intro">
           <p class="eyebrow">C’est réciproque</p>
-          <p class="muted small">Faites connaissance. Quand le courant passe, propose un verre.</p>
+          <p class="muted small">Faites connaissance. Quand le courant passe, proposez un verre.</p>
         </div>
         ${thread.map(bubble).join('')}
         <div class="typing" id="typing" hidden>${esc(m.firstName)} écrit…</div>
@@ -104,12 +104,12 @@ function openCoffee() {
   const { sheet, close } = openSheet(`
     <h2 class="h2">Un verre avec ${esc(m.firstName)}</h2>
     <div class="field" style="margin-top:18px">
-      <label class="label" for="c-msg">Ton message</label>
+      <label class="label" for="c-msg">Votre message</label>
       <textarea class="textarea" id="c-msg" maxlength="200" placeholder="Une phrase pour lui donner envie…"></textarea>
     </div>
     <div class="field" style="margin-top:18px">
       <label class="label" for="place">Où</label>
-      <input class="input" id="place" maxlength="60" placeholder="Un bar que tu aimes, ${esc(m.city)} ${esc(m.district || '')}" autocomplete="off">
+      <input class="input" id="place" maxlength="60" placeholder="Un bar que vous aimez, ${esc(m.city)} ${esc(m.district || '')}" autocomplete="off">
     </div>
     <div class="field" style="margin-top:20px">
       <span class="label" id="when-l">Quand</span>
@@ -117,7 +117,7 @@ function openCoffee() {
         ${COFFEE_SLOTS.map((s) => `<button type="button" class="chip toggle" data-slot="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('')}
       </div>
     </div>
-    <p class="fineprint">Pour un premier rendez-vous, choisis un lieu public.</p>
+    <p class="fineprint">Pour un premier rendez-vous, choisissez un lieu public.</p>
     <div class="actions">
       <button class="btn btn-primary btn-block" type="button" id="c-send" disabled><span>Proposer le verre</span>${ARROW}</button>
       <button class="btn btn-link btn-block" type="button" data-close>Annuler</button>

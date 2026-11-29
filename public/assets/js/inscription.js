@@ -84,10 +84,10 @@ const VIEWS = {
 
   /* ---------- Étape 2 : intention + présentation ---------- */
   2: () => `
-    ${header('Ce que tu <em>recherches</em>')}
+    ${header('Ce que vous <em>recherchez</em>')}
     <form id="f" style="margin-top:30px" novalidate>
       <fieldset class="choices" style="border:0;padding:0;margin:0">
-        <legend class="sr-only">Ton intention</legend>
+        <legend class="sr-only">Votre intention</legend>
         ${INTENTIONS.map((it) => `
           <label class="choice">
             <input type="radio" name="intention" value="${it.id}" ${draft.intention === it.id ? 'checked' : ''}>
@@ -101,7 +101,7 @@ const VIEWS = {
         <select class="select" id="prompt" name="prompt">
           ${PROMPTS.map((p) => `<option ${draft.prompt === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}
         </select>
-        <textarea class="textarea" id="answer" name="answer" maxlength="200" enterkeyhint="done" placeholder="Ta réponse">${esc(draft.answer)}</textarea>
+        <textarea class="textarea" id="answer" name="answer" maxlength="200" enterkeyhint="done" placeholder="Votre réponse">${esc(draft.answer)}</textarea>
         <span class="hint" id="count">${draft.answer.length} / 200</span>
       </div>
 
@@ -118,7 +118,7 @@ const VIEWS = {
 
   /* ---------- Étape 3 : photos ---------- */
   3: () => `
-    ${header('Tes <em>photos</em>', 'Deux minimum, visage visible.')}
+    ${header('Vos <em>photos</em>', 'Deux minimum, visage visible.')}
     <div class="photo-grid" id="grid" style="margin-top:28px">${slots()}</div>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <p class="fineprint">Photos vérifiées. Pas de nudité. Localisation retirée.</p>
@@ -186,10 +186,10 @@ const BIND = {
       const email = f.email.value.trim();
       const age = ageFrom(birthdate);
       const err = $('#err');
-      if (firstName.length < 2) return fail(err, 'Indique ton prénom.', f.firstName);
-      if (age === null) return fail(err, 'Indique ta date de naissance.', f.birthdate);
+      if (firstName.length < 2) return fail(err, 'Indiquez votre prénom.', f.firstName);
+      if (age === null) return fail(err, 'Indiquez votre date de naissance.', f.birthdate);
       if (age < 18) return fail(err, 'Réservé aux majeurs.', f.birthdate);
-      if (age > 99) return fail(err, 'Vérifie ta date de naissance.', f.birthdate);
+      if (age > 99) return fail(err, 'Vérifiez votre date de naissance.', f.birthdate);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(err, 'Email invalide.', f.email);
       Object.assign(draft, { firstName, birthdate, email });
       step = 2; render();
@@ -214,7 +214,7 @@ const BIND = {
       const err = $('#err');
       const intention = f.intention.value;
       const answer = f.answer.value.trim();
-      if (!intention) return fail(err, 'Choisis une intention.');
+      if (!intention) return fail(err, 'Choisissez une intention.');
       if (answer.length < 10) return fail(err, 'Une phrase au moins.', f.answer);
       Object.assign(draft, {
         intention, answer,
@@ -297,7 +297,7 @@ function capture() {
   ctx.drawImage(video, 0, 0);
   stopCamera();
   c.toBlob((b) => { selfie = b; }, 'image/jpeg', 0.85);
-  $('#stage').innerHTML = `<img src="${c.toDataURL('image/jpeg', 0.85)}" alt="Ton selfie de vérification">`;
+  $('#stage').innerHTML = `<img src="${c.toDataURL('image/jpeg', 0.85)}" alt="Votre selfie de vérification">`;
   setControls('shot');
 }
 

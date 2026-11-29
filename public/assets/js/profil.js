@@ -30,7 +30,7 @@ function render() {
         ${ICON.clock}
         <span>
           <strong>Vérification en cours</strong>
-          Ton profil sera visible après validation.
+          Votre profil sera visible après validation.
           <br><button type="button" data-act="simulate">Valider (démo)</button>
         </span>
       </div>`}
@@ -42,7 +42,7 @@ function render() {
       <p class="daily-q">${esc(DAILY_QUESTION)}</p>
       ${u.daily && !editingDaily
         ? `<blockquote>${esc(u.daily)}</blockquote><button class="btn btn-link" type="button" data-act="dailyEdit" style="padding:0">Modifier</button>`
-        : `<textarea class="textarea" id="daily" maxlength="140" placeholder="Ta réponse, visible sur ton profil aujourd’hui">${esc(u.daily || '')}</textarea>
+        : `<textarea class="textarea" id="daily" maxlength="140" placeholder="Votre réponse, visible sur votre profil aujourd’hui">${esc(u.daily || '')}</textarea>
            <button class="btn btn-primary btn-block" type="button" data-act="dailySave" style="margin-top:10px"><span>Publier</span>${ARROW}</button>`}
     </section>
 
@@ -54,7 +54,7 @@ function render() {
     <p class="eyebrow" style="margin:28px 0 12px">Aperçu</p>
     <article class="card">
       <div class="card-photo portrait" style="--a:#2E2822;--b:#9C8466">
-        ${main ? `<img src="${esc(main)}" alt="Ta photo principale">` : ''}
+        ${main ? `<img src="${esc(main)}" alt="Votre photo principale">` : ''}
         <div class="card-id">
           <h2>${esc(u.firstName)} <span class="age">${age ?? ''}</span>${verified ? `<span class="verified" title="Profil vérifié">${ICON.verified}</span>` : ''}</h2>
           ${verified ? '' : '<p>En attente</p>'}
@@ -109,7 +109,7 @@ function noticedBlock() {
   if (!list.length) return '';
   return `
     <section class="noticed-block">
-      <p class="eyebrow">Ils t’ont remarqué · ${list.length}</p>
+      <p class="eyebrow">Ils vous ont remarqué · ${list.length}</p>
       <div class="noticed-row">
         ${list.map((x) => `
           <a class="noticed-item" href="membre.html?id=${encodeURIComponent(x.id)}">
@@ -131,11 +131,11 @@ function voiceRecBlock(u) {
   if (u.voice) {
     return `<div class="voice"><audio id="my-voice" src="${u.voice}" preload="metadata"></audio>
       <button class="voice-play" type="button" data-act="voicePlay" aria-label="Écouter">▶</button>
-      <span class="muted small" style="flex:1">Ta présentation vocale</span>
+      <span class="muted small" style="flex:1">Votre présentation vocale</span>
       <button class="btn btn-link" type="button" data-act="voiceDel" style="padding:0">Supprimer</button></div>`;
   }
   return `<button class="btn btn-ghost btn-block" type="button" data-act="voiceRec">Enregistrer ma voix</button>
-    <p class="fineprint">Dis bonjour, parle de toi. 15 secondes maximum.</p>`;
+    <p class="fineprint">Dites bonjour, parlez de vous. 15 secondes maximum.</p>`;
 }
 
 async function startRecording() {
@@ -190,7 +190,7 @@ const ACTIONS = {
   dailyEdit() { editingDaily = true; render(); $('#daily')?.focus(); },
   dailySave() {
     const v = $('#daily').value.trim();
-    if (v.length < 2) return toast('Écris quelques mots');
+    if (v.length < 2) return toast('Écrivez quelques mots');
     state.user.daily = v; editingDaily = false; save(state); render(); toast('Réponse publiée');
   },
   voiceRec: () => startRecording(),
@@ -210,7 +210,7 @@ const ACTIONS = {
   },
   delete() {
     const { sheet, close } = openSheet(`
-      <h2 class="h2">Supprimer ton compte ?</h2>
+      <h2 class="h2">Supprimer votre compte ?</h2>
       <p class="muted">Tout sera effacé définitivement.</p>
       <div class="actions">
         <button class="btn btn-danger btn-block" type="button" id="confirm"><span>Supprimer</span>${ARROW}</button>

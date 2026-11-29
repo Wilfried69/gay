@@ -54,7 +54,7 @@ export const MEMBERS = {
     languages: ['Français', 'Anglais'],
     children: 'Un jour, peut-être',
     prompts: [
-      { q: 'On s’entendra si', a: 'Tu préfères une vraie conversation à cent messages.' },
+      { q: 'On s’entendra si', a: 'Vous préférez une vraie conversation à cent messages.' },
     ],
     interests: ['Cuisine', 'Voyages', 'Cinéma', 'Course à pied'],
     photos: [
@@ -71,7 +71,7 @@ export const MEMBERS = {
     id: 'karim', firstName: 'Karim', age: 31, city: 'Lyon', district: '3e', verified: true,
     intention: 'serieux', position: 'Versatile', couple: 'À discuter', visibility: 'Out', zodiac: 'Balance',
     job: 'Médecin', height: '1,76 m', weight: '72 kg', languages: ['Français', 'Arabe'], children: 'Oui',
-    prompts: [{ q: 'On s’entendra si', a: 'Tu aimes les longues marches et les silences confortables.' }],
+    prompts: [{ q: 'On s’entendra si', a: 'Vous aimez les longues marches et les silences confortables.' }],
     interests: ['Musique', 'Lecture', 'Randonnée'],
     photos: [['#22262B', '#66737D']],
     likedYou: true,
@@ -98,7 +98,7 @@ export const MEMBERS = {
 };
 
 // Question du jour (la même pour tous, change chaque jour côté serveur)
-export const DAILY_QUESTION = 'Ton dernier coup de cœur culturel ?';
+export const DAILY_QUESTION = 'Votre dernier coup de cœur culturel ?';
 
 // Profil de démonstration utilisé pour les points communs tant qu'on n'est pas inscrit
 export const DEMO_ME = {

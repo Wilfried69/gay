@@ -9,7 +9,7 @@ registerSW();
 const app = $('#app');
 const id = new URLSearchParams(location.search).get('id') || 'maxime';
 const m = MEMBERS[id];
-// Démo : les champs absents de ton profil sont complétés par un profil d'exemple
+// Démo : les champs absents de votre profil sont complétés par un profil d'exemple
 const me = { ...DEMO_ME, ...(state.user || {}) };
 // Une conversation existe déjà : l'intérêt est réciproque
 let matched = !!state.chats?.[id];
@@ -40,7 +40,6 @@ function commons() {
     ['couple', 'Le couple', same('couple') && m.couple],
     ['position', 'Positions', positionsMatch() && 'Compatibles'],
     ['visibility', 'Visibilité', same('visibility') && m.visibility],
-    ['zodiac', 'Signe', same('zodiac') && m.zodiac],
     ['children', 'Enfants', same('children') && m.children],
     ['languages', 'Langues', inter('languages').join(', ')],
     ['interests', 'Intérêts', inter('interests').join(' · ')],
@@ -98,7 +97,7 @@ function render() {
       <section class="m-hero">
         ${photo(p1, '', `Photo de ${m.firstName}`)}
         <div class="m-id">
-          ${m.likedYou && !matched ? '<span class="noticed">Il t’a remarqué</span>' : ''}
+          ${m.likedYou && !matched ? '<span class="noticed">Il vous a remarqué</span>' : ''}
           ${matched ? '<span class="noticed">C’est réciproque</span>' : ''}
           <h1>${esc(m.firstName)} <span class="age">${m.age}</span>${m.verified ? `<span class="verified" title="Profil vérifié">${ICON.verified}</span>` : ''}</h1>
           <p>${esc(m.city)}${m.district ? ` ${esc(m.district)}` : ''}</p>
@@ -251,9 +250,9 @@ const ACTIONS = {
 /* ---------- 7. C'est réciproque ---------- */
 function openMatch() {
   openSheet(`
-    <p class="eyebrow">Il t’avait remarqué</p>
+    <p class="eyebrow">Il vous avait remarqué</p>
     <h2 class="match-title">C’est <em>réciproque.</em></h2>
-    <p class="muted">${esc(m.firstName)} et toi vous plaisez. Faites connaissance.</p>
+    <p class="muted">${esc(m.firstName)} et vous vous plaisez. Faites connaissance.</p>
     <div class="actions">
       <a class="btn btn-primary btn-block" href="conversation.html?id=${encodeURIComponent(m.id)}"><span>Écrire à ${esc(m.firstName)}</span>${ARROW}</a>
       <button class="btn btn-link btn-block" type="button" data-close>Plus tard</button>
