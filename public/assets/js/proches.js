@@ -3,6 +3,7 @@ import { $, esc, load, save, applySettings, registerSW, toast, tabbar } from './
 import { ICON, SILHOUETTE } from './icons.js';
 import { MEMBERS, DEMO_ME } from './data.js';
 import { commons, proximity } from './match.js';
+import { WINK_ICON, sendWink, winked, winkMessage } from './wink.js';
 
 const state = load();
 applySettings(state.settings);
@@ -39,11 +40,12 @@ function card({ m, n, liked }) {
       <div class="near-info">
         <a class="near-name" href="${href}">${esc(m.firstName)} <span class="age">${m.age}</span>${m.verified ? `<span class="verified">${ICON.verified}</span>` : ''}</a>
         <span class="near-place">${esc(place(m))}</span>
-        <span class="near-meta"><em>${n}</em> en commun${m.likedYou ? ' · <b>Il vous a remarqué</b>' : ''}</span>
+        <span class="near-meta"><em>${n}</em> en commun${m.likedYou ? ' · <b>Il vous a remarqué</b>' : m.winkedYou ? ' · <b>Clin d’œil reçu</b>' : ''}</span>
         <div class="near-actions">
           ${liked
             ? '<span class="near-sent">Intérêt envoyé</span>'
             : `<button class="near-btn" type="button" data-pass="${esc(m.id)}" aria-label="Passer ${esc(m.firstName)}">Passer</button>
+               <button class="near-btn wink ${winked(state, m.id) ? 'on' : ''}" type="button" data-wink="${esc(m.id)}" aria-label="Clin d’œil à ${esc(m.firstName)}">${WINK_ICON}</button>
                <a class="near-btn like" href="${href}&act=like">Intéressé</a>`}
         </div>
       </div>
@@ -75,6 +77,14 @@ function render() {
 }
 
 app.addEventListener('click', (e) => {
+  const w = e.target.closest('[data-wink]')?.dataset.wink;
+  if (w) {
+    const r = sendWink(state, w);
+    toast(winkMessage(r, MEMBERS[w].firstName));
+    if (r === 'mutual') setTimeout(() => (location.href = `conversation.html?id=${encodeURIComponent(w)}`), 900);
+    else render();
+    return;
+  }
   const id = e.target.closest('[data-pass]')?.dataset.pass;
   if (!id) return;
   const el = app.querySelector(`.near-row[data-id="${CSS.escape(id)}"]`);

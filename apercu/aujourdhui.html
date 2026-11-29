@@ -102,7 +102,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .info .meta { font-size: .78rem; color: var(--ink-2); }
 .info .meta em { font: italic 400 1.15rem/1 var(--serif); color: var(--neon); margin-right: 2px; }
 .info .meta b { font-weight: 600; color: var(--neon); }
-.acts { margin-top: auto; padding-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.acts { margin-top: auto; padding-top: 8px; display: grid; grid-template-columns: 1fr 44px 1fr; gap: 6px; }
+.act.wink { padding: 0; }
+.act.wink svg { width: 20px; height: 20px; }
+.act.wink.on { border-color: var(--neon); color: var(--neon); }
+.wink-text { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--neon); }
+.wink-text svg { width: 16px; height: 16px; flex: none; }
+.wink-back { flex: none; min-height: 40px; padding: 0 12px; border: 1px solid var(--neon); color: var(--neon); font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .act { display: grid; place-items: center; min-height: 40px; border: 1px solid var(--line); font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
 .act.like { background: var(--neon); border-color: var(--neon); color: #0A0A0A; }
 .sent { grid-column: span 2; display: grid; place-items: center; min-height: 40px; font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--neon); }
@@ -218,6 +224,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     <div class="row" id="day"></div>
     <p class="fine">Les plus proches de chez vous d’abord. Nouvelles propositions demain.</p>
     <a class="btn-outline" href="#voisins">Voir tous les voisins</a>
+  </section>
+
+  <section class="block" aria-labelledby="h-winks">
+    <div class="block-head"><p class="eyebrow" id="h-winks">Clins d’œil reçus · 2</p></div>
+    <div class="convs" id="winks"></div>
   </section>
 
   <section class="block" aria-labelledby="h-noticed">
@@ -348,8 +359,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       { id: 'maxime', name: 'Maxime', age: 29, place: 'Lyon 4e', n: 6, noticed: true, colors: ['#2B2622', '#7A6A5C'], href: MAXIME },
       { id: 'hugo', name: 'Hugo', age: 27, place: 'Lyon 4e', n: 6, colors: ['#2E2A35', '#7F7890'] },
 
-      { id: 'romain', name: 'Romain', age: 33, place: 'Lyon 1er', n: 6, colors: ['#2A2421', '#80695A'] },
-      { id: 'nathan', name: 'Nathan', age: 30, place: 'Lyon 9e', n: 6, colors: ['#1F2621', '#5E7466'] },
+      { id: 'romain', name: 'Romain', age: 33, place: 'Lyon 1er', n: 6, wink: true, colors: ['#2A2421', '#80695A'] },
+      { id: 'nathan', name: 'Nathan', age: 30, place: 'Lyon 9e', n: 6, wink: true, colors: ['#1F2621', '#5E7466'] },
     ]],
     ['Ailleurs', [
       { id: 'thomas', name: 'Thomas', age: 35, place: 'Lyon 2e', n: 6, noticed: true, colors: ['#2C2A22', '#857F60'] },
@@ -357,7 +368,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       { id: 'louis', name: 'Louis', age: 36, place: 'Villeurbanne', n: 3, colors: ['#262626', '#6E6E6E'] },
     ]],
   ];
-  const passed = new Set(), liked = new Set();
+  const passed = new Set(), liked = new Set(), winked = new Set();
+  const WINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect x="7.4" y="8.4" width="2.6" height="2.6" fill="currentColor" stroke="none"/><path d="M13.8 10.6l1.8-1.8 1.8 1.8"/><path d="M8 14.2c1 2 2.4 3 4 3s3-1 4-3"/></svg>';
   const line = (m) => {
     const link = m.href ? `href="${m.href}" target="_blank" rel="noopener"` : 'href="#" data-demo';
     return `
@@ -366,10 +378,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       <div class="info">
         <a class="nm" ${link}>${m.name} <span class="age">${m.age}</span>${BADGE}</a>
         <span class="pl">${m.place}</span>
-        <span class="meta"><em>${m.n}</em> en commun${m.noticed ? ' · <b>Il vous a remarqué</b>' : ''}</span>
+        <span class="meta"><em>${m.n}</em> en commun${m.noticed ? ' · <b>Il vous a remarqué</b>' : m.wink ? ' · <b>Clin d’œil reçu</b>' : ''}</span>
         <div class="acts">${liked.has(m.id)
           ? '<span class="sent">Intérêt envoyé</span>'
-          : `<button class="act" type="button" data-pass="${m.id}">Passer</button><button class="act like" type="button" data-like="${m.id}">Intéressé</button>`}</div>
+          : `<button class="act" type="button" data-pass="${m.id}">Passer</button><button class="act wink ${winked.has(m.id) ? 'on' : ''}" type="button" data-wink="${m.id}" aria-label="Clin d’œil à ${m.name}">${WINK}</button><button class="act like" type="button" data-like="${m.id}">Intéressé</button>`}</div>
       </div>
     </article>`;
   };
@@ -380,6 +392,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       : '<p class="intro">Vous avez tout vu. De nouveaux profils arrivent chaque jour.</p>';
   };
   renderNear();
+  const renderWinks = () => {
+    const list = [['romain', 'Romain', 33, 'Lyon 1er', ['#2A2421', '#80695A']], ['nathan', 'Nathan', 30, 'Lyon 9e', ['#1F2621', '#5E7466']]];
+    $('#winks').innerHTML = list.map(([id, n, a, pl, c]) => `
+      <div class="conv">
+        ${photo(c)}
+        <span class="conv-main"><span class="conv-name">${n}, ${a} <span style="color:var(--muted);font-weight:400">· ${pl}</span></span><span class="wink-text">${WINK}Vous fait un clin d’œil · Vous m’intriguez</span></span>
+        ${winked.has(id) ? '<span class="wink-text">Réciproque</span>' : `<button class="wink-back" type="button" data-wink="${id}">Renvoyer</button>`}
+      </div>`).join('');
+  };
+  renderWinks();
 
   // ---------- Ma fiche (démo : les modifications restent dans la page) ----------
   const ME = {
@@ -496,6 +518,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       passed.add(id); el.classList.add('leaving');
       toast(`${el.querySelector('.nm').firstChild.textContent.trim()} passé`);
       setTimeout(renderNear, 260);
+      return;
+    }
+    const w = e.target.closest('[data-wink]');
+    if (w) {
+      const id = w.dataset.wink, name = id[0].toUpperCase() + id.slice(1);
+      if (winked.has(id)) { toast(`Vous avez déjà fait un clin d’œil à ${name}`); return; }
+      winked.add(id); renderNear(); renderWinks();
+      toast(['romain', 'nathan', 'maxime', 'thomas', 'karim'].includes(id) ? `C’est réciproque. Écrivez à ${name}` : `Clin d’œil envoyé à ${name}`);
       return;
     }
     const l = e.target.closest('[data-like]');

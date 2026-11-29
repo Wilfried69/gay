@@ -2,6 +2,7 @@ import { $, esc, load, save, applySettings, registerSW, toast, openSheet } from 
 import { ICON, ARROW, SILHOUETTE } from './icons.js';
 import { INTENTIONS, MEMBERS, REPORT_REASONS, DEMO_ME } from './data.js';
 import { commons } from './match.js';
+import { WINK_ICON, WINK_MEANING, sendWink, winked, winkMessage } from './wink.js';
 
 const state = load();
 applySettings(state.settings);
@@ -62,6 +63,7 @@ function render() {
   const actions = matched
     ? `<a class="btn btn-primary m-full" href="conversation.html?id=${encodeURIComponent(m.id)}"><span>Écrire à ${esc(m.firstName)}</span>${ARROW}</a>`
     : `<button class="btn btn-ghost" type="button" data-act="pass">Passer</button>
+       <button class="wink-btn ${winked(state, m.id) ? 'on' : ''}" type="button" data-act="wink" aria-label="Faire un clin d’œil à ${esc(m.firstName)} : ${WINK_MEANING}" title="Clin d’œil · ${WINK_MEANING}">${WINK_ICON}</button>
        <button class="btn btn-primary" type="button" data-act="like" ${liked ? 'disabled' : ''}><span>${liked ? 'Envoyé' : 'Intéressé'}</span>${ARROW}</button>`;
 
   app.innerHTML = `
@@ -76,6 +78,7 @@ function render() {
         ${m.photos.length > 1 ? `<div class="m-dots" aria-hidden="true">${m.photos.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>` : ''}
         <div class="m-id">
           ${m.likedYou && !matched ? '<span class="noticed">Il vous a remarqué</span>' : ''}
+          ${m.winkedYou && !matched ? '<span class="noticed">Clin d’œil · Vous m’intriguez</span>' : ''}
           ${matched ? '<span class="noticed">C’est réciproque</span>' : ''}
           <h1>${esc(m.firstName)} <span class="age">${m.age}</span>${m.verified ? `<span class="verified" title="Profil vérifié">${ICON.verified}</span>` : ''}</h1>
           <p>${esc(m.city)}${m.district ? ` ${esc(m.district)}` : ''}</p>
@@ -175,6 +178,12 @@ const ACTIONS = {
       render();
       toast(`${m.firstName} sera prévenu si c’est réciproque`);
     }
+  },
+  wink() {
+    const r = sendWink(state, m.id);
+    if (r === 'mutual') { matched = true; liked = true; render(); }
+    else render();
+    toast(winkMessage(r, m.firstName));
   },
   pass() {
     state.passed = [...new Set([...(state.passed || []), m.id])];

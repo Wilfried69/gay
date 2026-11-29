@@ -979,3 +979,21 @@ body:has(.tabbar) #app { padding-bottom: calc(var(--safe-b) + 92px); }
 .with-unit .input { flex: 1; }
 .unit { font-size: .9rem; color: var(--muted); }
 .sheet-photo { display: block; width: 100%; max-height: 46dvh; object-fit: cover; margin: 12px 0 0; }
+
+/* ---------- Clin d'œil ---------- */
+.m-actions { grid-template-columns: 1fr 56px 1.6fr; }
+.m-actions.single { grid-template-columns: 1fr; }
+.wink-btn { display: grid; place-items: center; min-height: 56px; border: 1px solid var(--line); color: var(--ink); }
+.wink-btn svg { width: 26px; height: 26px; }
+.wink-btn.on { border-color: var(--neon); color: var(--neon); }
+.near-info .near-actions { grid-template-columns: 1fr 44px 1fr; }
+.near-btn.wink { padding: 0; }
+.near-btn.wink svg { width: 20px; height: 20px; }
+.near-btn.wink.on { border-color: var(--neon); color: var(--neon); }
+.wink-list { border-top: 1px solid var(--line); }
+.wink-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.wink-main { flex: 1; min-width: 0; display: grid; gap: 4px; text-decoration: none; }
+.wink-text { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--neon); }
+.wink-text svg { width: 16px; height: 16px; flex: none; }
+.wink-back { flex: none; min-height: 40px; padding: 0 12px; border: 1px solid var(--neon); color: var(--neon); font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+@media (max-width: 360px) { .near-btn.wink svg { display: block; } }

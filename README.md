@@ -55,6 +55,8 @@ public/
 - **Présentation vocale** : 15 s au micro sur Mon profil ; lecteur sur le profil d'un membre (démo : voix de synthèse).
 - **Proposer un verre** : depuis la conversation, avec une phrase personnelle, un lieu et un créneau.
 
+- **Clin d'œil** (« Vous m'intriguez ») : un appui sur un profil ou dans Voisins, 10 par jour ; reçus sur Aujourd'hui avec « Renvoyer » ; réciproque, la conversation s'ouvre.
+
 ## À venir (serveur PHP + MySQL)
 
 Pour l'instant les données restent dans le navigateur (`localStorage`). Prochaines étapes :

@@ -106,6 +106,7 @@ export const MEMBERS = {
     interests: ['Lecture', 'Cuisine', 'Théâtre'],
     photos: [['#2A2421', '#80695A']],
     likedYou: false,
+    winkedYou: true, // vous a fait un clin d'œil
   },
   nathan: {
     id: 'nathan', firstName: 'Nathan', age: 30, city: 'Lyon', district: '9e', verified: true,
@@ -115,6 +116,7 @@ export const MEMBERS = {
     interests: ['Course à pied', 'Voyages', 'Cuisine'],
     photos: [['#1F2621', '#5E7466']],
     likedYou: false,
+    winkedYou: true, // vous a fait un clin d'œil
   },
   adrien: {
     id: 'adrien', firstName: 'Adrien', age: 28, city: 'Lyon', district: '4e', verified: true,

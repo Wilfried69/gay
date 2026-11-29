@@ -1,8 +1,9 @@
 // Page « Aujourd'hui » : ce que voit l'utilisateur après sa connexion.
-import { $, esc, load, save, applySettings, registerSW, tabbar } from './common.js';
+import { $, esc, load, save, applySettings, registerSW, tabbar, toast } from './common.js';
 import { ICON, SILHOUETTE } from './icons.js';
 import { MEMBERS, DEMO_ME } from './data.js';
 import { commons, proximity } from './match.js';
+import { WINK_ICON, WINK_MEANING, sendWink, winked, winkMessage } from './wink.js';
 
 const state = load();
 applySettings(state.settings);
@@ -79,6 +80,8 @@ function render() {
       <a class="btn btn-ghost btn-block" href="proches.html" style="margin-top:14px">Voir tous les voisins</a>
     </section>
 
+    ${winksBlock()}
+
     ${noticed.length ? `
       <section class="block noticed-block">
         <p class="eyebrow">Ils vous ont remarqué · ${noticed.length}</p>
@@ -103,6 +106,37 @@ function render() {
     ${tabbar('today', { messages: chats.filter((c) => c.last?.from === 'them').length })}
   `;
 }
+
+/* ---------- Clins d'œil reçus ---------- */
+function winksBlock() {
+  const list = Object.values(MEMBERS).filter((x) => x.winkedYou && !excluded.has(x.id) && !state.chats?.[x.id]);
+  if (!list.length) return '';
+  return `
+    <section class="block">
+      <p class="eyebrow" style="margin-bottom:12px">Clins d’œil reçus · ${list.length}</p>
+      <div class="wink-list">${list.map((x) => {
+        const [a, b] = x.photos[0];
+        return `
+        <div class="wink-row">
+          <a class="portrait conv-avatar" href="membre.html?id=${encodeURIComponent(x.id)}" style="--a:${a};--b:${b}" aria-label="Voir le profil de ${esc(x.firstName)}">${SILHOUETTE}</a>
+          <a class="wink-main" href="membre.html?id=${encodeURIComponent(x.id)}">
+            <span class="conv-name">${esc(x.firstName)}, ${x.age} <span class="muted small">· ${esc(place(x))}</span></span>
+            <span class="wink-text">${WINK_ICON}Vous fait un clin d’œil · ${WINK_MEANING}</span>
+          </a>
+          <button class="wink-back" type="button" data-wink-back="${esc(x.id)}">Renvoyer</button>
+        </div>`;
+      }).join('')}</div>
+    </section>`;
+}
+
+app.addEventListener('click', (e) => {
+  const id = e.target.closest('[data-wink-back]')?.dataset.winkBack;
+  if (!id) return;
+  const r = sendWink(state, id);
+  toast(winkMessage(r, MEMBERS[id].firstName));
+  if (r === 'mutual') setTimeout(() => (location.href = `conversation.html?id=${encodeURIComponent(id)}`), 900);
+  else render();
+});
 
 export function convRow({ m, last: l }) {
   const [a, b] = m.photos[0];
