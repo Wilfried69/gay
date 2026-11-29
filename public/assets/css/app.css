@@ -739,3 +739,17 @@ body:has(.m-actions) .toast { bottom: calc(var(--safe-b) + 96px); }
 .composer .send:disabled { background: var(--surface-2); color: var(--muted); }
 .composer .send svg { width: 20px; height: 20px; }
 body:has(.composer) .toast { bottom: calc(var(--safe-b) + 84px); }
+
+/* ---------- Points en commun ---------- */
+.common-card { margin: 0 0 22px; padding: 18px 16px 6px; border: 1px solid var(--line); background: var(--surface); }
+.cc-gauge { display: flex; gap: 4px; margin-bottom: 16px; }
+.cc-gauge i { flex: 1; height: 6px; background: var(--surface-2); }
+.cc-gauge i.on { background: var(--neon); }
+.cc-title { margin: 0 0 10px; font: 400 1.7rem/1.1 var(--serif); letter-spacing: -.01em; }
+.cc-title em { font-style: italic; font-size: 2.6rem; line-height: .8; color: var(--neon); margin: 0 2px; }
+.cc-list { margin: 0; }
+.cc-list div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+.cc-list dt { flex: none; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cc-list dd { margin: 0; text-align: right; font-size: .95rem; }
+/* Dans la grille d'infos : champ partagé avec toi */
+.facts .shared dt::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; vertical-align: 2px; background: var(--neon); }

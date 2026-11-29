@@ -48,12 +48,11 @@ export const MEMBERS = {
     couple: 'Ouvert',
     visibility: 'Out',
     zodiac: 'Bélier',
-    facts: [
-      ['Métier', 'Architecte d’intérieur'],
-      ['Taille', '1,80 m'],
-      ['Langues', 'Français, anglais'],
-      ['Enfants', 'Un jour, peut-être'],
-    ],
+    job: 'Architecte d’intérieur',
+    height: '1,80 m',
+    weight: '75 kg',
+    languages: ['Français', 'Anglais'],
+    children: 'Un jour, peut-être',
     prompts: [
       { q: 'On s’entendra si', a: 'Tu préfères une vraie conversation à cent messages.' },
     ],
@@ -71,7 +70,7 @@ export const MEMBERS = {
   karim: {
     id: 'karim', firstName: 'Karim', age: 31, city: 'Lyon', district: '3e', verified: true,
     intention: 'serieux', position: 'Versatile', couple: 'À discuter', visibility: 'Out', zodiac: 'Balance',
-    facts: [['Métier', 'Médecin'], ['Taille', '1,76 m']],
+    job: 'Médecin', height: '1,76 m', weight: '72 kg', languages: ['Français', 'Arabe'], children: 'Oui',
     prompts: [{ q: 'On s’entendra si', a: 'Tu aimes les longues marches et les silences confortables.' }],
     interests: ['Musique', 'Lecture', 'Randonnée'],
     photos: [['#22262B', '#66737D']],
@@ -81,7 +80,7 @@ export const MEMBERS = {
   thomas: {
     id: 'thomas', firstName: 'Thomas', age: 35, city: 'Lyon', district: '2e', verified: true,
     intention: 'durable', position: 'Passif', couple: 'Exclusif', visibility: 'Out auprès des proches', zodiac: 'Cancer',
-    facts: [['Métier', 'Avocat'], ['Taille', '1,85 m']],
+    job: 'Avocat', height: '1,85 m', weight: '84 kg', languages: ['Français'], children: 'Non',
     prompts: [{ q: 'Je suis fier de', a: 'Avoir appris à dire ce que je ressens.' }],
     interests: ['Vin', 'Théâtre', 'Cuisine'],
     photos: [['#2C2A22', '#857F60']],
@@ -90,7 +89,7 @@ export const MEMBERS = {
   hugo: {
     id: 'hugo', firstName: 'Hugo', age: 27, city: 'Lyon', district: '4e', verified: true,
     intention: 'amitie', position: 'Versatile', couple: 'Ouvert', visibility: 'Out', zodiac: 'Gémeaux',
-    facts: [['Métier', 'Musicien']],
+    job: 'Musicien', height: '1,74 m', weight: '66 kg', languages: ['Français', 'Anglais'], children: 'Non',
     prompts: [{ q: 'Mon plus beau voyage', a: 'Lisbonne, un carnet, aucun plan.' }],
     interests: ['Musique', 'Voyages', 'Danse'],
     photos: [['#2E2A35', '#7F7890']],
@@ -102,7 +101,10 @@ export const MEMBERS = {
 export const DAILY_QUESTION = 'Ton dernier coup de cœur culturel ?';
 
 // Profil de démonstration utilisé pour les points communs tant qu'on n'est pas inscrit
-export const DEMO_ME = { intention: 'durable', interests: ['Cuisine', 'Voyages', 'Lecture'], zodiac: 'Bélier' };
+export const DEMO_ME = {
+  city: 'Lyon', intention: 'durable', couple: 'Ouvert', position: 'Passif', visibility: 'Out auprès des proches',
+  zodiac: 'Bélier', children: 'Non', languages: ['Français', 'Espagnol'], interests: ['Cuisine', 'Voyages', 'Lecture'],
+};
 
 // Démo : réponses automatiques dans la conversation
 export const DEMO_REPLIES = {

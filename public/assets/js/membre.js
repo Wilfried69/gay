@@ -9,7 +9,8 @@ registerSW();
 const app = $('#app');
 const id = new URLSearchParams(location.search).get('id') || 'maxime';
 const m = MEMBERS[id];
-const me = state.user || DEMO_ME; // pour les points communs
+// Démo : les champs absents de ton profil sont complétés par un profil d'exemple
+const me = { ...DEMO_ME, ...(state.user || {}) };
 // Une conversation existe déjà : l'intérêt est réciproque
 let matched = !!state.chats?.[id];
 let liked = matched;
@@ -23,14 +24,39 @@ const photo = ([a, b], cls, label) =>
 const promptBlock = (p) => p ? `<div class="prompt"><p class="eyebrow">${esc(p.q)}</p><blockquote>${esc(p.a)}</blockquote></div>` : '';
 
 /* ---------- 1. Points communs ---------- */
+const same = (k) => me[k] && m[k] && me[k] === m[k];
+const inter = (k) => (m[k] || []).filter((x) => (me[k] || []).includes(x));
+// Actif ↔ Passif, Versatile ↔ tous
+const positionsMatch = () => {
+  const a = me.position, b = m.position;
+  if (!a || !b) return false;
+  return a === 'Versatile' || b === 'Versatile' || (a === 'Actif' && b === 'Passif') || (a === 'Passif' && b === 'Actif');
+};
 function commons() {
-  const list = (m.interests || []).filter((t) => (me.interests || []).includes(t));
-  if (me.intention && me.intention === m.intention) {
-    const label = INTENTIONS.find((i) => i.id === m.intention)?.label;
-    if (label) list.unshift(`${label}, tous les deux`);
-  }
-  if (me.zodiac && me.zodiac === m.zodiac) list.push(`${m.zodiac} tous les deux`);
-  return list;
+  const intention = INTENTIONS.find((i) => i.id === m.intention)?.label;
+  const checks = [
+    ['intention', 'Recherche', same('intention') && intention],
+    ['couple', 'Le couple', same('couple') && m.couple],
+    ['position', 'Positions', positionsMatch() && 'Compatibles'],
+    ['visibility', 'Visibilité', same('visibility') && m.visibility],
+    ['zodiac', 'Signe', same('zodiac') && m.zodiac],
+    ['children', 'Enfants', same('children') && m.children],
+    ['languages', 'Langues', inter('languages').join(', ')],
+    ['interests', 'Intérêts', inter('interests').join(' · ')],
+    ['city', 'Ville', same('city') && m.city],
+  ];
+  const shared = checks.filter(([, , v]) => v).map(([key, label, value]) => ({ key, label, value }));
+  return { shared, total: checks.length, keys: new Set(shared.map((x) => x.key)) };
+}
+
+function commonCard({ shared, total }) {
+  if (!shared.length) return '';
+  return `
+    <section class="common-card" aria-label="Points en commun">
+      <div class="cc-gauge" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i class="${i < shared.length ? 'on' : ''}"></i>`).join('')}</div>
+      <p class="cc-title">Vous avez <em>${shared.length}</em> point${shared.length > 1 ? 's' : ''} en commun</p>
+      <dl class="cc-list">${shared.map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('')}</dl>
+    </section>`;
 }
 
 /* ---------- 4. Présentation vocale ---------- */
@@ -51,6 +77,7 @@ function render() {
   const [p1, p2, p3] = m.photos;
   const [q1, q2] = m.prompts;
   const common = commons();
+  const mark = (key) => common.keys.has(key) ? ' class="shared"' : '';
 
   const actions = matched
     ? `<a class="btn btn-primary m-full" href="conversation.html?id=${encodeURIComponent(m.id)}"><span>Écrire à ${esc(m.firstName)}</span>${ARROW}</a>`
@@ -75,23 +102,22 @@ function render() {
       </section>
 
       <div class="m-body">
-        ${common.length ? `
-          <div class="common">
-            <p class="eyebrow">En commun</p>
-            <div class="chips">${common.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
-          </div>` : ''}
+        ${commonCard(common)}
 
         ${voiceBlock()}
 
         <dl class="facts">${[
-          ...(intention ? [['Recherche', intention.label]] : []),
-          ...(m.couple ? [['Le couple pour moi', m.couple]] : []),
-          ...(m.position ? [['Position', m.position]] : []),
-          ...(m.visibility ? [['Visibilité', m.visibility]] : []),
-          ...m.facts.slice(0, 2),
-          ...(m.zodiac ? [['Signe astro', m.zodiac]] : []),
-          ...m.facts.slice(2),
-        ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+          ['intention', 'Recherche', intention?.label],
+          ['couple', 'Le couple pour moi', m.couple],
+          ['position', 'Position', m.position],
+          ['visibility', 'Visibilité', m.visibility],
+          ['job', 'Métier', m.job],
+          ['zodiac', 'Signe astro', m.zodiac],
+          ['height', 'Taille', m.height],
+          ['weight', 'Poids', m.weight],
+          ['languages', 'Langues', (m.languages || []).join(', ')],
+          ['children', 'Enfants', m.children],
+        ].filter(([, , v]) => v).map(([key, k, v]) => `<div${mark(key)}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 
         ${promptBlock(q1)}
 
