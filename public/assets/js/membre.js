@@ -1,6 +1,6 @@
 import { $, esc, load, save, applySettings, registerSW, toast, openSheet } from './common.js';
 import { ICON, ARROW, SILHOUETTE } from './icons.js';
-import { INTENTIONS, MEMBERS, REPORT_REASONS, DAILY_QUESTION, DEMO_ME } from './data.js';
+import { INTENTIONS, MEMBERS, REPORT_REASONS, DEMO_ME } from './data.js';
 
 const state = load();
 applySettings(state.settings);
@@ -14,7 +14,8 @@ const me = { ...DEMO_ME, ...(state.user || {}) };
 // Une conversation existe déjà : l'intérêt est réciproque
 let matched = !!state.chats?.[id];
 let liked = matched;
-let commonOpen = false; // la liste des points communs se dévoile avec « + »
+let commonOpen = false;
+let answered = false; // réponse envoyée à sa question // la liste des points communs se dévoile avec « + »
 
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
@@ -124,11 +125,16 @@ function render() {
 
         ${promptBlock(q1)}
 
-        ${m.daily ? `
-          <div class="prompt daily">
-            <p class="eyebrow">Question du jour</p>
-            <p class="daily-q">${esc(DAILY_QUESTION)}</p>
-            <blockquote>${esc(m.daily)}</blockquote>
+        ${m.question ? `
+          <div class="prompt ask">
+            <p class="eyebrow">Sa question</p>
+            <p class="ask-q">${esc(m.question)}</p>
+            ${answered
+              ? '<p class="ask-done">Réponse envoyée</p>'
+              : liked
+                ? ''
+                : `<button class="btn btn-ghost btn-block" type="button" data-act="answer">Répondre</button>
+                   <p class="fineprint">Seules les personnes qui montrent leur intérêt peuvent répondre.</p>`}
           </div>` : ''}
 
         ${promptBlock(q2)}
@@ -173,7 +179,13 @@ const ACTIONS = {
     window.speechSynthesis.speak(u);
     setTimeout(() => speaking && stopVoice(), (m.voice.duration + 2) * 1000);
   },
+  // « Intéressé » ou « Répondre » : on passe d'abord par sa question
+  answer: () => openQuestion(),
   like() {
+    if (m.question && !answered) return openQuestion();
+    sendInterest();
+  },
+  _like() {
     liked = true;
     if (m.likedYou) {
       matched = true;
@@ -242,6 +254,33 @@ const ACTIONS = {
     });
   },
 };
+
+/* ---------- Sa question : réponse réservée aux intéressés ---------- */
+const FORBIDDEN = /(https?:\/\/|www\.|\.(com|fr|net|io)\b|@\w|(?:\d[\s.-]?){8,})/i;
+function sendInterest() { ACTIONS._like(); }
+function openQuestion() {
+  const { sheet, close } = openSheet(`
+    <p class="eyebrow">${esc(m.firstName)} vous pose une question</p>
+    <p class="ask-q" style="margin:4px 0 16px">${esc(m.question)}</p>
+    <label class="sr-only" for="q-answer">Votre réponse</label>
+    <textarea class="textarea" id="q-answer" maxlength="200" placeholder="Votre réponse…"></textarea>
+    <span class="hint" id="q-count">0 / 200</span>
+    <div class="actions">
+      <button class="btn btn-primary btn-block" type="button" id="q-send" disabled><span>Envoyer avec mon intérêt</span>${ARROW}</button>
+      <button class="btn btn-link btn-block" type="button" id="q-skip">Envoyer sans répondre</button>
+    </div>`);
+  const ta = $('#q-answer', sheet), send = $('#q-send', sheet);
+  ta.addEventListener('input', () => { send.disabled = ta.value.trim().length < 2; $('#q-count', sheet).textContent = `${ta.value.length} / 200`; });
+  send.addEventListener('click', () => {
+    if (FORBIDDEN.test(ta.value)) return toast('Pas de liens ni de numéros dans une réponse');
+    // Plus tard : envoi à l'API (intérêt + réponse), visible par lui seul.
+    answered = true;
+    close();
+    sendInterest();
+  });
+  $('#q-skip', sheet).addEventListener('click', () => { close(); sendInterest(); });
+  ta.focus();
+}
 
 /* ---------- 7. C'est réciproque ---------- */
 function openMatch() {

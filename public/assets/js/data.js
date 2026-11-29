@@ -63,7 +63,8 @@ export const MEMBERS = {
       ['#2A2620', '#6F6656'],
     ],
     likedYou: true, // « Il t'a remarqué »
-    daily: 'Une expo photo aux Subsistances. Je suis ressorti avec l’envie de voyager.',
+    // Sa question : seules les personnes qui montrent leur intérêt peuvent y répondre
+    question: 'Le dernier endroit qui vous a donné envie de partir ?',
     // Démo : la présentation vocale est lue par la synthèse vocale du téléphone
     voice: { duration: 14, script: 'Salut, moi c’est Maxime. J’aime cuisiner pour les gens que j’aime, et je cherche quelqu’un avec qui prendre le temps.' },
   },
@@ -75,7 +76,8 @@ export const MEMBERS = {
     interests: ['Musique', 'Lecture', 'Randonnée'],
     photos: [['#22262B', '#66737D']],
     likedYou: true,
-    daily: 'Le dernier album de Feu! Chatterton, en boucle.',
+    question: 'Votre chanson pour un dimanche matin ?',
+    answerToMe: 'Les cafés de la Croix-Rousse le matin. On s’y croirait en vacances.',
   },
   thomas: {
     id: 'thomas', firstName: 'Thomas', age: 35, city: 'Lyon', district: '2e', verified: true,
@@ -85,6 +87,7 @@ export const MEMBERS = {
     interests: ['Vin', 'Théâtre', 'Cuisine'],
     photos: [['#2C2A22', '#857F60']],
     likedYou: true,
+    answerToMe: 'Le vieux Lyon un soir de novembre, quand les rues sont vides.',
   },
   hugo: {
     id: 'hugo', firstName: 'Hugo', age: 27, city: 'Lyon', district: '4e', verified: true,
@@ -98,7 +101,7 @@ export const MEMBERS = {
 };
 
 // Question du jour (la même pour tous, change chaque jour côté serveur)
-export const DAILY_QUESTION = 'Votre dernier coup de cœur culturel ?';
+// (la « question du jour » commune a été remplacée par une question propre à chaque membre)
 
 // Profil de démonstration utilisé pour les points communs tant qu'on n'est pas inscrit
 export const DEMO_ME = {

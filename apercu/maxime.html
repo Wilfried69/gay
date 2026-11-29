@@ -131,6 +131,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .toast { position: fixed; z-index: 20; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 40px); padding: 12px 18px; background: var(--ink); color: var(--bg); font-size: .88rem; font-weight: 500; animation: toast 2.8s var(--ease) forwards; }
 @keyframes toast { 0% { opacity: 0; transform: translate(-50%, 8px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
 
+/* ---------- Sa question ---------- */
+.ask-btn { width: 100%; margin-top: 16px; }
+.fine { margin: 10px 0 0; font-size: .78rem; color: var(--muted); }
+.ask-done { margin: 14px 0 0; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--neon); }
+.backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.7); }
+.sheet { position: fixed; z-index: 31; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 480px; max-height: 90%; overflow-y: auto; background: var(--bg); padding: 14px max(20px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); animation: up .35s var(--ease); }
+@keyframes up { from { transform: translate(-50%, 100%); } to { transform: translate(-50%, 0); } }
+.sheet .grab { width: 40px; height: 1px; margin: 0 auto 18px; background: var(--muted); }
+.sheet .q { margin: 4px 0 16px; font: italic 400 1.45rem/1.3 var(--serif); text-wrap: balance; }
+.sheet textarea { width: 100%; min-height: 110px; padding: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 400 16px/1.5 var(--sans); resize: vertical; }
+.sheet textarea:focus { outline: none; border-color: var(--ink); }
+.sheet .count { display: block; margin-top: 6px; font-size: .78rem; color: var(--muted); }
+.sheet .stack { display: grid; gap: 8px; margin-top: 20px; }
+.btn-link { min-height: 48px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 6px; }
 .note { padding: 18px var(--gutter) 0; font-size: .78rem; color: var(--muted); text-align: center; }
 </style>
 
@@ -186,10 +200,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       <blockquote>Vous préférez une vraie conversation à cent messages.</blockquote>
     </div>
 
-    <div class="prompt">
-      <p class="eyebrow">Question du jour</p>
-      <p class="daily-q">Votre dernier coup de cœur culturel ?</p>
-      <blockquote>Une expo photo aux Subsistances. Je suis ressorti avec l’envie de voyager.</blockquote>
+    <div class="prompt" id="ask">
+      <p class="eyebrow">Sa question</p>
+      <blockquote>Le dernier endroit qui vous a donné envie de partir ?</blockquote>
+      <div id="ask-cta">
+        <button class="btn btn-ghost ask-btn" type="button" id="answer">Répondre</button>
+        <p class="fine">Seules les personnes qui montrent leur intérêt peuvent répondre.</p>
+      </div>
+      <p class="ask-done" id="ask-done" hidden>Réponse envoyée</p>
     </div>
 
     <div class="prompt">
@@ -266,7 +284,42 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   // Actions de démonstration
   const toast = (msg) => { document.querySelectorAll('.toast').forEach((t) => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2900); };
-  $('#like').addEventListener('click', (e) => { const b = e.currentTarget; b.disabled = true; b.querySelector('span').textContent = 'Envoyé'; toast('C’est réciproque. Maxime vous avait remarqué.'); });
+  // « Intéressé » ou « Répondre » : on passe par sa question (réponse réservée aux intéressés)
+  const like = $('#like');
+  const sendInterest = (withAnswer) => {
+    like.disabled = true; like.querySelector('span').textContent = 'Envoyé';
+    $('#ask-cta').hidden = true;
+    if (withAnswer) $('#ask-done').hidden = false;
+    toast('C’est réciproque. Maxime vous avait remarqué.');
+  };
+  const openQuestion = () => {
+    if (like.disabled) return;
+    const layer = document.createElement('div');
+    layer.innerHTML = `<div class="backdrop" data-close></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="q-title">
+        <div class="grab"></div>
+        <p class="eyebrow" id="q-title">Maxime vous pose une question</p>
+        <p class="q">Le dernier endroit qui vous a donné envie de partir ?</p>
+        <label class="eyebrow" for="q-answer" style="position:absolute;left:-9999px">Votre réponse</label>
+        <textarea id="q-answer" maxlength="200" placeholder="Votre réponse…"></textarea>
+        <span class="count" id="q-count">0 / 200</span>
+        <div class="stack">
+          <button class="btn btn-primary" type="button" id="q-send" disabled><span>Envoyer avec mon intérêt</span><svg class="arrow" viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h25M20.5 1l4.5 4-4.5 4"/></svg></button>
+          <button class="btn btn-link" type="button" id="q-skip">Envoyer sans répondre</button>
+        </div>
+      </div>`;
+    document.body.append(layer);
+    const close = () => layer.remove();
+    const ta = layer.querySelector('#q-answer'), send = layer.querySelector('#q-send');
+    ta.addEventListener('input', () => { send.disabled = ta.value.trim().length < 2; layer.querySelector('#q-count').textContent = `${ta.value.length} / 200`; });
+    layer.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) close(); });
+    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
+    send.addEventListener('click', () => { close(); sendInterest(true); });
+    layer.querySelector('#q-skip').addEventListener('click', () => { close(); sendInterest(false); });
+    ta.focus();
+  };
+  like.addEventListener('click', openQuestion);
+  $('#answer').addEventListener('click', openQuestion);
   $('#pass').addEventListener('click', () => toast('Aperçu : le profil suivant arrive bientôt'));
   $('#more').addEventListener('click', () => toast('Signaler ou bloquer, disponible dans l’app'));
   $('#report').addEventListener('click', () => toast('Signaler ou bloquer, disponible dans l’app'));

@@ -46,7 +46,7 @@ public/
 
 - **En commun** : sur le profil d'un membre, intérêts, intention et signe partagés avec toi.
 - **Il t'a remarqué** : repère sur le profil, et rangée « Ils t'ont remarqué » sur Mon profil.
-- **Question du jour** : la même question pour tous ; ta réponse apparaît sur ton profil.
+- **Sa question** : chaque membre pose sa propre question sur son profil. Seules les personnes qui montrent leur intérêt peuvent y répondre ; les réponses reçues s'affichent sur Mon profil.
 - **Présentation vocale** : 15 s au micro sur Mon profil ; lecteur sur le profil d'un membre (démo : voix de synthèse).
 - **Proposer un verre** : depuis la conversation, avec une phrase personnelle, un lieu et un créneau.
 

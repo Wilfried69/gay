@@ -1,6 +1,6 @@
 import { $, esc, load, save, reset, applySettings, registerSW, ageFrom, toast, openSheet } from './common.js';
 import { ICON, ARROW, SILHOUETTE } from './icons.js';
-import { INTENTIONS, MEMBERS, DAILY_QUESTION } from './data.js';
+import { INTENTIONS, MEMBERS } from './data.js';
 
 const state = load();
 applySettings(state.settings);
@@ -38,12 +38,13 @@ function render() {
     ${noticedBlock()}
 
     <section class="daily-card">
-      <p class="eyebrow">Question du jour</p>
-      <p class="daily-q">${esc(DAILY_QUESTION)}</p>
-      ${u.daily && !editingDaily
-        ? `<blockquote>${esc(u.daily)}</blockquote><button class="btn btn-link" type="button" data-act="dailyEdit" style="padding:0">Modifier</button>`
-        : `<textarea class="textarea" id="daily" maxlength="140" placeholder="Votre réponse, visible sur votre profil aujourd’hui">${esc(u.daily || '')}</textarea>
+      <p class="eyebrow">Ma question</p>
+      ${u.question && !editingDaily
+        ? `<p class="ask-q">${esc(u.question)}</p><button class="btn btn-link" type="button" data-act="dailyEdit" style="padding:0">Modifier</button>`
+        : `<textarea class="textarea" id="daily" maxlength="120" placeholder="Une question pour ceux qui s’intéressent à vous">${esc(u.question || '')}</textarea>
+           <p class="fineprint">Seules les personnes qui montrent leur intérêt pourront y répondre.</p>
            <button class="btn btn-primary btn-block" type="button" data-act="dailySave" style="margin-top:10px"><span>Publier</span>${ARROW}</button>`}
+      ${answersBlock()}
     </section>
 
     <section class="daily-card">
@@ -68,11 +69,10 @@ function render() {
           <p class="eyebrow">${esc(u.prompt)}</p>
           <blockquote>${esc(u.answer)}</blockquote>
         </div>
-        ${u.daily ? `
+        ${u.question ? `
           <div class="prompt">
-            <p class="eyebrow">Question du jour</p>
-            <p class="daily-q">${esc(DAILY_QUESTION)}</p>
-            <blockquote>${esc(u.daily)}</blockquote>
+            <p class="eyebrow">Ma question</p>
+            <p class="ask-q">${esc(u.question)}</p>
           </div>` : ''}
         ${u.interests?.length ? `
           <div class="prompt">
@@ -101,6 +101,21 @@ function render() {
     </div>
 
   `;
+}
+
+/* ---------- Réponses reçues à ma question (seulement des intéressés) ---------- */
+function answersBlock() {
+  const list = Object.values(MEMBERS).filter((x) => x.likedYou && x.answerToMe);
+  if (!list.length) return '';
+  return `
+    <div class="answers">
+      <p class="eyebrow">Réponses reçues · ${list.length}</p>
+      ${list.map((x) => `
+        <a class="answer" href="membre.html?id=${encodeURIComponent(x.id)}">
+          <span class="answer-who">${esc(x.firstName)}, ${x.age}</span>
+          <span class="answer-text">${esc(x.answerToMe)}</span>
+        </a>`).join('')}
+    </div>`;
 }
 
 /* ---------- Ils t'ont remarqué ---------- */
@@ -190,8 +205,8 @@ const ACTIONS = {
   dailyEdit() { editingDaily = true; render(); $('#daily')?.focus(); },
   dailySave() {
     const v = $('#daily').value.trim();
-    if (v.length < 2) return toast('Écrivez quelques mots');
-    state.user.daily = v; editingDaily = false; save(state); render(); toast('Réponse publiée');
+    if (v.length < 5) return toast('Écrivez votre question');
+    state.user.question = v.endsWith('?') ? v : `${v} ?`; editingDaily = false; save(state); render(); toast('Question publiée');
   },
   voiceRec: () => startRecording(),
   voiceStop: () => recorder?.stop(),
