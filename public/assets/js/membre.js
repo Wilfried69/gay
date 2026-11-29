@@ -1,6 +1,6 @@
-import { $, esc, load, applySettings, registerSW, toast, openSheet } from './common.js';
+import { $, esc, load, save, applySettings, registerSW, toast, openSheet } from './common.js';
 import { ICON, ARROW, SILHOUETTE } from './icons.js';
-import { INTENTIONS, MEMBERS, REPORT_REASONS, DAILY_QUESTION, DEMO_ME, COFFEE_SLOTS } from './data.js';
+import { INTENTIONS, MEMBERS, REPORT_REASONS, DAILY_QUESTION, DEMO_ME } from './data.js';
 
 const state = load();
 applySettings(state.settings);
@@ -10,9 +10,9 @@ const app = $('#app');
 const id = new URLSearchParams(location.search).get('id') || 'maxime';
 const m = MEMBERS[id];
 const me = state.user || DEMO_ME; // pour les points communs
-let liked = false;
-let matched = false;
-let coffeeSent = false;
+// Une conversation existe déjà : l'intérêt est réciproque
+let matched = !!state.chats?.[id];
+let liked = matched;
 
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
@@ -53,7 +53,7 @@ function render() {
   const common = commons();
 
   const actions = matched
-    ? `<button class="btn btn-primary m-full" type="button" data-act="coffee" ${coffeeSent ? 'disabled' : ''}><span>${coffeeSent ? 'Café proposé' : 'Proposer un café'}</span>${ARROW}</button>`
+    ? `<a class="btn btn-primary m-full" href="conversation.html?id=${encodeURIComponent(m.id)}"><span>Écrire à ${esc(m.firstName)}</span>${ARROW}</a>`
     : `<button class="btn btn-ghost" type="button" data-act="pass">Passer</button>
        <button class="btn btn-primary" type="button" data-act="like" ${liked ? 'disabled' : ''}><span>${liked ? 'Envoyé' : 'Intéressé'}</span>${ARROW}</button>`;
 
@@ -145,6 +145,8 @@ const ACTIONS = {
     liked = true;
     if (m.likedYou) {
       matched = true;
+      state.chats = { ...(state.chats || {}), [m.id]: state.chats?.[m.id] || [] };
+      save(state);
       render();
       openMatch();
     } else {
@@ -156,7 +158,6 @@ const ACTIONS = {
     toast('Profil passé');
     setTimeout(() => history.length > 1 ? history.back() : (location.href = 'index.html'), 700);
   },
-  coffee: () => openCoffee(),
   more() {
     const { sheet, close } = openSheet(`
       <h2 class="h2">${esc(m.firstName)}</h2>
@@ -212,54 +213,14 @@ const ACTIONS = {
 
 /* ---------- 7. C'est réciproque ---------- */
 function openMatch() {
-  const { sheet, close } = openSheet(`
+  openSheet(`
     <p class="eyebrow">Il t’avait remarqué</p>
     <h2 class="match-title">C’est <em>réciproque.</em></h2>
-    <p class="muted">${esc(m.firstName)} et toi vous plaisez. Pourquoi ne pas vous voir ?</p>
+    <p class="muted">${esc(m.firstName)} et toi vous plaisez. Faites connaissance.</p>
     <div class="actions">
-      <button class="btn btn-primary btn-block" type="button" id="go-coffee"><span>Proposer un café</span>${ARROW}</button>
+      <a class="btn btn-primary btn-block" href="conversation.html?id=${encodeURIComponent(m.id)}"><span>Écrire à ${esc(m.firstName)}</span>${ARROW}</a>
       <button class="btn btn-link btn-block" type="button" data-close>Plus tard</button>
     </div>`);
-  $('#go-coffee', sheet).addEventListener('click', () => { close(); openCoffee(); });
-}
-
-/* ---------- 3. Proposer un café ---------- */
-function openCoffee() {
-  const { sheet, close } = openSheet(`
-    <h2 class="h2">Un café avec ${esc(m.firstName)}</h2>
-    <div class="field" style="margin-top:18px">
-      <label class="label" for="place">Où</label>
-      <input class="input" id="place" maxlength="60" placeholder="Un café que tu aimes, ${esc(m.city)}${m.district ? ` ${esc(m.district)}` : ''}…" autocomplete="off">
-    </div>
-    <div class="field" style="margin-top:20px">
-      <span class="label" id="when-l">Quand</span>
-      <div class="chips" role="group" aria-labelledby="when-l">
-        ${COFFEE_SLOTS.map((s) => `<button type="button" class="chip toggle" data-slot="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('')}
-      </div>
-    </div>
-    <p class="fineprint">Pour un premier rendez-vous, choisis un lieu public.</p>
-    <div class="actions">
-      <button class="btn btn-primary btn-block" type="button" id="c-send" disabled><span>Envoyer la proposition</span>${ARROW}</button>
-      <button class="btn btn-link btn-block" type="button" data-close>Annuler</button>
-    </div>`);
-  let slot = '';
-  const place = $('#place', sheet), send = $('#c-send', sheet);
-  const update = () => { send.disabled = !(slot && place.value.trim().length >= 2); };
-  place.addEventListener('input', update);
-  sheet.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-slot]');
-    if (!b) return;
-    sheet.querySelectorAll('[data-slot]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    slot = b.dataset.slot;
-    update();
-  });
-  send.addEventListener('click', () => {
-    // Plus tard : envoi à l'API, la proposition apparaît dans la conversation (accepter / proposer autre chose).
-    close();
-    coffeeSent = true;
-    render();
-    toast(`Proposition envoyée à ${m.firstName}`);
-  });
 }
 
 app.addEventListener('click', (e) => {

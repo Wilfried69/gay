@@ -104,6 +104,17 @@ export const DAILY_QUESTION = 'Ton dernier coup de cœur culturel ?';
 // Profil de démonstration utilisé pour les points communs tant qu'on n'est pas inscrit
 export const DEMO_ME = { intention: 'durable', interests: ['Cuisine', 'Voyages', 'Lecture'], zodiac: 'Bélier' };
 
+// Démo : réponses automatiques dans la conversation
+export const DEMO_REPLIES = {
+  maxime: [
+    'Salut ! Content que ce soit réciproque.',
+    'Bélier aussi, alors… on va avoir du caractère tous les deux.',
+    'Tu cuisines quoi, quand tu veux impressionner quelqu’un ?',
+    'J’adore. On en reparle autour d’un café ?',
+    'Avec plaisir.',
+  ],
+};
+
 // Proposer un café : créneaux rapides
 export const COFFEE_SLOTS = ['Ce soir', 'Demain midi', 'Samedi après-midi', 'Dimanche matin'];
 
