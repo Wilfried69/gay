@@ -1,0 +1,180 @@
+<title>Aujourd’hui sur Solaire</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Aperçu de la page d'accueil Solaire après connexion : propositions du jour, intérêts reçus et conversations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Mise en page : colonne mobile (480 px max), propositions en carrousel horizontal, barre d'onglets fixée en bas.
+   Identité Solaire : noir et jaune fluo, aucun arrondi, thème unique sombre. */
+:root {
+  --neon: #DFFF1F;
+  --bg: #0A0A0A;
+  --surface: #111111;
+  --surface-2: #1A1A1A;
+  --ink: #F4F4EF;
+  --ink-2: #CFCFC8;
+  --muted: #8A8A84;
+  --line: #2A2A2A;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gl: max(20px, env(safe-area-inset-left, 0px));
+  --gr: max(20px, env(safe-area-inset-right, 0px));
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+html { background: var(--bg); }
+body { margin: 0; background: #050505; color: var(--ink); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+.shell { max-width: 480px; margin: 0 auto; min-height: 100%; background: var(--bg); padding: 16px var(--gr) calc(96px + env(safe-area-inset-bottom, 0px)) var(--gl); }
+@media (min-width: 560px) { .shell { box-shadow: 0 0 0 1px var(--line); } }
+
+.brand { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.brand svg { width: 30px; height: 30px; overflow: visible; }
+.brand span { font: 400 1.4rem/1 var(--serif); }
+.brand small { font: 600 .6rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--neon); }
+
+.eyebrow { margin: 0; font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.hello { margin: 18px 0 24px; display: grid; gap: 8px; }
+.hello h1 { margin: 0; font: 400 2.6rem/1 var(--serif); letter-spacing: -.02em; }
+.hello h1 em { color: var(--neon); }
+
+.block { margin-bottom: 32px; }
+.block-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.block-link { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-underline-offset: 5px; text-decoration-color: var(--muted); }
+.fine { margin: 12px 0 0; font-size: .8rem; color: var(--muted); }
+
+/* Propositions du jour */
+.row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(var(--gr) * -1) 0 calc(var(--gl) * -1); padding: 0 var(--gr) 0 var(--gl); scroll-padding: 0 var(--gl); }
+.row::-webkit-scrollbar { display: none; }
+.card { position: relative; flex: 0 0 78%; max-width: 340px; aspect-ratio: 3/4; scroll-snap-align: start; overflow: hidden; text-decoration: none; color: #F4F4EF; }
+.photo { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(90% 60% at 50% 30%, color-mix(in srgb, var(--b) 85%, white 15%) 0%, transparent 70%), linear-gradient(160deg, var(--b), var(--a)); color: color-mix(in srgb, var(--a) 70%, black 30%); }
+.photo svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 82%; opacity: .55; }
+.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,.86), rgba(10,10,10,0) 50%); }
+.card-id { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; display: grid; justify-items: start; gap: 6px; }
+.tag { padding: 5px 9px; background: var(--neon); color: #0A0A0A; font: 600 .64rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.name { display: flex; align-items: center; gap: 8px; font: 400 2rem/1 var(--serif); letter-spacing: -.02em; }
+.name .age { opacity: .75; }
+.name svg { width: 20px; height: 20px; flex: none; }
+.place { font-size: .85rem; color: var(--ink-2); }
+.place b { font-weight: 600; color: var(--neon); }
+.common { position: absolute; z-index: 2; top: 14px; right: 14px; display: flex; align-items: baseline; gap: 5px; padding: 6px 10px; background: rgba(10,10,10,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.common em { font: italic 400 1.6rem/.8 var(--serif); letter-spacing: 0; text-transform: none; color: var(--neon); }
+
+/* Ils vous ont remarqué */
+.noticed { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--gr) * -1) 0 calc(var(--gl) * -1); padding: 0 var(--gr) 0 var(--gl); }
+.noticed::-webkit-scrollbar { display: none; }
+.who { flex: none; width: 96px; text-decoration: none; font-size: .82rem; color: var(--ink-2); }
+.who .photo { position: relative; display: block; width: 96px; height: 120px; margin-bottom: 8px; border: 1px solid var(--neon); }
+
+/* Conversations */
+.convs { border-top: 1px solid var(--line); }
+.conv { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.conv .photo { position: relative; flex: none; width: 52px; height: 52px; }
+.conv .photo svg { height: 90%; }
+.conv-main { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.conv-name { font-weight: 600; }
+.conv-text { font-size: .9rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.conv-side { display: grid; justify-items: end; gap: 6px; }
+.conv-side time { font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dot { width: 8px; height: 8px; background: var(--neon); }
+
+/* Barre d'onglets */
+.tabbar { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line); }
+.tab { position: relative; text-decoration: none; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 62px; color: var(--muted); font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.tab svg { width: 22px; height: 22px; }
+.tab[aria-current="page"] { color: var(--ink); }
+.tab[aria-current="page"]::before { content: ""; position: absolute; top: -1px; left: 30%; right: 30%; height: 2px; background: var(--neon); }
+.tab .pip { position: absolute; top: 12px; left: calc(50% + 9px); width: 8px; height: 8px; background: var(--neon); }
+
+.toast { position: fixed; z-index: 20; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 40px); padding: 12px 18px; background: var(--ink); color: var(--bg); font-size: .88rem; font-weight: 500; animation: toast 2.8s ease forwards; }
+@keyframes toast { 0% { opacity: 0; } 10%, 85% { opacity: 1; } 100% { opacity: 0; } }
+.note { margin: 8px 0 0; font-size: .78rem; color: var(--muted); text-align: center; }
+</style>
+
+<div class="shell">
+  <div class="brand"><svg viewBox="36 36 128 128" overflow="visible" aria-hidden="true"><defs><clipPath id="lgc"><circle cx="100" cy="100" r="64"/></clipPath></defs><circle cx="100" cy="100" r="64" fill="#0A0A0A"/><g clip-path="url(#lgc)"><defs><clipPath id="lga"><rect x="0" y="0" width="200" height="146"/></clipPath><clipPath id="lgs"><circle cx="100" cy="98" r="72"/></clipPath></defs>  <g clip-path="url(#lga)">    <circle cx="100" cy="100" r="64" fill="#DFFF1F"/>    <g transform="translate(11.111111111111114 12.8888888888889) scale(0.8888888888888888)">      <g fill="#0A0A0A"><circle cx="80" cy="88" r="20"/><rect x="37" y="114.4" width="86" height="80" rx="30"/></g>      <g fill="none" stroke="#DFFF1F" stroke-width="12" clip-path="url(#lgs)"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g>      <g fill="#0A0A0A"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g>    </g>  </g>  <rect x="24" y="144.5" width="152" height="3" fill="#DFFF1F"/></g><rect x="45.5" y="144.5" width="11" height="3" fill="#DFFF1F"/><rect x="143.5" y="144.5" width="11" height="3" fill="#DFFF1F"/><circle cx="100" cy="100" r="64" fill="none" stroke="#0A0A0A" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><span>Solaire</span><small>Aperçu</small></div>
+
+  <header class="hello">
+    <p class="eyebrow" id="date">Aujourd’hui</p>
+    <h1><span id="greet">Bonjour</span>, <em>Julien</em>.</h1>
+  </header>
+
+  <section class="block" aria-labelledby="h-day">
+    <div class="block-head"><p class="eyebrow" id="h-day">Vos propositions du jour · 3</p></div>
+    <div class="row" id="day"></div>
+    <p class="fine">Les plus proches de chez vous d’abord. Nouvelles propositions demain.</p>
+  </section>
+
+  <section class="block" aria-labelledby="h-noticed">
+    <div class="block-head"><p class="eyebrow" id="h-noticed">Ils vous ont remarqué · 3</p></div>
+    <div class="noticed" id="noticed"></div>
+  </section>
+
+  <section class="block" aria-labelledby="h-conv">
+    <div class="block-head"><p class="eyebrow" id="h-conv">Conversations</p><a class="block-link" href="#" data-demo>Tout voir</a></div>
+    <div class="convs" id="convs"></div>
+  </section>
+
+  <p class="note">Aperçu de démonstration : Julien est à Lyon 4e. Les photos sont des silhouettes, aucune vraie personne.</p>
+
+  <nav class="tabbar" aria-label="Navigation principale">
+    <a class="tab" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="13" r="5"/><path d="M3 18h18M12 3v3M4.9 6.9l2.1 2.1M19.1 6.9 17 9"/></svg><span>Aujourd’hui</span></a>
+    <a class="tab" href="#" data-demo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Messages</span><i class="pip" aria-label="1 nouveau message"></i></a>
+    <a class="tab" href="#" data-demo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Profil</span></a>
+  </nav>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const MAXIME = 'https://claude.ai/artifact/3k9fnKitTwBnkEnisd7V8D';
+  const SIL = '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="50" cy="40" r="17" fill="currentColor"/><path d="M10 100c0-23 18-38 40-38s40 15 40 38z" fill="currentColor"/></svg>';
+  const BADGE = '<svg viewBox="0 0 24 24" role="img" aria-label="Profil vérifié"><path fill="#DFFF1F" d="M12 1.8l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3.1-2.6 1.8-1 3.1-3.2-.1L12 22.2l-2.6-1.9-3.2.1-1-3.1-2.6-1.8 1-3.1-1-3 2.6-1.9 1-3 3.2.1z"/><path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#0A0A0A" stroke-width="1.8"/></svg>';
+  const photo = ([a, b]) => `<span class="photo" style="--a:${a};--b:${b}">${SIL}</span>`;
+
+  // Date et salutation
+  const now = new Date();
+  $('#date').textContent = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const h = now.getHours();
+  $('#greet').textContent = h >= 5 && h < 18 ? 'Bonjour' : 'Bonsoir';
+
+  // Propositions du jour (calculées par l'app : proximité puis points en commun ; Adrien, qui vous a passé, est écarté)
+  const DAY = [
+    { name: 'Maxime', age: 29, place: 'Lyon 4e', near: 'Votre arrondissement', n: 6, noticed: true, colors: ['#2B2622', '#7A6A5C'], href: MAXIME },
+    { name: 'Hugo', age: 27, place: 'Lyon 4e', near: 'Votre arrondissement', n: 6, colors: ['#2E2A35', '#7F7890'] },
+    { name: 'Romain', age: 33, place: 'Lyon 1er', near: 'Arrondissement voisin', n: 6, colors: ['#2A2421', '#80695A'] },
+  ];
+  $('#day').innerHTML = DAY.map((m) => `
+    <a class="card" href="${m.href || '#'}" ${m.href ? 'target="_blank" rel="noopener"' : 'data-demo'}>
+      ${photo(m.colors)}
+      <span class="common"><em>${m.n}</em> en commun</span>
+      <span class="card-id">
+        ${m.noticed ? '<span class="tag">Il vous a remarqué</span>' : ''}
+        <span class="name">${m.name} <span class="age">${m.age}</span>${BADGE}</span>
+        <span class="place">${m.place} · <b>${m.near}</b></span>
+      </span>
+    </a>`).join('');
+
+  const NOTICED = [['Maxime', 29, ['#2B2622', '#7A6A5C'], MAXIME], ['Karim', 31, ['#22262B', '#66737D']], ['Thomas', 35, ['#2C2A22', '#857F60']]];
+  $('#noticed').innerHTML = NOTICED.map(([n, a, c, href]) => `
+    <a class="who" href="${href || '#'}" ${href ? 'target="_blank" rel="noopener"' : 'data-demo'}>${photo(c)}<span>${n}, ${a}</span></a>`).join('');
+
+  $('#convs').innerHTML = `
+    <a class="conv" href="#" data-demo>
+      ${photo(['#22262B', '#66737D'])}
+      <span class="conv-main"><span class="conv-name">Karim</span><span class="conv-text">Les cafés de la Croix-Rousse, on y va samedi ?</span></span>
+      <span class="conv-side"><time>18:42</time><i class="dot" aria-label="Nouveau message"></i></span>
+    </a>`;
+
+  const toast = (msg) => { document.querySelectorAll('.toast').forEach((t) => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2900); };
+  document.addEventListener('click', (e) => {
+    const d = e.target.closest('[data-demo]');
+    if (d) { e.preventDefault(); toast('Aperçu : seul le profil de Maxime est ouvert'); }
+  });
+})();
+</script>
