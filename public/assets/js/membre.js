@@ -14,7 +14,7 @@ const m = MEMBERS[id];
 const me = { ...DEMO_ME, ...(state.user || {}) };
 // Une conversation existe déjà : l'intérêt est réciproque
 let matched = !!state.chats?.[id];
-let liked = matched;
+let liked = matched || (state.liked || []).includes(id);
 let commonOpen = false;
 let answered = false; // réponse envoyée à sa question // la liste des points communs se dévoile avec « + »
 
@@ -164,6 +164,8 @@ const ACTIONS = {
   },
   _like() {
     liked = true;
+    state.liked = [...new Set([...(state.liked || []), m.id])];
+    save(state);
     if (m.likedYou) {
       matched = true;
       state.chats = { ...(state.chats || {}), [m.id]: state.chats?.[m.id] || [] };
@@ -292,3 +294,5 @@ app.addEventListener('click', (e) => {
 window.addEventListener('pagehide', stopVoice);
 
 render();
+// Depuis l'espace Proches : « Intéressé » ouvre directement sa question
+if (new URLSearchParams(location.search).get('act') === 'like' && !liked) ACTIONS.like();

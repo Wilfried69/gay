@@ -136,11 +136,12 @@ export function registerSW() {
 /* ---------- Barre d'onglets (pages connectées) ---------- */
 const TAB_ICONS = {
   today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="13" r="5"/><path d="M3 18h18M12 3v3M4.9 6.9l2.1 2.1M19.1 6.9 17 9"/></svg>',
+  nearby: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><rect x="11" y="11" width="2" height="2" fill="currentColor" stroke="none"/></svg>',
   messages: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
   profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>',
 };
 export function tabbar(active, badges = {}) {
-  const tabs = [['today', 'app.html', 'Aujourd’hui'], ['messages', 'messages.html', 'Messages'], ['profile', 'profil.html', 'Profil']];
+  const tabs = [['today', 'app.html', 'Aujourd’hui'], ['nearby', 'proches.html', 'Proches'], ['messages', 'messages.html', 'Messages'], ['profile', 'profil.html', 'Profil']];
   return `<nav class="tabbar" aria-label="Navigation principale">${tabs.map(([k, href, label]) => `
     <a class="tab" href="${href}" ${k === active ? 'aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span>${badges[k] ? `<i class="pip" aria-label="${badges[k]} nouveau${badges[k] > 1 ? 'x' : ''}"></i>` : ''}</a>`).join('')}
   </nav>`;

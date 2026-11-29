@@ -882,3 +882,39 @@ body:has(.tabbar) #app { padding-bottom: calc(var(--safe-b) + 92px); }
 .empty .eyebrow { margin: 0; }
 .empty p { margin: 0; }
 .day-place b { font-weight: 600; color: var(--neon); }
+
+/* ---------- Barre d'onglets à 4 entrées ---------- */
+.tabbar { grid-template-columns: repeat(4, 1fr); }
+.tab { font-size: .58rem; letter-spacing: .12em; }
+.tab[aria-current="page"]::before { left: 26%; right: 26%; }
+
+/* ---------- Espace « Proches » ---------- */
+.near-group { margin-bottom: 30px; }
+.near-group > .eyebrow { margin-bottom: 12px; }
+.near-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.near-card { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); transition: opacity .25s, transform .25s; }
+.near-card.leaving { opacity: 0; transform: scale(.96); }
+.near-photo { position: relative; display: block; aspect-ratio: 3/4; overflow: hidden; text-decoration: none; color: #F4F4EF; }
+.near-photo .portrait { position: absolute; inset: 0; }
+.near-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,.85), rgba(10,10,10,0) 55%); }
+.near-id { position: absolute; z-index: 2; left: 10px; right: 10px; bottom: 10px; display: grid; justify-items: start; gap: 3px; }
+.near-id .noticed { margin-bottom: 4px; padding: 4px 6px; font-size: .52rem; }
+.near-name { display: flex; align-items: center; gap: 6px; font: 400 1.4rem/1 var(--serif); }
+.near-name .age { opacity: .75; }
+.near-name .verified { width: 16px; height: 16px; color: var(--neon); --badge-check: #0A0A0A; }
+.near-name .verified svg { width: 16px; height: 16px; }
+.near-place { font-size: .75rem; color: #CFCFC8; }
+.near-common { position: absolute; z-index: 2; top: 8px; right: 8px; display: flex; align-items: baseline; gap: 4px; padding: 4px 7px; background: rgba(10,10,10,.6); font-size: .56rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.near-common em { font: italic 400 1.2rem/.8 var(--serif); letter-spacing: 0; color: var(--neon); }
+.near-actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.near-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--ink); }
+.near-btn svg { width: 14px; height: 14px; }
+.near-btn.like { background: var(--neon); color: #0A0A0A; }
+.near-sent { grid-column: span 2; display: grid; place-items: center; min-height: 46px; font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--neon); }
+.near-id .noticed { white-space: nowrap; }
+@media (max-width: 360px) {
+  .near-btn { gap: 4px; font-size: .56rem; letter-spacing: .06em; }
+  .near-btn svg { display: none; }
+  .near-id .noticed { font-size: .46rem; letter-spacing: .06em; }
+  .near-name { font-size: 1.2rem; }
+}

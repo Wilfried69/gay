@@ -76,6 +76,7 @@ function render() {
       </div>
       <div class="day-row">${TODAY.map(card).join('')}</div>
       <p class="fineprint">Nouvelles propositions demain. Prenez le temps de les découvrir.</p>
+      <a class="btn btn-ghost btn-block" href="proches.html" style="margin-top:14px">Voir tous les profils proches</a>
     </section>
 
     ${noticed.length ? `
