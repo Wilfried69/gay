@@ -629,3 +629,5 @@ body.is-welcome, body.is-welcome .shell { background: var(--neon); }
 .m-actions .btn[disabled] { opacity: 1; background: var(--surface-2); border-color: var(--line); color: var(--muted); }
 /* Sur le profil d'un membre, la notification passe au-dessus de la barre d'actions */
 body:has(.m-actions) .toast { bottom: calc(var(--safe-b) + 96px); }
+/* Infos : si leur nombre est impair, la dernière prend toute la largeur */
+.facts > div:last-child:nth-child(odd) { grid-column: span 2; }

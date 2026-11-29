@@ -9,6 +9,11 @@ export const INTENTIONS = [
 // Position (facultatif, jamais utilisé comme filtre public sans accord)
 export const POSITIONS = ['Actif', 'Passif', 'Versatile'];
 
+// Champs facultatifs du profil
+export const VISIBILITY = ['Out', 'Out auprès des proches', 'Discret'];
+export const COUPLE = ['Exclusif', 'Ouvert', 'À discuter'];
+export const ZODIAC = ['Bélier', 'Taureau', 'Gémeaux', 'Cancer', 'Lion', 'Vierge', 'Balance', 'Scorpion', 'Sagittaire', 'Capricorne', 'Verseau', 'Poissons'];
+
 export const PROMPTS = [
   'Mon dimanche idéal',
   'Ce que je cherche',
@@ -41,6 +46,9 @@ export const MEMBERS = {
     verified: true,
     intention: 'durable',
     position: 'Actif',
+    couple: 'Exclusif',
+    visibility: 'Out',
+    zodiac: 'Lion',
     facts: [
       ['Métier', 'Architecte d’intérieur'],
       ['Taille', '1,80 m'],

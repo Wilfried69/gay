@@ -1,6 +1,6 @@
 // Service worker : l'app s'ouvre instantanément et fonctionne avec un réseau faible.
 // Change VERSION à chaque mise en ligne pour forcer la mise à jour des fichiers.
-const VERSION = 'solaire-v20';
+const VERSION = 'solaire-v21';
 const ASSETS = [
   './', './index.html', './inscription.html', './profil.html', './membre.html', './manifest.webmanifest',
   './assets/css/app.css',

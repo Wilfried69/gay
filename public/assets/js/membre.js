@@ -41,8 +41,12 @@ function render() {
       <div class="m-body">
         <dl class="facts">${[
           ...(intention ? [['Recherche', intention.label]] : []),
+          ...(m.couple ? [['Le couple pour moi', m.couple]] : []),
           ...(m.position ? [['Position', m.position]] : []),
-          ...m.facts,
+          ...(m.visibility ? [['Visibilité', m.visibility]] : []),
+          ...m.facts.slice(0, 2),
+          ...(m.zodiac ? [['Signe astro', m.zodiac]] : []),
+          ...m.facts.slice(2),
         ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 
         ${q1 ? `<div class="prompt"><p class="eyebrow">${esc(q1.q)}</p><blockquote>${esc(q1.a)}</blockquote></div>` : ''}
