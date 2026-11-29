@@ -1,4 +1,4 @@
-// Espace « Proches » : tous les profils autour de vous, à passer ou à marquer d'un intérêt.
+// Espace « Voisins » : tous les profils autour de vous, à passer ou à marquer d'un intérêt.
 import { $, esc, load, save, applySettings, registerSW, toast, tabbar } from './common.js';
 import { ICON, SILHOUETTE } from './icons.js';
 import { MEMBERS, DEMO_ME } from './data.js';
@@ -56,7 +56,7 @@ function render() {
 
   app.innerHTML = `
     <div class="topbar">
-      <h1 class="title">Proches</h1>
+      <h1 class="title">Voisins</h1>
     </div>
     <p class="muted small" style="margin:-8px 0 22px">Les profils autour de vous${me.district ? `, à partir de ${esc(place(me))}` : ''}. Seul l’arrondissement est affiché, jamais la position.</p>
 

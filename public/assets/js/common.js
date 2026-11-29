@@ -141,7 +141,7 @@ const TAB_ICONS = {
   profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>',
 };
 export function tabbar(active, badges = {}) {
-  const tabs = [['today', 'app.html', 'Aujourd’hui'], ['nearby', 'proches.html', 'Proches'], ['messages', 'messages.html', 'Messages'], ['profile', 'profil.html', 'Profil']];
+  const tabs = [['today', 'app.html', 'Aujourd’hui'], ['nearby', 'proches.html', 'Voisins'], ['messages', 'messages.html', 'Messages'], ['profile', 'profil.html', 'Profil']];
   return `<nav class="tabbar" aria-label="Navigation principale">${tabs.map(([k, href, label]) => `
     <a class="tab" href="${href}" ${k === active ? 'aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span>${badges[k] ? `<i class="pip" aria-label="${badges[k]} nouveau${badges[k] > 1 ? 'x' : ''}"></i>` : ''}</a>`).join('')}
   </nav>`;
