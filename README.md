@@ -21,7 +21,9 @@ Pour tester sur ton téléphone : sois sur le même Wi-Fi, lance `php -S 0.0.0.0
 | Aujourd'hui | `public/app.html` | Page d'accueil après connexion : 3 propositions du jour (points en commun), « Ils vous ont remarqué », dernières conversations, barre d'onglets |
 | Voisins | `public/proches.html` | Tous les profils autour de vous, un par ligne (Proche, Voisins, Ailleurs), avec Passer / Intéressé |
 | Messages | `public/messages.html` | Toutes les conversations ouvertes |
-| Mon profil | `public/profil.html` | Aperçu « comme les autres te voient », statut de vérification, confidentialité, suppression du compte |
+| Mon profil | `public/profil.html` | Point d'entrée simple : photo, statut, jauge « Fiche complétée », Éditer ma fiche profil, Gérer mon compte |
+| Éditer ma fiche | `public/editer.html` | Photos (principale, ajout, retrait), infos, recherche, présentation, intérêts, ma question et réponses reçues, voix ; une ligne par information, un panneau pour la modifier |
+| Mon compte | `public/compte.html` | Mode discret, pause, déconnexion, suppression |
 | Profil d'un membre | `public/membre.html?id=maxime` | Ce que l'on voit d'un autre membre : photos, intention, questions, infos, boutons Passer / Intéressé, signaler ou bloquer (démo : Maxime, 29 ans) |
 | Conversation | `public/conversation.html?id=maxime` | Ouverte quand l'intérêt est réciproque. Le verre se propose ici : une phrase + lieu + créneau. Liens et numéros refusés tant qu'un verre n'est pas accepté |
 

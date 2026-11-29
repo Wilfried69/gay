@@ -12,6 +12,8 @@ export const POSITIONS = ['Actif', 'Passif', 'Versatile'];
 // Champs facultatifs du profil
 export const VISIBILITY = ['Out', 'Out auprès des proches', 'Discret'];
 export const COUPLE = ['Exclusif', 'Ouvert', 'À discuter'];
+export const LANGUAGES = ['Français', 'Anglais', 'Espagnol', 'Italien', 'Allemand', 'Portugais', 'Arabe', 'Langue des signes'];
+export const CHILDREN = ['Oui', 'Non', 'Un jour, peut-être', 'Je ne sais pas encore'];
 export const ZODIAC = ['Bélier', 'Taureau', 'Gémeaux', 'Cancer', 'Lion', 'Vierge', 'Balance', 'Scorpion', 'Sagittaire', 'Capricorne', 'Verseau', 'Poissons'];
 
 export const PROMPTS = [

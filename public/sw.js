@@ -1,10 +1,10 @@
 // Service worker : l'app s'ouvre instantanément et fonctionne avec un réseau faible.
 // Change VERSION à chaque mise en ligne pour forcer la mise à jour des fichiers.
-const VERSION = 'solaire-v51';
+const VERSION = 'solaire-v52';
 const ASSETS = [
-  './', './index.html', './inscription.html', './profil.html', './app.html', './messages.html', './proches.html', './membre.html', './conversation.html', './manifest.webmanifest',
+  './', './index.html', './inscription.html', './profil.html', './app.html', './messages.html', './proches.html', './editer.html', './compte.html', './membre.html', './conversation.html', './manifest.webmanifest',
   './assets/css/app.css',
-  './assets/js/accueil.js', './assets/js/inscription.js', './assets/js/profil.js', './assets/js/app.js', './assets/js/messages.js', './assets/js/proches.js', './assets/js/match.js', './assets/js/membre.js', './assets/js/conversation.js',
+  './assets/js/accueil.js', './assets/js/inscription.js', './assets/js/profil.js', './assets/js/app.js', './assets/js/messages.js', './assets/js/proches.js', './assets/js/editer.js', './assets/js/compte.js', './assets/js/fiche.js', './assets/js/match.js', './assets/js/membre.js', './assets/js/conversation.js',
   './assets/js/common.js', './assets/js/icons.js', './assets/js/data.js',
   './assets/fonts/instrument-sans.woff2', './assets/fonts/instrument-serif.woff2', './assets/fonts/instrument-serif-italic.woff2',
   './assets/icons/icon.svg', './assets/icons/icon-192.png',
