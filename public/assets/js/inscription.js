@@ -1,5 +1,5 @@
 import { $, $$, esc, load, save, applySettings, registerSW, ageFrom, processPhoto, toast } from './common.js';
-import { ICON } from './icons.js';
+import { ICON, ARROW } from './icons.js';
 import { INTENTIONS, PROMPTS, INTERESTS, GESTURES } from './data.js';
 
 const state = load();
@@ -77,7 +77,7 @@ const VIEWS = {
         <span class="hint">Pour te connecter, sans mot de passe. Jamais affiché.</span>
       </div>
       <p class="error" id="err" role="alert"></p>
-      <div class="step-foot"><button class="btn btn-primary btn-block" type="submit">Continuer</button></div>
+      <div class="step-foot"><button class="btn btn-primary btn-block" type="submit"><span>Continuer</span>${ARROW}</button></div>
     </form>`,
 
   /* ---------- Étape 2 : intention + présentation ---------- */
@@ -111,7 +111,7 @@ const VIEWS = {
       </div>
 
       <p class="error" id="err" role="alert" style="margin-top:16px"></p>
-      <div class="step-foot"><button class="btn btn-primary btn-block" type="submit">Continuer</button></div>
+      <div class="step-foot"><button class="btn btn-primary btn-block" type="submit"><span>Continuer</span>${ARROW}</button></div>
     </form>`,
 
   /* ---------- Étape 3 : photos ---------- */
@@ -123,7 +123,7 @@ const VIEWS = {
       ${ICON.shield}
       <span><strong>Chaque photo est vérifiée</strong>Pas de nudité ni de photo d'une autre personne. Les informations de localisation contenues dans tes photos sont supprimées automatiquement.</span>
     </div>
-    <div class="step-foot"><button class="btn btn-primary btn-block" id="next" type="button" ${draft.photos.length < MIN_PHOTOS ? 'disabled' : ''}>Continuer</button></div>`,
+    <div class="step-foot"><button class="btn btn-primary btn-block" id="next" type="button" ${draft.photos.length < MIN_PHOTOS ? 'disabled' : ''}><span>Continuer</span>${ARROW}</button></div>`,
 
   /* ---------- Étape 4 : vérification selfie ---------- */
   4: () => `
@@ -162,7 +162,7 @@ function controls(mode) {
       return '<button class="shutter" type="button" id="shoot" aria-label="Prendre la photo"></button>';
     case 'shot':
       return `<div style="display:grid;gap:10px">
-        <button class="btn btn-primary btn-block" type="button" id="submit">Envoyer pour vérification</button>
+        <button class="btn btn-primary btn-block" type="button" id="submit"><span>Envoyer pour vérification</span>${ARROW}</button>
         <button class="btn btn-ghost btn-block" type="button" id="retake">Reprendre</button>
       </div>`;
     case 'error':
@@ -172,7 +172,7 @@ function controls(mode) {
           <button class="btn btn-link btn-block" type="button" id="demo">Continuer sans caméra (démo)</button>
         </div>`;
     default:
-      return '<button class="btn btn-primary btn-block" type="button" id="start">Activer la caméra</button>';
+      return '<button class="btn btn-primary btn-block" type="button" id="start"><span>Activer la caméra</span>${ARROW}</button>';
   }
 }
 

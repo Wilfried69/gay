@@ -1,5 +1,5 @@
 import { $, esc, load, save, reset, applySettings, registerSW, ageFrom, toast, openSheet } from './common.js';
-import { ICON } from './icons.js';
+import { ICON, ARROW } from './icons.js';
 import { INTENTIONS } from './data.js';
 
 const state = load();
@@ -141,7 +141,7 @@ const ACTIONS = {
       <h2 class="h2">Supprimer ton compte ?</h2>
       <p class="muted">Ton profil, tes photos et tes conversations seront définitivement effacés. Cette action est irréversible.</p>
       <div class="actions">
-        <button class="btn btn-block" type="button" id="confirm" style="background:var(--danger);color:#fff">Supprimer définitivement</button>
+        <button class="btn btn-danger btn-block" type="button" id="confirm"><span>Supprimer définitivement</span>${ARROW}</button>
         <button class="btn btn-ghost btn-block" type="button" data-close>Annuler</button>
       </div>`);
     $('#confirm', sheet).addEventListener('click', () => {

@@ -7,7 +7,7 @@ registerSW();
 // Déjà inscrit : on propose directement le profil.
 if (state.user) {
   const cta = $('#cta');
-  cta.textContent = 'Voir mon profil';
+  cta.querySelector('span').textContent = 'Voir mon profil';
   cta.href = 'profil.html';
   $('#login').hidden = true;
 } else {
