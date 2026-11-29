@@ -240,7 +240,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   // Infos (carré jaune = en commun)
   const FACTS = [
     ['Recherche', 'Relation', 1], ['La relation pour moi', 'Ouvert', 1], ['Position', 'Actif', 1], ['Visibilité', 'Out', 0],
-    ['Métier', 'Architecte d’intérieur', 0], ['Signe astro', 'Bélier', 0], ['Taille', '1,80 m', 0], ['Poids', '75 kg', 0],
+    ['Métier', 'Architecte d’intérieur', 0], ['Signe astro', 'Bélier', 0], ['Taille', '1,20 m', 0], ['Poids', '30 kg', 0],
     ['Langues', 'Français, anglais', 1], ['Enfants', 'Un jour, peut-être', 0],
   ];
   $('#facts').innerHTML = FACTS.map(([k, v, s]) => `<div${s ? ' class="shared"' : ''}><dt>${k}</dt><dd>${v}</dd></div>`).join('');

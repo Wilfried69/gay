@@ -49,8 +49,8 @@ export const MEMBERS = {
     visibility: 'Out',
     zodiac: 'Bélier',
     job: 'Architecte d’intérieur',
-    height: '1,80 m',
-    weight: '75 kg',
+    height: '1,20 m',
+    weight: '30 kg',
     languages: ['Français', 'Anglais'],
     children: 'Un jour, peut-être',
     prompts: [
