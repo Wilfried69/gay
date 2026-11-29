@@ -176,6 +176,8 @@ const ACTIONS = {
     }
   },
   pass() {
+    state.passed = [...new Set([...(state.passed || []), m.id])];
+    save(state);
     toast('Profil passé');
     setTimeout(() => history.length > 1 ? history.back() : (location.href = 'index.html'), 700);
   },
@@ -211,6 +213,7 @@ const ACTIONS = {
     $('#send', sheet).addEventListener('click', () => {
       // Plus tard : envoi à l'API de modération (motif + identifiant du profil).
       const block = $('#also-block', sheet).checked;
+      if (block) { state.blocked = [...new Set([...(state.blocked || []), m.id])]; save(state); }
       close();
       toast('Merci. Notre équipe vérifie sous 24 h');
       if (block) setTimeout(() => (location.href = 'index.html'), 1200);
@@ -226,6 +229,8 @@ const ACTIONS = {
       </div>`);
     $('#confirm', sheet).addEventListener('click', () => {
       close();
+      state.blocked = [...new Set([...(state.blocked || []), m.id])];
+      save(state);
       toast(`${m.firstName} est bloqué`);
       setTimeout(() => (location.href = 'index.html'), 1200);
     });

@@ -1,5 +1,5 @@
 // Points en commun entre deux profils (utilisé par la page du jour et le profil d'un membre).
-import { INTENTIONS } from './data.js';
+import { INTENTIONS, NEIGHBORS } from './data.js';
 
 const POSITIONS_OK = (a, b) => !!a && !!b &&
   (a === 'Versatile' || b === 'Versatile' || (a === 'Actif' && b === 'Passif') || (a === 'Passif' && b === 'Actif'));
@@ -20,4 +20,14 @@ export function commons(me, m) {
   ];
   const shared = checks.filter(([, , v]) => v).map(([key, label, value]) => ({ key, label, value }));
   return { shared, total: checks.length, keys: new Set(shared.map((x) => x.key)) };
+}
+
+// Proximité sans distance : même arrondissement, arrondissement voisin, même ville, ailleurs
+const placeOf = (p) => (p.district ? `${p.city} ${p.district}` : p.city);
+export function proximity(me, m) {
+  const a = placeOf(me), b = placeOf(m);
+  if (a && a === b) return { rank: 0, label: 'Votre arrondissement' };
+  if ((NEIGHBORS[a] || []).includes(b)) return { rank: 1, label: 'Arrondissement voisin' };
+  if (me.city && me.city === m.city) return { rank: 2, label: '' };
+  return { rank: 3, label: '' };
 }

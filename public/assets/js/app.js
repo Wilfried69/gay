@@ -2,7 +2,7 @@
 import { $, esc, load, save, applySettings, registerSW, tabbar } from './common.js';
 import { ICON, SILHOUETTE } from './icons.js';
 import { MEMBERS, DEMO_ME } from './data.js';
-import { commons } from './match.js';
+import { commons, proximity } from './match.js';
 
 const state = load();
 applySettings(state.settings);
@@ -14,8 +14,15 @@ const app = $('#app');
 // Démo : les champs absents de votre profil sont complétés par un profil d'exemple
 const me = { ...DEMO_ME, ...(state.user || {}) };
 
-// Démo : 3 propositions par jour (côté serveur, choisies selon la compatibilité)
-const TODAY = ['maxime', 'karim', 'hugo'].map((id) => MEMBERS[id]).filter(Boolean);
+// 3 propositions par jour : les plus proches d'abord, puis les plus compatibles.
+// Jamais mis en avant : ceux qui ont fait « Passer » sur vous, ceux que vous avez passés ou bloqués.
+// (En production, cette sélection est faite par le serveur.)
+const excluded = new Set([...(state.passed || []), ...(state.blocked || [])]);
+const TODAY = Object.values(MEMBERS)
+  .filter((m) => !m.passedYou && !excluded.has(m.id) && !state.chats?.[m.id])
+  .map((m) => ({ m, p: proximity(me, m), n: commons(me, m).shared.length }))
+  .sort((x, y) => x.p.rank - y.p.rank || y.n - x.n)
+  .slice(0, 3);
 
 function greeting() {
   const h = new Date().getHours();
@@ -25,8 +32,7 @@ const today = () => new Date().toLocaleDateString('fr-FR', { weekday: 'long', da
 const place = (m) => `${m.city}${m.district ? ` ${m.district}` : ''}`;
 const last = (thread) => [...thread].reverse().find((x) => x.type === 'text' || x.type === 'coffee');
 
-function card(m) {
-  const n = commons(me, m).shared.length;
+function card({ m, p, n }) {
   const [a, b] = m.photos[0];
   return `
     <a class="day-card" href="membre.html?id=${encodeURIComponent(m.id)}">
@@ -34,7 +40,7 @@ function card(m) {
       <span class="day-id">
         ${m.likedYou ? '<span class="noticed">Il vous a remarqué</span>' : ''}
         <span class="day-name">${esc(m.firstName)} <span class="age">${m.age}</span>${m.verified ? `<span class="verified">${ICON.verified}</span>` : ''}</span>
-        <span class="day-place">${esc(place(m))}</span>
+        <span class="day-place">${esc(place(m))}${p.label ? ` · <b>${esc(p.label)}</b>` : ''}</span>
       </span>
       <span class="day-common"><em>${n}</em> en commun</span>
     </a>`;
@@ -43,7 +49,7 @@ function card(m) {
 function render() {
   const u = state.user;
   const verified = state.verification === 'verified';
-  const noticed = Object.values(MEMBERS).filter((x) => x.likedYou);
+  const noticed = Object.values(MEMBERS).filter((x) => x.likedYou && !excluded.has(x.id));
   const chats = Object.entries(state.chats || {})
     .map(([id, thread]) => ({ m: MEMBERS[id], thread, last: last(thread) }))
     .filter((x) => x.m);

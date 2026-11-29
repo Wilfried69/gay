@@ -1,6 +1,6 @@
 import { $, $$, esc, load, save, applySettings, registerSW, ageFrom, processPhoto, toast } from './common.js';
 import { ICON, ARROW } from './icons.js';
-import { INTENTIONS, PROMPTS, INTERESTS, GESTURES } from './data.js';
+import { INTENTIONS, PROMPTS, INTERESTS, GESTURES, PLACES } from './data.js';
 
 const state = load();
 applySettings(state.settings);
@@ -16,7 +16,7 @@ const MIN_PHOTOS = 2;
 const MAX_INTERESTS = 5;
 
 const draft = {
-  firstName: '', birthdate: '', email: '',
+  firstName: '', birthdate: '', email: '', place: '',
   intention: '', prompt: PROMPTS[0], answer: '', interests: [],
   photos: [], // { blob, thumb }
 };
@@ -72,6 +72,14 @@ const VIEWS = {
       <div class="field">
         <label class="label" for="birthdate">Date de naissance</label>
         <input class="input" id="birthdate" name="birthdate" type="date" autocomplete="bday" max="${maxBirthdate()}" required value="${esc(draft.birthdate)}">
+      </div>
+      <div class="field">
+        <label class="label" for="place">Où habitez-vous ?</label>
+        <select class="select" id="place" name="place" required>
+          <option value="">Choisir</option>
+          ${PLACES.map((p) => `<option ${draft.place === p.label ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}
+        </select>
+        <span class="hint">Seul votre arrondissement est affiché, jamais votre position.</span>
       </div>
       <div class="field">
         <label class="label" for="email">Email</label>
@@ -191,7 +199,9 @@ const BIND = {
       if (age < 18) return fail(err, 'Réservé aux majeurs.', f.birthdate);
       if (age > 99) return fail(err, 'Vérifiez votre date de naissance.', f.birthdate);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(err, 'Email invalide.', f.email);
-      Object.assign(draft, { firstName, birthdate, email });
+      const place = f.place.value;
+      if (!place) return fail(err, 'Choisissez votre arrondissement.', f.place);
+      Object.assign(draft, { firstName, birthdate, email, place });
       step = 2; render();
     });
   },
@@ -317,6 +327,8 @@ function finish() {
   // Plus tard : envoi du profil, des photos et du selfie à l'API PHP (multipart/form-data).
   state.user = {
     firstName: draft.firstName,
+    city: PLACES.find((p) => p.label === draft.place)?.city,
+    district: PLACES.find((p) => p.label === draft.place)?.district,
     birthdate: draft.birthdate,
     email: draft.email,
     intention: draft.intention,

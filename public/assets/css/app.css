@@ -881,3 +881,4 @@ body:has(.tabbar) #app { padding-bottom: calc(var(--safe-b) + 92px); }
 .empty { display: grid; gap: 12px; justify-items: start; padding: 24px 0; }
 .empty .eyebrow { margin: 0; }
 .empty p { margin: 0; }
+.day-place b { font-weight: 600; color: var(--neon); }

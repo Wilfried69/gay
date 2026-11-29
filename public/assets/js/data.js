@@ -98,6 +98,61 @@ export const MEMBERS = {
     photos: [['#2E2A35', '#7F7890']],
     likedYou: false,
   },
+  romain: {
+    id: 'romain', firstName: 'Romain', age: 33, city: 'Lyon', district: '1er', verified: true,
+    intention: 'durable', position: 'Actif', couple: 'Exclusif', visibility: 'Out', zodiac: 'Vierge',
+    job: 'Libraire', height: '1,78 m', weight: '74 kg', languages: ['Français', 'Espagnol'], children: 'Non',
+    prompts: [{ q: 'On s’entendra si', a: 'Vous aimez les librairies où l’on se perd.' }],
+    interests: ['Lecture', 'Cuisine', 'Théâtre'],
+    photos: [['#2A2421', '#80695A']],
+    likedYou: false,
+  },
+  nathan: {
+    id: 'nathan', firstName: 'Nathan', age: 30, city: 'Lyon', district: '9e', verified: true,
+    intention: 'serieux', position: 'Versatile', couple: 'Ouvert', visibility: 'Out', zodiac: 'Lion',
+    job: 'Kinésithérapeute', height: '1,82 m', weight: '78 kg', languages: ['Français'], children: 'Non',
+    prompts: [{ q: 'Je suis fier de', a: 'Avoir couru mon premier marathon à Lyon.' }],
+    interests: ['Course à pied', 'Voyages', 'Cuisine'],
+    photos: [['#1F2621', '#5E7466']],
+    likedYou: false,
+  },
+  adrien: {
+    id: 'adrien', firstName: 'Adrien', age: 28, city: 'Lyon', district: '4e', verified: true,
+    intention: 'durable', position: 'Actif', couple: 'Ouvert', visibility: 'Out', zodiac: 'Taureau',
+    job: 'Graphiste', height: '1,79 m', weight: '70 kg', languages: ['Français', 'Anglais'], children: 'Non',
+    prompts: [{ q: 'Mon plus beau voyage', a: 'Le Japon en train de nuit.' }],
+    interests: ['Cuisine', 'Voyages', 'Art'],
+    photos: [['#272330', '#6F6884']],
+    likedYou: false,
+    passedYou: true, // a fait « Passer » sur vous : jamais mis en avant
+  },
+  louis: {
+    id: 'louis', firstName: 'Louis', age: 36, city: 'Villeurbanne', district: '', verified: true,
+    intention: 'durable', position: 'Passif', couple: 'Exclusif', visibility: 'Discret', zodiac: 'Poissons',
+    job: 'Ingénieur', height: '1,75 m', weight: '73 kg', languages: ['Français'], children: 'Oui',
+    prompts: [{ q: 'On s’entendra si', a: 'Vous aimez les dimanches lents.' }],
+    interests: ['Cuisine', 'Jardinage'],
+    photos: [['#262626', '#6E6E6E']],
+    likedYou: false,
+  },
+};
+
+// Lieux proposés à l'inscription et arrondissements voisins (pour classer les propositions par proximité)
+export const PLACES = [
+  ...['1er', '2e', '3e', '4e', '5e', '6e', '7e', '8e', '9e'].map((d) => ({ city: 'Lyon', district: d, label: `Lyon ${d}` })),
+  { city: 'Villeurbanne', district: '', label: 'Villeurbanne' },
+];
+export const NEIGHBORS = {
+  'Lyon 1er': ['Lyon 2e', 'Lyon 3e', 'Lyon 4e', 'Lyon 5e', 'Lyon 6e'],
+  'Lyon 2e': ['Lyon 1er', 'Lyon 3e', 'Lyon 5e', 'Lyon 7e'],
+  'Lyon 3e': ['Lyon 1er', 'Lyon 2e', 'Lyon 6e', 'Lyon 7e', 'Lyon 8e', 'Villeurbanne'],
+  'Lyon 4e': ['Lyon 1er', 'Lyon 9e'],
+  'Lyon 5e': ['Lyon 1er', 'Lyon 2e', 'Lyon 9e'],
+  'Lyon 6e': ['Lyon 1er', 'Lyon 3e', 'Villeurbanne'],
+  'Lyon 7e': ['Lyon 2e', 'Lyon 3e', 'Lyon 8e'],
+  'Lyon 8e': ['Lyon 3e', 'Lyon 7e'],
+  'Lyon 9e': ['Lyon 1er', 'Lyon 4e', 'Lyon 5e'],
+  Villeurbanne: ['Lyon 3e', 'Lyon 6e'],
 };
 
 // Question du jour (la même pour tous, change chaque jour côté serveur)
@@ -105,7 +160,7 @@ export const MEMBERS = {
 
 // Profil de démonstration utilisé pour les points communs tant qu'on n'est pas inscrit
 export const DEMO_ME = {
-  city: 'Lyon', intention: 'durable', couple: 'Ouvert', position: 'Passif', visibility: 'Out auprès des proches',
+  city: 'Lyon', district: '4e', intention: 'durable', couple: 'Ouvert', position: 'Passif', visibility: 'Out auprès des proches',
   zodiac: 'Bélier', children: 'Non', languages: ['Français', 'Espagnol'], interests: ['Cuisine', 'Voyages', 'Lecture'],
 };
 
