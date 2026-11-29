@@ -48,7 +48,7 @@ export const MEMBERS = {
     couple: 'Ouvert',
     visibility: 'Out',
     zodiac: 'Bélier',
-    job: 'Architecte d’intérieur',
+    job: 'Visual merchandiser',
     height: '1,20 m',
     weight: '30 kg',
     languages: ['Français', 'Anglais'],
