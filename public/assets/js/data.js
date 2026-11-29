@@ -41,7 +41,7 @@ export const MEMBERS = {
     firstName: 'Maxime',
     age: 29,
     city: 'Lyon',
-    district: '6e', // arrondissement : pas de distance affichée
+    district: '4e', // arrondissement : pas de distance affichée
     verified: true,
     intention: 'durable',
     position: 'Actif',

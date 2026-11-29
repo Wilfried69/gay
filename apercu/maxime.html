@@ -1,0 +1,274 @@
+<title>Maxime sur Solaire</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Aperçu d'un profil Solaire : Maxime, 29 ans, Lyon 4e.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Mise en page : une colonne mobile (480 px max), photos en carrousel en haut, actions fixées en bas.
+   Identité Solaire : noir et jaune fluo, aucun arrondi, thème unique sombre. */
+:root {
+  --neon: #DFFF1F;
+  --bg: #0A0A0A;
+  --surface: #111111;
+  --surface-2: #1A1A1A;
+  --ink: #F4F4EF;
+  --ink-2: #CFCFC8;
+  --muted: #8A8A84;
+  --line: #2A2A2A;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+  --ease: cubic-bezier(.2,.7,.2,1);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+html { background: var(--bg); }
+body { margin: 0; background: #050505; color: var(--ink); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+.shell { position: relative; max-width: 480px; margin: 0 auto; min-height: 100%; background: var(--bg); padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 560px) { .shell { box-shadow: 0 0 0 1px var(--line); } }
+
+/* ---------- En-tête sur la photo ---------- */
+.top {
+  position: absolute; z-index: 4; top: 10px; left: 10px; right: 10px;
+  display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+}
+.brand { display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; background: rgba(10,10,10,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: auto; }
+.brand svg { width: 28px; height: 28px; background: #0A0A0A; border-radius: 50%; }
+.brand span { font: 400 1.25rem/1 var(--serif); }
+.brand small { font: 600 .6rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--neon); margin-left: 4px; }
+.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); background: rgba(10,10,10,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: auto; }
+.icon-btn svg { width: 22px; height: 22px; }
+
+/* ---------- Carrousel ---------- */
+.hero { position: relative; aspect-ratio: 4/5; max-width: 100%; overflow: hidden; }
+.track { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.track::-webkit-scrollbar { display: none; }
+.slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden;
+  background: radial-gradient(90% 60% at 50% 30%, color-mix(in srgb, var(--b) 85%, white 15%) 0%, transparent 70%), linear-gradient(160deg, var(--b), var(--a)); }
+.slide svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 82%; opacity: .55; color: color-mix(in srgb, var(--a) 70%, black 30%); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(10,10,10,.88) 0%, rgba(10,10,10,0) 46%); }
+.dots { position: absolute; z-index: 3; top: 64px; left: var(--gutter); right: var(--gutter); display: flex; gap: 4px; pointer-events: none; }
+.dots i { flex: 1; height: 2px; background: rgba(244,244,239,.35); transition: background .25s; }
+.dots i.on { background: var(--ink); }
+.arrows { position: absolute; z-index: 3; inset: 0; display: none; pointer-events: none; }
+@media (hover: hover) {
+  .arrows { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; }
+  .arrows button { pointer-events: auto; opacity: 0; transition: opacity .2s; }
+  .hero:hover .arrows button { opacity: 1; }
+}
+.id { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 22px; pointer-events: none; }
+.tag { display: inline-block; margin-bottom: 10px; padding: 5px 9px; background: var(--neon); color: #0A0A0A; font: 600 .66rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.id h1 { margin: 0; display: flex; align-items: center; gap: 10px; font: 400 2.9rem/1 var(--serif); letter-spacing: -.02em; }
+.id h1 .age { opacity: .75; }
+.id h1 svg { width: 24px; height: 24px; flex: none; }
+.id p { margin: 8px 0 0; font-size: .92rem; color: var(--ink-2); }
+
+/* ---------- Corps ---------- */
+.body { display: grid; gap: 22px; padding: 22px var(--gutter) 8px; padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.eyebrow { margin: 0 0 10px; font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+.common { padding: 18px 16px 6px; border: 1px solid var(--line); background: var(--surface); }
+.gauge { display: flex; gap: 4px; margin-bottom: 14px; }
+.gauge i { flex: 1; height: 6px; background: var(--surface-2); }
+.gauge i.on { background: var(--neon); }
+.c-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0 0 12px; text-align: left; }
+.c-title { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; font: 400 1.12rem/1 var(--serif); }
+.c-title em { font-style: italic; font-size: 4.2rem; line-height: .78; letter-spacing: -.03em; color: var(--neon); margin: 0 4px 0 2px; }
+.plus { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--neon); color: var(--neon); font: 300 1.6rem/1 var(--sans); transition: background .2s, color .2s; }
+.c-head[aria-expanded="true"] .plus { background: var(--neon); color: #0A0A0A; }
+.c-list { margin: 0; }
+.c-list:not([hidden]) { animation: fade .3s var(--ease); }
+.c-list div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+.c-list dt { flex: none; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.c-list dd { margin: 0; text-align: right; font-size: .95rem; min-width: 0; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.voice { display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--line); background: var(--surface); }
+.play { flex: none; width: 48px; height: 48px; display: grid; place-items: center; background: var(--neon); color: #0A0A0A; }
+.play svg { width: 22px; height: 22px; }
+.wave { flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; gap: 3px; }
+.wave i { flex: 1; height: var(--h); background: var(--muted); }
+.voice.playing .wave i { background: var(--ink); animation: wave .9s ease-in-out infinite alternate; }
+.voice.playing .wave i:nth-child(3n) { animation-delay: -.3s; }
+.voice.playing .wave i:nth-child(3n+1) { animation-delay: -.6s; }
+@keyframes wave { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+.time { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; background: var(--line); }
+.facts div { min-width: 0; padding: 12px 14px; background: var(--surface); }
+.facts div:last-child:nth-child(odd) { grid-column: span 2; }
+.facts dt { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.facts .shared dt::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; vertical-align: 2px; background: var(--neon); }
+.facts dd { margin: 3px 0 0; font-size: .95rem; }
+
+.prompt { padding-top: 22px; border-top: 1px solid var(--line); }
+.prompt blockquote { margin: 0; font: italic 400 1.45rem/1.3 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
+.daily-q { margin: 0 0 10px; color: var(--ink-2); font-size: .95rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 7px 12px; border: 1px solid var(--line); font-size: .85rem; color: var(--ink-2); }
+.report { justify-self: center; min-height: 48px; padding: 0 4px; color: var(--muted); font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 6px; }
+
+/* ---------- Actions ---------- */
+.actions {
+  position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px;
+  padding: 14px max(20px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(to top, var(--bg) 72%, rgba(10,10,10,0));
+}
+.btn { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 56px; padding: 0 18px; border: 1px solid transparent; font-size: .74rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; transition: background .25s, color .25s; }
+.btn-ghost { border-color: var(--line); }
+.btn-primary { justify-content: space-between; background: var(--neon); color: #0A0A0A; border-color: var(--neon); }
+.btn-primary:active { background: #C6E600; }
+.btn[disabled] { background: var(--surface-2); border-color: var(--line); color: var(--muted); cursor: default; }
+.arrow { width: 26px; height: 10px; flex: none; }
+
+.toast { position: fixed; z-index: 20; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 40px); padding: 12px 18px; background: var(--ink); color: var(--bg); font-size: .88rem; font-weight: 500; animation: toast 2.8s var(--ease) forwards; }
+@keyframes toast { 0% { opacity: 0; transform: translate(-50%, 8px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+
+.note { padding: 18px var(--gutter) 0; font-size: .78rem; color: var(--muted); text-align: center; }
+</style>
+
+<div class="shell">
+  <header class="top">
+    <div class="brand"><svg viewBox="22 22 156 156" aria-hidden="true"><defs><clipPath id="lga"><rect x="0" y="0" width="200" height="146"/></clipPath><clipPath id="lgs"><circle cx="100" cy="98" r="72"/></clipPath></defs>
+  <g clip-path="url(#lga)">
+    <circle cx="100" cy="100" r="64" fill="#DFFF1F"/>
+    <g transform="translate(11.111111111111114 12.8888888888889) scale(0.8888888888888888)">
+      <g fill="#0A0A0A"><circle cx="80" cy="88" r="20"/><rect x="37" y="114.4" width="86" height="80" rx="30"/></g>
+      <g fill="none" stroke="#DFFF1F" stroke-width="12" clip-path="url(#lgs)"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g>
+      <g fill="#0A0A0A"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g>
+    </g>
+  </g>
+  <rect x="24" y="144.5" width="152" height="3" fill="#DFFF1F"/></svg><span>Solaire</span><small>Aperçu</small></div>
+    <button class="icon-btn" type="button" id="more" aria-label="Plus d’options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="11" width="2" height="2"/><rect x="11" y="11" width="2" height="2"/><rect x="17.5" y="11" width="2" height="2"/></svg></button>
+  </header>
+
+  <section class="hero" aria-label="Photos de Maxime">
+    <div class="track" id="track"></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="arrows">
+      <button class="icon-btn" type="button" id="prev" aria-label="Photo précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="icon-btn" type="button" id="next" aria-label="Photo suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="id">
+      <span class="tag">Il vous a remarqué</span>
+      <h1>Maxime <span class="age">29</span><svg viewBox="0 0 24 24" aria-label="Profil vérifié" role="img"><path fill="#DFFF1F" d="M12 1.8l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3.1-2.6 1.8-1 3.1-3.2-.1L12 22.2l-2.6-1.9-3.2.1-1-3.1-2.6-1.8 1-3.1-1-3 2.6-1.9 1-3 3.2.1z"/><path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#0A0A0A" stroke-width="1.8"/></svg></h1>
+      <p>Lyon 4e</p>
+    </div>
+  </section>
+
+  <main class="body">
+    <section class="common" aria-label="Points en commun">
+      <div class="gauge" id="gauge" aria-hidden="true"></div>
+      <button class="c-head" type="button" id="c-head" aria-expanded="false" aria-controls="c-list">
+        <span class="c-title">Vous avez <em id="c-count">6</em> points en commun</span>
+        <span class="plus" aria-hidden="true">+</span>
+      </button>
+      <dl class="c-list" id="c-list" hidden></dl>
+    </section>
+
+    <div class="voice" id="voice">
+      <button class="play" type="button" id="play" aria-label="Écouter la présentation de Maxime"></button>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+      <span class="time">0:14</span>
+    </div>
+
+    <dl class="facts" id="facts"></dl>
+
+    <div class="prompt">
+      <p class="eyebrow">On s’entendra si</p>
+      <blockquote>Vous préférez une vraie conversation à cent messages.</blockquote>
+    </div>
+
+    <div class="prompt">
+      <p class="eyebrow">Question du jour</p>
+      <p class="daily-q">Votre dernier coup de cœur culturel ?</p>
+      <blockquote>Une expo photo aux Subsistances. Je suis ressorti avec l’envie de voyager.</blockquote>
+    </div>
+
+    <div class="prompt">
+      <p class="eyebrow">Intérêts</p>
+      <div class="chips"><span class="chip">Cuisine</span><span class="chip">Voyages</span><span class="chip">Cinéma</span><span class="chip">Course à pied</span></div>
+    </div>
+
+    <button class="report" type="button" id="report">Signaler ou bloquer Maxime</button>
+  </main>
+
+  <p class="note">Profil de démonstration. Les photos sont des silhouettes : aucune vraie personne.</p>
+
+  <div class="actions">
+    <button class="btn btn-ghost" type="button" id="pass">Passer</button>
+    <button class="btn btn-primary" type="button" id="like"><span>Intéressé</span><svg class="arrow" viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h25M20.5 1l4.5 4-4.5 4"/></svg></button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const SIL = '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="50" cy="40" r="17" fill="currentColor"/><path d="M10 100c0-23 18-38 40-38s40 15 40 38z" fill="currentColor"/></svg>';
+  const PHOTOS = [['#2B2622', '#7A6A5C'], ['#1F2428', '#5E6B74'], ['#2A2620', '#6F6656']];
+
+  // Carrousel de photos
+  const track = $('#track'), dots = $('#dots');
+  track.innerHTML = PHOTOS.map(([a, b], i) => `<div class="slide" style="--a:${a};--b:${b}" role="img" aria-label="Photo ${i + 1} sur ${PHOTOS.length}">${SIL}</div>`).join('');
+  dots.innerHTML = PHOTOS.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+  const current = () => Math.round(track.scrollLeft / track.clientWidth);
+  track.addEventListener('scroll', () => { const i = current(); dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === i)); }, { passive: true });
+  const go = (d) => track.scrollTo({ left: (current() + d) * track.clientWidth, behavior: 'smooth' });
+  $('#prev').addEventListener('click', () => go(-1));
+  $('#next').addEventListener('click', () => go(1));
+
+  // Points en commun (avec un profil d'exemple : le visiteur)
+  const SHARED = [['Recherche', 'Relation'], ['Le couple', 'Ouvert'], ['Positions', 'Compatibles'], ['Langues', 'Français'], ['Intérêts', 'Cuisine · Voyages'], ['Ville', 'Lyon']];
+  const TOTAL = 8;
+  $('#gauge').innerHTML = Array.from({ length: TOTAL }, (_, i) => `<i class="${i < SHARED.length ? 'on' : ''}"></i>`).join('');
+  $('#c-count').textContent = SHARED.length;
+  $('#c-list').innerHTML = SHARED.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  $('#c-head').addEventListener('click', (e) => {
+    const b = e.currentTarget, open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    b.querySelector('.plus').textContent = open ? '−' : '+';
+    $('#c-list').hidden = !open;
+  });
+
+  // Infos (carré jaune = en commun)
+  const FACTS = [
+    ['Recherche', 'Relation', 1], ['Le couple pour moi', 'Ouvert', 1], ['Position', 'Actif', 1], ['Visibilité', 'Out', 0],
+    ['Métier', 'Architecte d’intérieur', 0], ['Signe astro', 'Bélier', 0], ['Taille', '1,80 m', 0], ['Poids', '75 kg', 0],
+    ['Langues', 'Français, anglais', 1], ['Enfants', 'Un jour, peut-être', 0],
+  ];
+  $('#facts').innerHTML = FACTS.map(([k, v, s]) => `<div${s ? ' class="shared"' : ''}><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+  // Présentation vocale (démo : voix de synthèse du navigateur)
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+  $('#wave').innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="--h:${20 + Math.round(70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .6)))}%"></i>`).join('');
+  const play = $('#play'), voice = $('#voice');
+  play.innerHTML = PLAY;
+  let speaking = false, timer;
+  const stop = () => { speaking = false; clearTimeout(timer); try { speechSynthesis.cancel(); } catch {} voice.classList.remove('playing'); play.innerHTML = PLAY; };
+  play.addEventListener('click', () => {
+    if (speaking) return stop();
+    speaking = true; voice.classList.add('playing'); play.innerHTML = PAUSE;
+    timer = setTimeout(stop, 14000);
+    try {
+      const u = new SpeechSynthesisUtterance('Salut, moi c’est Maxime. J’aime cuisiner pour les gens que j’aime, et je cherche quelqu’un avec qui prendre le temps.');
+      u.lang = 'fr-FR'; u.onend = stop; u.onerror = () => {};
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch { /* l'animation suffit si la synthèse vocale est indisponible */ }
+  });
+
+  // Actions de démonstration
+  const toast = (msg) => { document.querySelectorAll('.toast').forEach((t) => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2900); };
+  $('#like').addEventListener('click', (e) => { const b = e.currentTarget; b.disabled = true; b.querySelector('span').textContent = 'Envoyé'; toast('C’est réciproque. Maxime vous avait remarqué.'); });
+  $('#pass').addEventListener('click', () => toast('Aperçu : le profil suivant arrive bientôt'));
+  $('#more').addEventListener('click', () => toast('Signaler ou bloquer, disponible dans l’app'));
+  $('#report').addEventListener('click', () => toast('Signaler ou bloquer, disponible dans l’app'));
+})();
+</script>
