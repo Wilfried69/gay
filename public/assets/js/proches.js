@@ -14,8 +14,8 @@ const app = $('#app');
 // Démo : les champs absents de votre profil sont complétés par un profil d'exemple
 const me = { ...DEMO_ME, ...(state.user || {}) };
 const place = (m) => `${m.city}${m.district ? ` ${m.district}` : ''}`;
+// « Voisins » : même arrondissement puis arrondissements limitrophes ; « Ailleurs » : le reste
 const GROUPS = [
-  [0, 'Proche'],
   [1, 'Voisins'],
   [2, 'Ailleurs'],
 ];
@@ -52,7 +52,7 @@ function card({ m, n, liked }) {
 
 function render() {
   const items = list();
-  const groups = GROUPS.map(([rank, label]) => [label, items.filter((x) => Math.min(x.p.rank, 2) === rank)]).filter(([, g]) => g.length);
+  const groups = GROUPS.map(([rank, label]) => [label, items.filter((x) => Math.max(1, Math.min(x.p.rank, 2)) === rank)]).filter(([, g]) => g.length);
 
   app.innerHTML = `
     <div class="topbar">
