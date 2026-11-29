@@ -39,11 +39,13 @@ function render() {
       </section>
 
       <div class="m-body">
-        ${intention ? `<div class="chips"><span class="chip accent">${esc(intention.label)}</span></div>` : ''}
+        <dl class="facts">${[
+          ...(intention ? [['Recherche', intention.label]] : []),
+          ...(m.position ? [['Position', m.position]] : []),
+          ...m.facts,
+        ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 
         ${q1 ? `<div class="prompt"><p class="eyebrow">${esc(q1.q)}</p><blockquote>${esc(q1.a)}</blockquote></div>` : ''}
-
-        <dl class="facts">${m.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 
         ${p2 ? photo(p2, 'm-inline', `Photo 2 de ${m.firstName}`) : ''}
 

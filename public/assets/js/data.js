@@ -1,10 +1,13 @@
 // Contenus fixes de l'app. Les données des membres viendront de l'API PHP.
 
 export const INTENTIONS = [
-  { id: 'durable', label: 'Une relation durable' },
+  { id: 'durable', label: 'Relation' },
   { id: 'serieux', label: 'Des rencontres sérieuses' },
   { id: 'amitie', label: "L'amitié d'abord" },
 ];
+
+// Position (facultatif, jamais utilisé comme filtre public sans accord)
+export const POSITIONS = ['Actif', 'Passif', 'Versatile'];
 
 export const PROMPTS = [
   'Mon dimanche idéal',
@@ -37,6 +40,7 @@ export const MEMBERS = {
     distanceKm: 3, // toujours arrondie côté serveur
     verified: true,
     intention: 'durable',
+    position: 'Actif',
     facts: [
       ['Métier', 'Architecte d’intérieur'],
       ['Taille', '1,80 m'],
