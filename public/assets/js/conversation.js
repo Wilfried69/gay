@@ -12,7 +12,7 @@ const m = MEMBERS[id];
 state.chats = state.chats || {};
 const thread = (state.chats[id] = state.chats[id] || []);
 
-// Pas de liens ni de numéros tant qu'un café n'a pas été accepté (anti-arnaque)
+// Pas de liens ni de numéros tant qu'un verre n'a pas été accepté (anti-arnaque)
 const FORBIDDEN = /(https?:\/\/|www\.|\.(com|fr|net|io)\b|@\w|(?:\d[\s.-]?){8,})/i;
 const coffeeAccepted = () => thread.some((x) => x.type === 'coffee' && x.status === 'accepted');
 const coffeePending = () => thread.some((x) => x.type === 'coffee' && x.status === 'pending');
@@ -22,7 +22,7 @@ function bubble(x) {
   if (x.type === 'coffee') {
     const status = x.status === 'accepted' ? `${esc(m.firstName)} a accepté` : 'En attente de réponse';
     return `<div class="coffee-card ${x.from}">
-      <p class="eyebrow">Proposition de café</p>
+      <p class="eyebrow">Proposition : un verre</p>
       <p class="coffee-msg">${esc(x.text)}</p>
       <dl><div><dt>Où</dt><dd>${esc(x.place)}</dd></div><div><dt>Quand</dt><dd>${esc(x.slot)}</dd></div></dl>
       <p class="coffee-status ${x.status}">${status}</p>
@@ -42,20 +42,20 @@ function render() {
           <span class="portrait avatar" style="--a:${a};--b:${b}">${SILHOUETTE}</span>
           <span><strong>${esc(m.firstName)} ${m.verified ? `<span class="verified">${ICON.verified}</span>` : ''}</strong><small>${esc(m.city)} ${esc(m.district || '')}</small></span>
         </a>
-        <button class="icon-btn" type="button" data-act="coffee" aria-label="Proposer un café" ${coffeePending() || coffeeAccepted() ? 'disabled' : ''}>${CUP}</button>
+        <button class="icon-btn" type="button" data-act="coffee" aria-label="Proposer un verre" ${coffeePending() || coffeeAccepted() ? 'disabled' : ''}>${CUP}</button>
       </header>
 
       <div class="chat-body" id="body">
         <div class="chat-intro">
           <p class="eyebrow">C’est réciproque</p>
-          <p class="muted small">Faites connaissance. Quand le courant passe, propose un café.</p>
+          <p class="muted small">Faites connaissance. Quand le courant passe, propose un verre.</p>
         </div>
         ${thread.map(bubble).join('')}
         <div class="typing" id="typing" hidden>${esc(m.firstName)} écrit…</div>
       </div>
 
       ${coffeePending() || coffeeAccepted() ? '' : `
-        <button class="coffee-cta" type="button" data-act="coffee">${CUP}<span>Proposer un café à ${esc(m.firstName)}</span>${ARROW}</button>`}
+        <button class="coffee-cta" type="button" data-act="coffee">${CUP}<span>Proposer un verre à ${esc(m.firstName)}</span>${ARROW}</button>`}
 
       <form class="composer" id="composer">
         <label class="sr-only" for="text">Message</label>
@@ -81,7 +81,7 @@ function render() {
   scrollDown();
 }
 
-const CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v3M12 3v3"/></svg>';
+const CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 3h12l-1 6a5 5 0 0 1-10 0z"/><path d="M12 14v7M8 21h8"/></svg>';
 
 function push(x) {
   thread.push({ at: new Date().toISOString(), ...x });
@@ -99,17 +99,17 @@ function reply() {
   setTimeout(() => push({ from: 'them', type: 'text', text }), 1700);
 }
 
-/* ---------- Proposer un café : une phrase + lieu + créneau ---------- */
+/* ---------- Proposer un verre : une phrase + lieu + créneau ---------- */
 function openCoffee() {
   const { sheet, close } = openSheet(`
-    <h2 class="h2">Un café avec ${esc(m.firstName)}</h2>
+    <h2 class="h2">Un verre avec ${esc(m.firstName)}</h2>
     <div class="field" style="margin-top:18px">
       <label class="label" for="c-msg">Ton message</label>
       <textarea class="textarea" id="c-msg" maxlength="200" placeholder="Une phrase pour lui donner envie…"></textarea>
     </div>
     <div class="field" style="margin-top:18px">
       <label class="label" for="place">Où</label>
-      <input class="input" id="place" maxlength="60" placeholder="Un café que tu aimes, ${esc(m.city)} ${esc(m.district || '')}" autocomplete="off">
+      <input class="input" id="place" maxlength="60" placeholder="Un bar que tu aimes, ${esc(m.city)} ${esc(m.district || '')}" autocomplete="off">
     </div>
     <div class="field" style="margin-top:20px">
       <span class="label" id="when-l">Quand</span>
@@ -119,7 +119,7 @@ function openCoffee() {
     </div>
     <p class="fineprint">Pour un premier rendez-vous, choisis un lieu public.</p>
     <div class="actions">
-      <button class="btn btn-primary btn-block" type="button" id="c-send" disabled><span>Proposer le café</span>${ARROW}</button>
+      <button class="btn btn-primary btn-block" type="button" id="c-send" disabled><span>Proposer le verre</span>${ARROW}</button>
       <button class="btn btn-link btn-block" type="button" data-close>Annuler</button>
     </div>`);
   let slot = '';

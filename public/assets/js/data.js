@@ -110,12 +110,12 @@ export const DEMO_REPLIES = {
     'Salut ! Content que ce soit réciproque.',
     'Bélier aussi, alors… on va avoir du caractère tous les deux.',
     'Tu cuisines quoi, quand tu veux impressionner quelqu’un ?',
-    'J’adore. On en reparle autour d’un café ?',
+    'J’adore. On en reparle autour d’un verre ?',
     'Avec plaisir.',
   ],
 };
 
-// Proposer un café : créneaux rapides
+// Proposer un verre : créneaux rapides
 export const COFFEE_SLOTS = ['Ce soir', 'Demain midi', 'Samedi après-midi', 'Dimanche matin'];
 
 export const REPORT_REASONS = [

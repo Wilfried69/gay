@@ -20,7 +20,7 @@ Pour tester sur ton téléphone : sois sur le même Wi-Fi, lance `php -S 0.0.0.0
 | Inscription | `public/inscription.html` | 4 étapes : identité (18 ans minimum), intention et présentation, photos, selfie de vérification avec geste aléatoire |
 | Mon profil | `public/profil.html` | Aperçu « comme les autres te voient », statut de vérification, confidentialité, suppression du compte |
 | Profil d'un membre | `public/membre.html?id=maxime` | Ce que l'on voit d'un autre membre : photos, intention, questions, infos, boutons Passer / Intéressé, signaler ou bloquer (démo : Maxime, 29 ans) |
-| Conversation | `public/conversation.html?id=maxime` | Ouverte quand l'intérêt est réciproque. Le café se propose ici : une phrase + lieu + créneau. Liens et numéros refusés tant qu'un café n'est pas accepté |
+| Conversation | `public/conversation.html?id=maxime` | Ouverte quand l'intérêt est réciproque. Le verre se propose ici : une phrase + lieu + créneau. Liens et numéros refusés tant qu'un verre n'est pas accepté |
 
 ## Structure
 
@@ -48,7 +48,7 @@ public/
 - **Il t'a remarqué** : repère sur le profil, et rangée « Ils t'ont remarqué » sur Mon profil.
 - **Question du jour** : la même question pour tous ; ta réponse apparaît sur ton profil.
 - **Présentation vocale** : 15 s au micro sur Mon profil ; lecteur sur le profil d'un membre (démo : voix de synthèse).
-- **Proposer un café** : depuis la conversation, avec une phrase personnelle, un lieu et un créneau.
+- **Proposer un verre** : depuis la conversation, avec une phrase personnelle, un lieu et un créneau.
 
 ## À venir (serveur PHP + MySQL)
 
