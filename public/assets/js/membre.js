@@ -58,7 +58,7 @@ function render() {
 
       <div class="m-actions">
         <button class="btn btn-ghost" type="button" data-act="pass">Passer</button>
-        <button class="btn btn-primary" type="button" data-act="like" ${liked ? 'disabled' : ''}><span>${liked ? 'Intérêt envoyé' : 'Intéressé'}</span>${ARROW}</button>
+        <button class="btn btn-primary" type="button" data-act="like" ${liked ? 'disabled' : ''}><span>${liked ? 'Envoyé' : 'Intéressé'}</span>${ARROW}</button>
       </div>
     </article>`;
 }
