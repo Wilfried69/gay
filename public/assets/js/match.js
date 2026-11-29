@@ -26,7 +26,7 @@ export function commons(me, m) {
 const placeOf = (p) => (p.district ? `${p.city} ${p.district}` : p.city);
 export function proximity(me, m) {
   const a = placeOf(me), b = placeOf(m);
-  if (a && a === b) return { rank: 0, label: 'Votre arrondissement' };
+  if (a && a === b) return { rank: 0, label: 'Proche' };
   if ((NEIGHBORS[a] || []).includes(b)) return { rank: 1, label: 'Arrondissement voisin' };
   if (me.city && me.city === m.city) return { rank: 2, label: '' };
   return { rank: 3, label: '' };
