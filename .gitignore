@@ -1,3 +1,9 @@
 .DS_Store
 node_modules/
 *.log
+app/config.local.php
+storage/*
+!storage/.htaccess
+!storage/uploads/
+storage/uploads/*
+!storage/uploads/.gitkeep

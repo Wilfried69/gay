@@ -1,13 +1,13 @@
-import { $, $$, esc, load, save, applySettings, registerSW, ageFrom, processPhoto, toast } from './common.js';
+import { $, $$, esc, api, registerSW, ageFrom, processPhoto, toast } from './common.js';
 import { ICON, ARROW } from './icons.js';
 import { INTENTIONS, PROMPTS, INTERESTS, GESTURES, PLACES } from './data.js';
 
-const state = load();
-applySettings(state.settings);
 registerSW();
 
-// Inscription déjà envoyée : direction le profil.
-if (state.user && state.verification !== 'none') location.replace('app.html');
+// Déjà connecté : direction l'app. Mode local : l'étape selfie peut être passée.
+let devMode = false;
+api('me', { quiet: true }).then(() => location.replace('app.html')).catch(() => {});
+api('config', { quiet: true }).then((c) => { devMode = c.dev; }).catch(() => {});
 
 const app = $('#app');
 const TOTAL = 4;
@@ -176,7 +176,7 @@ function controls(mode) {
       return `<p class="error" style="margin-bottom:12px">Caméra indisponible.</p>
         <div style="display:grid;gap:10px">
           <button class="btn btn-primary btn-block" type="button" id="start">Réessayer</button>
-          <button class="btn btn-link btn-block" type="button" id="demo">Passer (démo)</button>
+          ${devMode ? '<button class="btn btn-link btn-block" type="button" id="demo">Passer (mode local)</button>' : ''}
         </div>`;
     default:
       return '<button class="btn btn-primary btn-block" type="button" id="start"><span>Activer la caméra</span>${ARROW}</button>';
@@ -323,27 +323,33 @@ function setControls(mode) {
 }
 
 /* ---------- Fin ---------- */
-function finish() {
-  // Plus tard : envoi du profil, des photos et du selfie à l'API PHP (multipart/form-data).
-  state.user = {
-    firstName: draft.firstName,
-    city: PLACES.find((p) => p.label === draft.place)?.city,
-    district: PLACES.find((p) => p.label === draft.place)?.district,
-    birthdate: draft.birthdate,
-    email: draft.email,
-    intention: draft.intention,
-    prompt: draft.prompt,
-    answer: draft.answer,
-    interests: draft.interests,
-    photos: draft.photos.map((p) => p.thumb),
-    createdAt: new Date().toISOString(),
-  };
-  state.verification = 'pending';
-  if (!save(state)) {
-    state.user.photos = state.user.photos.slice(0, 1);
-    save(state);
+// Envoi de l'inscription au serveur (profil, photos, selfie)
+async function finish() {
+  const form = new FormData();
+  for (const k of ['firstName', 'birthdate', 'email', 'place', 'intention', 'prompt', 'answer']) form.append(k, draft[k] || '');
+  form.append('interests', JSON.stringify(draft.interests));
+  draft.photos.forEach((p, i) => form.append('photos[]', p.blob, `photo-${i}.jpg`));
+  if (selfie) { form.append('selfie', selfie, 'selfie.jpg'); form.append('gesture', gesture.label); }
+  const ctrl = $('#controls');
+  if (ctrl) ctrl.innerHTML = '<p class="muted center">Envoi en cours…</p>';
+  try {
+    const r = await api('auth/register', { form });
+    if (r.status === 'check-email') {
+      app.innerHTML = `
+        <div class="topbar"></div>
+        <h1 class="title">Vous avez déjà <em>un compte</em></h1>
+        <p class="lead muted" style="margin-top:12px">Nous vous avons envoyé un lien de connexion par email.</p>
+        <div class="stack" style="--gap:10px;margin-top:28px">
+          ${r.devLink ? `<a class="btn btn-primary btn-block" href="${esc(r.devLink)}"><span>Ouvrir le lien (mode local)</span>${ARROW}</a>` : ''}
+          <a class="btn btn-link btn-block" href="connexion.html">Aller à la connexion</a>
+        </div>`;
+      return;
+    }
+    location.href = 'app.html';
+  } catch (e) {
+    toast(e.message);
+    if (ctrl) ctrl.innerHTML = controls(selfie ? 'shot' : 'error');
   }
-  location.href = 'app.html';
 }
 
 render();

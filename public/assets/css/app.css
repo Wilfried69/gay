@@ -936,7 +936,7 @@ body:has(.tabbar) #app { padding-bottom: calc(var(--safe-b) + 92px); }
 .near-info .near-sent { min-height: 40px; }
 
 /* ---------- Mon profil (accueil du profil) ---------- */
-.me { display: flex; align-items: center; gap: 16px; margin: 4px 0 18px; }
+section.me { display: flex; align-items: center; gap: 16px; margin: 4px 0 18px; }
 .me-photo { position: relative; display: block; flex: none; width: 84px; height: 104px; overflow: hidden; }
 .me-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .me-id { min-width: 0; }
@@ -1021,3 +1021,39 @@ body:has(.tabbar) #app { padding-bottom: calc(var(--safe-b) + 92px); }
 .acc-unblock { flex: none; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .item.plain { color: var(--ink); }
 a.item { text-decoration: none; }
+
+/* ---------- Chargement ---------- */
+.loading { display: flex; justify-content: center; gap: 6px; padding: 30vh 0; }
+.loading i { width: 8px; height: 8px; background: var(--neon); animation: pulse 1s ease-in-out infinite; }
+.loading i:nth-child(2) { animation-delay: .15s; }
+.loading i:nth-child(3) { animation-delay: .3s; }
+@keyframes pulse { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.near-thumb { overflow: hidden; }
+.near-thumb .portrait { position: absolute; inset: 0; }
+.day-card > .portrait { position: absolute; inset: 0; }
+.noticed-item .portrait { position: relative; }
+.conv-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.m-track .portrait.m-slide { position: relative; display: block; }
+.drink-answer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.drink-answer .btn { min-height: 44px; padding: 0 10px; font-size: .62rem; letter-spacing: .14em; }
+.chat-head .avatar { overflow: hidden; }
+.slot .badge-wait { position: absolute; left: 6px; bottom: 6px; padding: 3px 6px; background: rgba(10,10,10,.7); color: var(--neon); font-size: .54rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.me-photo { overflow: hidden; }
+.acc-av { overflow: hidden; }
+
+/* ---------- Modération ---------- */
+.mod-section { margin-top: 26px; }
+.mod-section > .eyebrow { margin-bottom: 12px; }
+.mod-card { display: grid; gap: 8px; padding: 14px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--line); }
+.mod-card p { margin: 0; }
+.mod-name { font: 400 1.4rem/1.1 var(--serif); }
+.mod-photos { display: flex; gap: 6px; overflow-x: auto; }
+.mod-photos figure { margin: 0; flex: none; width: 110px; }
+.mod-photos img, .mod-single { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+.mod-photos figcaption { font-size: .7rem; color: var(--muted); margin-top: 4px; }
+.mod-photos figure:first-child img { outline: 2px solid var(--neon); }
+.mod-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mod-actions .btn { min-height: 46px; }
+.mod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.chat-body .thread { display: flex; flex-direction: column; gap: 6px; }

@@ -1,26 +1,30 @@
 // « Éditer ma fiche » : chaque information sur une ligne, un appui ouvre un panneau pour la modifier.
-import { $, $$, esc, load, save, applySettings, registerSW, ageFrom, toast, openSheet, processPhoto } from './common.js';
+import { $, $$, esc, api, oops, applySettings, registerSW, toast, openSheet, processPhoto, loading } from './common.js';
 import { ICON, ARROW } from './icons.js';
-import { MEMBERS, PLACES } from './data.js';
 import { SECTIONS, valueOf, completion } from './fiche.js';
 
-const state = load();
-applySettings(state.settings);
 registerSW();
 
-if (!state.user) location.replace('index.html');
 
 const app = $('#app');
-const u = state.user;
+let u; // mon profil, chargé depuis le serveur
+let answersList = [];
 const MAX_PHOTOS = 6;
 const FIELDS = SECTIONS.flatMap((s) => s.fields);
 // Pas de liens ni de numéros dans les textes publics (anti-arnaque)
 const FORBIDDEN = /(https?:\/\/|www\.|\.(com|fr|net|io)\b|@\w|(?:\d[\s.-]?){8,})/i;
 
-function persist(msg = 'Enregistré') {
-  if (!save(state)) return toast('Espace de stockage plein');
-  render();
-  toast(msg);
+// Enregistre une modification sur le serveur puis réaffiche la fiche
+async function persist(patch, msg = 'Enregistré') {
+  try {
+    u = await api('me/update', { body: patch });
+    render();
+    toast(msg);
+    return true;
+  } catch (e) { oops(e); return false; }
+}
+async function call(route, opts, msg) {
+  try { u = await api(route, opts); render(); toast(msg); } catch (e) { oops(e); }
 }
 
 /* ---------- Rendu ---------- */
@@ -30,8 +34,9 @@ function photoSlots() {
     const p = photos[i];
     if (p) {
       return `<button class="slot" type="button" data-photo="${i}" aria-label="Photo ${i + 1}${i === 0 ? ', principale' : ''}">
-        <img src="${esc(p)}" alt="">
+        <img src="${esc(p.url)}" alt="">
         ${i === 0 ? '<span class="badge-main">Principale</span>' : ''}
+        ${p.status === 'pending' ? '<span class="badge-wait">En vérification</span>' : ''}
       </button>`;
     }
     if (i === photos.length) return `<label class="slot add" for="file" tabindex="0" role="button" aria-label="Ajouter une photo">${ICON.plus}</label>`;
@@ -50,23 +55,22 @@ function row(f) {
 }
 
 function answers() {
-  const list = Object.values(MEMBERS).filter((x) => x.likedYou && x.answerToMe);
-  if (!u.question || !list.length) return '';
+  if (!u.question || !answersList.length) return '';
   return `
     <div class="answers">
-      <p class="eyebrow">Réponses à ma question · ${list.length}</p>
+      <p class="eyebrow">Réponses à ma question · ${answersList.length}</p>
       <p class="fineprint private" style="margin:0 0 6px">${ICON.lock}<span>Visibles par vous seul.</span></p>
-      ${list.map((x) => `
-        <a class="answer" href="membre.html?id=${encodeURIComponent(x.id)}">
+      ${answersList.map((x) => `
+        <a class="answer" href="membre.html?id=${x.id}">
           <span class="answer-who">${esc(x.firstName)}, ${x.age}</span>
-          <span class="answer-text">${esc(x.answerToMe)}</span>
+          <span class="answer-text">${esc(x.answer)}</span>
         </a>`).join('')}
     </div>`;
 }
 
 function render() {
   const pct = completion(u);
-  const age = ageFrom(u.birthdate);
+  const age = u.age;
   app.innerHTML = `
     <div class="topbar">
       <a class="icon-btn" href="profil.html" aria-label="Retour à Mon profil">${ICON.back}</a>
@@ -120,14 +124,8 @@ function edit(key) {
       </fieldset>${footer()}`);
     $('#ok', sheet).addEventListener('click', () => {
       const v = sheet.querySelector('input[name=opt]:checked')?.value ?? '';
-      if (f.key === 'place') {
-        const p = PLACES.find((x) => x.label === v);
-        if (!p) return toast('Choisissez un arrondissement');
-        u.city = p.city; u.district = p.district;
-      } else if (f.toValue) u[f.key] = f.toValue(v);
-      else if (v) u[f.key] = v;
-      else delete u[f.key];
-      close(); persist();
+      if (f.key === 'place' && !v) return toast('Choisissez un arrondissement');
+      persist({ [f.key]: f.toValue ? f.toValue(v) : v }).then((ok) => ok && close());
     });
     return;
   }
@@ -146,8 +144,7 @@ function edit(key) {
       b.setAttribute('aria-pressed', String(!on));
     });
     $('#ok', sheet).addEventListener('click', () => {
-      u[f.key] = $$('[data-opt][aria-pressed="true"]', sheet).map((b) => b.dataset.opt);
-      close(); persist();
+      persist({ [f.key]: $$('[data-opt][aria-pressed="true"]', sheet).map((b) => b.dataset.opt) }).then((ok) => ok && close());
     });
     return;
   }
@@ -167,19 +164,17 @@ function edit(key) {
       ${footer()}`);
     const input = $('#val', sheet);
     input.focus();
-    $('#clear', sheet)?.addEventListener('click', () => { delete u[f.key]; close(); persist('Retiré de votre fiche'); });
+    $('#clear', sheet)?.addEventListener('click', () => persist({ [f.key]: '' }, 'Retiré de votre fiche').then((ok) => ok && close()));
     $('#ok', sheet).addEventListener('click', () => {
       const raw = input.value.trim();
-      if (!raw) { delete u[f.key]; close(); return persist(); }
+      if (!raw) return persist({ [f.key]: '' }).then((ok) => ok && close());
       if (isNum) {
         const n = Math.round(Number(raw));
         if (!Number.isFinite(n) || n < f.min || n > f.max) { $('#val-err', sheet).textContent = `Entre ${f.min} et ${f.max} ${f.unit}.`; return; }
-        u[f.key] = n;
-      } else {
-        if (FORBIDDEN.test(raw)) { $('#val-err', sheet).textContent = 'Pas de liens ni de numéros.'; return; }
-        u[f.key] = raw;
+        return persist({ [f.key]: n }).then((ok) => ok && close());
       }
-      close(); persist();
+      if (FORBIDDEN.test(raw)) { $('#val-err', sheet).textContent = 'Pas de liens ni de numéros.'; return; }
+      persist({ [f.key]: raw }).then((ok) => ok && close());
     });
     return;
   }
@@ -197,8 +192,7 @@ function edit(key) {
       const a = $('#pa', sheet).value.trim();
       if (a.length < 10) { $('#pa-err', sheet).textContent = 'Une phrase au moins.'; return; }
       if (FORBIDDEN.test(a)) { $('#pa-err', sheet).textContent = 'Pas de liens ni de numéros.'; return; }
-      u.prompt = $('#pq', sheet).value; u.answer = a;
-      close(); persist();
+      persist({ prompt: $('#pq', sheet).value, answer: a }).then((ok) => ok && close());
     });
     return;
   }
@@ -212,13 +206,12 @@ function edit(key) {
       </div>
       ${u.question ? '<button class="btn btn-link" type="button" id="clear" style="padding:0">Retirer ma question</button>' : ''}
       ${footer('Publier')}`);
-    $('#clear', sheet)?.addEventListener('click', () => { delete u.question; close(); persist('Question retirée'); });
+    $('#clear', sheet)?.addEventListener('click', () => persist({ question: '' }, 'Question retirée').then((ok) => ok && close()));
     $('#ok', sheet).addEventListener('click', () => {
       const v = $('#qq', sheet).value.trim();
       if (v.length < 5) { $('#qq-err', sheet).textContent = 'Écrivez votre question.'; return; }
       if (FORBIDDEN.test(v)) { $('#qq-err', sheet).textContent = 'Pas de liens ni de numéros.'; return; }
-      u.question = v.endsWith('?') ? v : `${v} ?`;
-      close(); persist('Question publiée');
+      persist({ question: v }, 'Question publiée').then((ok) => ok && close());
     });
   }
 }
@@ -228,20 +221,18 @@ function photoMenu(i) {
   const photos = u.photos || [];
   const { sheet, close } = openSheet(`
     <h2 class="h2">Photo ${i + 1}</h2>
-    <img class="sheet-photo" src="${esc(photos[i])}" alt="">
+    <img class="sheet-photo" src="${esc(photos[i].url)}" alt="">
     <div class="actions">
       ${i > 0 ? `<button class="btn btn-primary btn-block" type="button" id="main"><span>Mettre en principale</span>${ARROW}</button>` : ''}
       <button class="btn btn-ghost btn-block" type="button" id="del">Retirer cette photo</button>
       <button class="btn btn-link btn-block" type="button" data-close>Annuler</button>
     </div>`);
   $('#main', sheet)?.addEventListener('click', () => {
-    const [p] = photos.splice(i, 1); photos.unshift(p); u.photos = photos;
-    close(); persist('Photo principale changée');
+    close(); call('me/photo/main', { body: { id: photos[i].id } }, 'Photo principale changée');
   });
   $('#del', sheet).addEventListener('click', () => {
     if (photos.length <= 2) { toast('Gardez au moins 2 photos'); return; }
-    photos.splice(i, 1); u.photos = photos;
-    close(); persist('Photo retirée');
+    close(); call('me/photo/delete', { body: { id: photos[i].id } }, 'Photo retirée');
   });
 }
 
@@ -249,13 +240,18 @@ app.addEventListener('change', async (e) => {
   if (e.target.id !== 'file') return;
   const files = [...e.target.files].slice(0, MAX_PHOTOS - (u.photos || []).length);
   e.target.value = '';
-  u.photos = u.photos || [];
+  let added = 0;
   for (const file of files) {
     if (!file.type.startsWith('image/')) continue;
-    // Plus tard : envoi à l'API, la photo reste en attente jusqu'à validation par la modération.
-    try { u.photos.push((await processPhoto(file)).thumb); } catch { toast('Cette photo n’a pas pu être lue'); }
+    try {
+      const form = new FormData();
+      form.append('photo', (await processPhoto(file)).blob, 'photo.jpg');
+      u = await api('me/photo', { form });
+      added++;
+    } catch (err) { oops(err); }
   }
-  persist(files.length > 1 ? 'Photos ajoutées' : 'Photo ajoutée');
+  render();
+  if (added) toast(added > 1 ? 'Photos ajoutées, en cours de vérification' : 'Photo ajoutée, en cours de vérification');
 });
 
 /* ---------- Ma voix (15 s) ---------- */
@@ -283,9 +279,9 @@ async function startRecording() {
     clearInterval(recTimer);
     const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
     recorder = null;
-    const fr = new FileReader();
-    fr.onload = () => { u.voice = fr.result; persist('Voix enregistrée'); };
-    fr.readAsDataURL(blob);
+    const form = new FormData();
+    form.append('voice', blob, 'voix.webm');
+    call('me/voice', { form }, 'Voix enregistrée');
   };
   recorder.start();
   const t0 = Date.now();
@@ -307,10 +303,17 @@ app.addEventListener('click', (e) => {
   if (act === 'voiceRec') startRecording();
   if (act === 'voiceStop') recorder?.stop();
   if (act === 'voicePlay') $('#my-voice')?.play();
-  if (act === 'voiceDel') { delete u.voice; persist('Voix supprimée'); }
+  if (act === 'voiceDel') call('me/voice/delete', { body: {} }, 'Voix supprimée');
 });
 app.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('label.add')) { e.preventDefault(); $('#file').click(); }
 });
 
-render();
+(async () => {
+  loading(app);
+  try {
+    [u, answersList] = await Promise.all([api('me'), api('me/answers')]);
+    applySettings(u.settings);
+    render();
+  } catch (e) { oops(e); }
+})();

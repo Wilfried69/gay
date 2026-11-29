@@ -1,24 +1,16 @@
-// « Gérer mon compte » : confidentialité, notifications, comptes bloqués, données, sécurité.
-import { $, esc, load, save, reset, applySettings, registerSW, toast, openSheet } from './common.js';
-import { ICON, ARROW, SILHOUETTE } from './icons.js';
-import { MEMBERS } from './data.js';
+// « Gérer mon compte » : confidentialité, notifications, comptes bloqués, aide, données.
+import { $, esc, api, oops, reset, applySettings, registerSW, toast, openSheet, photoBox, loading } from './common.js';
+import { ICON, ARROW } from './icons.js';
 
-const state = load();
-applySettings(state.settings);
 registerSW();
-
-if (!state.user) location.replace('index.html');
-
 const app = $('#app');
-const s = state.settings;
-// Notifications activées par défaut
-s.notifMessages ??= true; s.notifInterest ??= true; s.notifDaily ??= true;
+let u, blocked = [];
 
 const maskEmail = (e = '') => { const [a, d] = e.split('@'); return d ? `${a[0]}${'•'.repeat(Math.max(2, a.length - 1))}@${d}` : 'Non renseigné'; };
 const toggle = (key, label, hint) => `
   <label class="item">
     <span class="item-main">${label}${hint ? `<small>${hint}</small>` : ''}</span>
-    <span class="switch"><input type="checkbox" data-setting="${key}" ${s[key] ? 'checked' : ''}><span></span></span>
+    <span class="switch"><input type="checkbox" data-setting="${key}" ${u.settings[key] ? 'checked' : ''}><span></span></span>
   </label>`;
 const link = (act, label, hint, cls = '') => `
   <button class="item ${cls}" type="button" data-act="${act}">
@@ -27,7 +19,6 @@ const link = (act, label, hint, cls = '') => `
   </button>`;
 
 function render() {
-  const blocked = (state.blocked || []).filter((id) => MEMBERS[id]);
   app.innerHTML = `
     <div class="topbar">
       <a class="icon-btn" href="profil.html" aria-label="Retour à Mon profil">${ICON.back}</a>
@@ -37,9 +28,7 @@ function render() {
     <h1 class="title">Gérer mon <em>compte</em></h1>
 
     <p class="eyebrow acc-h">Connexion</p>
-    <div class="group">
-      <div class="item"><span class="item-main">Email<small>${esc(maskEmail(state.user.email))}</small></span></div>
-    </div>
+    <div class="group"><div class="item"><span class="item-main">Email<small>${esc(maskEmail(u.email))}</small></span></div></div>
 
     <p class="eyebrow acc-h">Confidentialité</p>
     <div class="group">
@@ -56,10 +45,8 @@ function render() {
 
     <p class="eyebrow acc-h">Comptes bloqués · ${blocked.length}</p>
     <div class="group">
-      ${blocked.length ? blocked.map((id) => {
-        const m = MEMBERS[id]; const [a, b] = m.photos[0];
-        return `<div class="item"><span class="portrait acc-av" style="--a:${a};--b:${b}">${SILHOUETTE}</span><span class="item-main">${esc(m.firstName)}, ${m.age}</span><button class="acc-unblock" type="button" data-unblock="${esc(id)}">Débloquer</button></div>`;
-      }).join('') : '<div class="item"><span class="item-main muted">Personne pour l’instant</span></div>'}
+      ${blocked.length ? blocked.map((m) => `<div class="item">${photoBox(m.photo, 'acc-av')}<span class="item-main">${esc(m.firstName)}, ${m.age}</span><button class="acc-unblock" type="button" data-unblock="${m.id}" data-name="${esc(m.firstName)}">Débloquer</button></div>`).join('')
+        : '<div class="item"><span class="item-main muted">Personne pour l’instant</span></div>'}
     </div>
 
     <p class="eyebrow acc-h">Aide</p>
@@ -71,32 +58,39 @@ function render() {
 
     <p class="eyebrow acc-h">Mes données</p>
     <div class="group">
-      ${link('export', 'Télécharger mes données', 'Un fichier avec tout ce que Solaire sait de vous')}
+      <a class="item" href="api/?r=me/export" download><span class="item-main">Télécharger mes données<small>Un fichier avec tout ce que Solaire sait de vous</small></span><span class="chev">${ICON.chevR}</span></a>
       ${link('logout', 'Déconnexion', '', 'plain')}
       ${link('delete', 'Supprimer le compte', 'Tout est effacé définitivement', 'danger')}
     </div>
   `;
 }
 
-app.addEventListener('change', (e) => {
+app.addEventListener('change', async (e) => {
   const key = e.target.dataset?.setting;
   if (!key) return;
-  s[key] = e.target.checked;
-  save(state);
-  applySettings(s);
-  if (key === 'paused') toast(e.target.checked ? 'Profil en pause' : 'Profil de nouveau visible');
-  else toast('Enregistré');
+  try {
+    const r = await api('me/settings', { body: { [key]: e.target.checked } });
+    u.settings = r.settings;
+    applySettings(u.settings);
+    toast(key === 'paused' ? (e.target.checked ? 'Profil en pause' : 'Profil de nouveau visible') : 'Enregistré');
+  } catch (err) { oops(err); e.target.checked = !e.target.checked; }
 });
 
-app.addEventListener('click', (e) => {
-  const un = e.target.closest('[data-unblock]')?.dataset.unblock;
+app.addEventListener('click', async (e) => {
+  const un = e.target.closest('[data-unblock]');
   if (un) {
-    state.blocked = (state.blocked || []).filter((x) => x !== un);
-    save(state); render(); toast(`${MEMBERS[un].firstName} est débloqué`);
+    try {
+      await api('unblock', { body: { id: Number(un.dataset.unblock) } });
+      blocked = blocked.filter((m) => m.id !== Number(un.dataset.unblock));
+      render(); toast(`${un.dataset.name} est débloqué`);
+    } catch (err) { oops(err); }
     return;
   }
   const act = e.target.closest('[data-act]')?.dataset.act;
-  if (act === 'logout') location.href = 'index.html'; // Plus tard : fermeture de la session côté serveur
+  if (act === 'logout') {
+    try { await api('auth/logout', { body: {} }); } catch {}
+    location.href = 'index.html';
+  }
   if (act === 'safety') {
     openSheet(`
       <h2 class="h2">Conseils de sécurité</h2>
@@ -108,14 +102,6 @@ app.addEventListener('click', (e) => {
       </ol>
       <div class="actions"><button class="btn btn-ghost btn-block" type="button" data-close>Fermer</button></div>`);
   }
-  if (act === 'export') {
-    // Plus tard : l'export complet est préparé par le serveur et envoyé par email.
-    const data = { ...state, exportedAt: new Date().toISOString() };
-    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-    const a = Object.assign(document.createElement('a'), { href: url, download: 'solaire-mes-donnees.json' });
-    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('Fichier téléchargé');
-  }
   if (act === 'delete') {
     const { sheet, close } = openSheet(`
       <h2 class="h2">Supprimer votre compte ?</h2>
@@ -124,8 +110,17 @@ app.addEventListener('click', (e) => {
         <button class="btn btn-danger btn-block" type="button" id="confirm"><span>Supprimer</span>${ARROW}</button>
         <button class="btn btn-ghost btn-block" type="button" data-close>Annuler</button>
       </div>`);
-    $('#confirm', sheet).addEventListener('click', () => { reset(); close(); location.replace('index.html'); });
+    $('#confirm', sheet).addEventListener('click', async () => {
+      try { await api('me/delete', { body: {} }); reset(); close(); location.replace('index.html'); } catch (err) { oops(err); }
+    });
   }
 });
 
-render();
+(async () => {
+  loading(app);
+  try {
+    [u, blocked] = await Promise.all([api('me'), api('me/blocked')]);
+    applySettings(u.settings);
+    render();
+  } catch (e) { oops(e); }
+})();

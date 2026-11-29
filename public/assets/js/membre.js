@@ -1,34 +1,22 @@
-import { $, esc, load, save, applySettings, registerSW, toast, openSheet } from './common.js';
-import { ICON, ARROW, SILHOUETTE } from './icons.js';
-import { INTENTIONS, MEMBERS, REPORT_REASONS, DEMO_ME } from './data.js';
-import { commons } from './match.js';
-import { WINK_ICON, WINK_MEANING, sendWink, winked, winkMessage } from './wink.js';
+// Profil d'un membre : photos, points en commun, voix, infos, sa question ; Passer / Clin d'œil / Intéressé.
+import { $, esc, api, oops, applySettings, registerSW, toast, openSheet, photoBox, loading } from './common.js';
+import { ICON, ARROW } from './icons.js';
+import { WINK_ICON, WINK_MEANING, sendWink, winkMessage } from './wink.js';
 
-const state = load();
-applySettings(state.settings);
 registerSW();
-
 const app = $('#app');
-const id = new URLSearchParams(location.search).get('id') || 'maxime';
-const m = MEMBERS[id];
-// Démo : les champs absents de votre profil sont complétés par un profil d'exemple
-const me = { ...DEMO_ME, ...(state.user || {}) };
-// Une conversation existe déjà : l'intérêt est réciproque
-let matched = !!state.chats?.[id];
-let liked = matched || (state.liked || []).includes(id);
+const params = new URLSearchParams(location.search);
+const id = Number(params.get('id'));
+let m, reasons = [];
 let commonOpen = false;
-let answered = false; // réponse envoyée à sa question // la liste des points communs se dévoile avec « + »
+let answered = false;
 
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+const heightLabel = (cm) => (cm ? `${(cm / 100).toFixed(2).replace('.', ',')} m` : '');
 
-const photo = ([a, b], cls, label) =>
-  `<div class="portrait ${cls}" style="--a:${a};--b:${b}" role="img" aria-label="${esc(label)}">${SILHOUETTE}</div>`;
-
-const promptBlock = (p) => p ? `<div class="prompt"><p class="eyebrow">${esc(p.q)}</p><blockquote>${esc(p.a)}</blockquote></div>` : '';
-
-/* ---------- 1. Points communs (calcul partagé dans match.js) ---------- */
-function commonCard({ shared, total }) {
+function commonCard() {
+  const { shared, sharedTotal: total } = m;
   if (!shared.length) return '';
   return `
     <section class="common-card" aria-label="Points en commun">
@@ -41,215 +29,90 @@ function commonCard({ shared, total }) {
     </section>`;
 }
 
-/* ---------- 4. Présentation vocale ---------- */
-const fmt = (s) => `0:${String(s).padStart(2, '0')}`;
-const voiceBlock = () => m.voice ? `
+const voiceBlock = () => (m.voice ? `
   <div class="voice" id="voice">
+    <audio id="audio" src="${esc(m.voice)}" preload="none"></audio>
     <button class="voice-play" type="button" data-act="voice" aria-label="Écouter la voix de ${esc(m.firstName)}">${PLAY}</button>
     <div class="voice-wave" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--h:${20 + Math.round(70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .6)))}%"></i>`).join('')}</div>
-    <span class="voice-time">${fmt(m.voice.duration)}</span>
-  </div>` : '';
+    <span class="voice-time">15 s</span>
+  </div>` : '');
 
 function render() {
-  if (!m) {
-    app.innerHTML = `<div class="view"><p class="muted">Ce profil n’est plus disponible.</p><a class="btn btn-link" href="index.html">Retour</a></div>`;
-    return;
-  }
-  const intention = INTENTIONS.find((i) => i.id === m.intention);
-  const [q1, q2] = m.prompts;
-  const common = commons(me, m);
-  const mark = (key) => common.keys.has(key) ? ' class="shared"' : '';
-
-  const actions = matched
-    ? `<a class="btn btn-primary m-full" href="conversation.html?id=${encodeURIComponent(m.id)}"><span>Écrire à ${esc(m.firstName)}</span>${ARROW}</a>`
+  const keys = new Set(m.sharedKeys);
+  const mark = (key) => (keys.has(key) ? ' class="shared"' : '');
+  const photos = m.photos.length ? m.photos : [{ url: null }];
+  const actions = m.connected
+    ? `<a class="btn btn-primary m-full" href="conversation.html?id=${m.id}"><span>Écrire à ${esc(m.firstName)}</span>${ARROW}</a>`
     : `<button class="btn btn-ghost" type="button" data-act="pass">Passer</button>
-       <button class="wink-btn ${winked(state, m.id) ? 'on' : ''}" type="button" data-act="wink" aria-label="Faire un clin d’œil à ${esc(m.firstName)} : ${WINK_MEANING}" title="Clin d’œil · ${WINK_MEANING}">${WINK_ICON}</button>
-       <button class="btn btn-primary" type="button" data-act="like" ${liked ? 'disabled' : ''}><span>${liked ? 'Envoyé' : 'Intéressé'}</span>${ARROW}</button>`;
+       <button class="wink-btn ${m.winked ? 'on' : ''}" type="button" data-act="wink" aria-label="Faire un clin d’œil à ${esc(m.firstName)} : ${WINK_MEANING}" title="Clin d’œil · ${WINK_MEANING}">${WINK_ICON}</button>
+       <button class="btn btn-primary" type="button" data-act="like" ${m.liked ? 'disabled' : ''}><span>${m.liked ? 'Envoyé' : 'Intéressé'}</span>${ARROW}</button>`;
 
   app.innerHTML = `
     <article class="member">
       <div class="m-top">
         <a class="icon-btn" href="javascript:history.back()" aria-label="Retour">${ICON.back}</a>
-        <button class="icon-btn" type="button" data-act="more" aria-label="Plus d’options">${ICON.more}</button>
+        <button class="icon-btn" type="button" data-act="more" aria-label="Signaler ou bloquer">${ICON.more}</button>
       </div>
 
       <section class="m-hero">
-        <div class="m-track" id="track">${m.photos.map((ph, i) => photo(ph, 'm-slide', `Photo ${i + 1} de ${m.firstName}`)).join('')}</div>
-        ${m.photos.length > 1 ? `<div class="m-dots" aria-hidden="true">${m.photos.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>` : ''}
+        <div class="m-track" id="track">${photos.map((p, i) => photoBox(p.url, 'm-slide', `Photo ${i + 1} de ${m.firstName}`)).join('')}</div>
+        ${photos.length > 1 ? `<div class="m-dots" aria-hidden="true">${photos.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>` : ''}
         <div class="m-id">
-          ${m.likedYou && !matched ? '<span class="noticed">Il vous a remarqué</span>' : ''}
-          ${m.winkedYou && !matched ? '<span class="noticed">Clin d’œil · Vous m’intriguez</span>' : ''}
-          ${matched ? '<span class="noticed">C’est réciproque</span>' : ''}
+          ${m.connected ? '<span class="noticed">C’est réciproque</span>'
+            : m.likedYou ? '<span class="noticed">Il vous a remarqué</span>'
+            : m.winkedYou ? '<span class="noticed">Clin d’œil · Vous m’intriguez</span>' : ''}
           <h1>${esc(m.firstName)} <span class="age">${m.age}</span>${m.verified ? `<span class="verified" title="Profil vérifié">${ICON.verified}</span>` : ''}</h1>
-          <p>${esc(m.city)}${m.district ? ` ${esc(m.district)}` : ''}</p>
+          <p>${esc(m.place)}</p>
         </div>
       </section>
 
       <div class="m-body">
-        ${commonCard(common)}
-
+        ${commonCard()}
         ${voiceBlock()}
 
         <dl class="facts">${[
-          ['intention', 'Recherche', intention?.label],
+          ['intention', 'Recherche', m.intention],
           ['couple', 'La relation pour moi', m.couple],
           ['position', 'Position', m.position],
           ['visibility', 'Visibilité', m.visibility],
           ['job', 'Métier', m.job],
           ['zodiac', 'Signe astro', m.zodiac],
-          ['height', 'Taille', m.height],
-          ['weight', 'Poids', m.weight],
+          ['height', 'Taille', heightLabel(m.height)],
+          ['weight', 'Poids', m.weight ? `${m.weight} kg` : ''],
           ['languages', 'Langues', (m.languages || []).join(', ')],
         ].filter(([, , v]) => v).map(([key, k, v]) => `<div${mark(key)}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 
-        ${promptBlock(q1)}
+        ${m.answer ? `<div class="prompt"><p class="eyebrow">${esc(m.prompt)}</p><blockquote>${esc(m.answer)}</blockquote></div>` : ''}
 
         ${m.question ? `
           <div class="prompt ask">
             <p class="eyebrow">Sa question</p>
             <p class="ask-q">${esc(m.question)}</p>
-            ${answered
-              ? '<p class="ask-done">Réponse envoyée</p>'
-              : liked
-                ? ''
-                : `<button class="btn btn-ghost btn-block" type="button" data-act="answer">Répondre</button>
-                   <p class="fineprint">Seules les personnes qui montrent leur intérêt peuvent répondre.</p>`}
+            ${answered ? '<p class="ask-done">Réponse envoyée</p>'
+              : m.liked || m.connected ? ''
+              : `<button class="btn btn-ghost btn-block" type="button" data-act="answer">Répondre</button>
+                 <p class="fineprint">Seules les personnes qui montrent leur intérêt peuvent répondre.</p>`}
           </div>` : ''}
-
-        ${promptBlock(q2)}
 
         ${m.interests.length ? `<div class="prompt"><p class="eyebrow">Intérêts</p><div class="chips">${m.interests.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div></div>` : ''}
 
         <button class="btn btn-link btn-block m-report" type="button" data-act="report">Signaler ou bloquer ${esc(m.firstName)}</button>
       </div>
 
-      <div class="m-actions${matched ? ' single' : ''}">${actions}</div>
+      <div class="m-actions${m.connected ? ' single' : ''}">${actions}</div>
     </article>`;
 }
 
-/* ---------- Actions ---------- */
-let speaking = false;
-function stopVoice() {
-  speaking = false;
-  window.speechSynthesis?.cancel();
-  $('#voice')?.classList.remove('playing');
-  const b = $('.voice-play'); if (b) b.innerHTML = PLAY;
+/* ---------- Intérêt (avec réponse à sa question) ---------- */
+async function sendLike(answer = '') {
+  try {
+    const r = await api('like', { body: { id: m.id, answer } });
+    m.liked = true;
+    if (answer) answered = true;
+    if (r.mutual) { m.connected = true; render(); openMatch(); }
+    else { render(); toast(`${m.firstName} sera prévenu si c’est réciproque`); }
+  } catch (e) { oops(e); }
 }
-
-const ACTIONS = {
-  common() {
-    commonOpen = !commonOpen;
-    const btn = $('.cc-head');
-    btn.setAttribute('aria-expanded', String(commonOpen));
-    btn.querySelector('.cc-plus').textContent = commonOpen ? '−' : '+';
-    $('#cc-list').hidden = !commonOpen;
-  },
-  voice() {
-    if (speaking) return stopVoice();
-    if (!('speechSynthesis' in window)) return toast('Lecture indisponible sur cet appareil');
-    // Démo : voix de synthèse. En production, ce sera l'enregistrement du membre (15 s max).
-    const u = new SpeechSynthesisUtterance(m.voice.script);
-    u.lang = 'fr-FR'; u.rate = 1;
-    u.onend = stopVoice; u.onerror = stopVoice;
-    speaking = true;
-    $('#voice').classList.add('playing');
-    $('.voice-play').innerHTML = PAUSE;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-    setTimeout(() => speaking && stopVoice(), (m.voice.duration + 2) * 1000);
-  },
-  // « Intéressé » ou « Répondre » : on passe d'abord par sa question
-  answer: () => openQuestion(),
-  like() {
-    if (m.question && !answered) return openQuestion();
-    sendInterest();
-  },
-  _like() {
-    liked = true;
-    state.liked = [...new Set([...(state.liked || []), m.id])];
-    save(state);
-    if (m.likedYou) {
-      matched = true;
-      state.chats = { ...(state.chats || {}), [m.id]: state.chats?.[m.id] || [] };
-      save(state);
-      render();
-      openMatch();
-    } else {
-      render();
-      toast(`${m.firstName} sera prévenu si c’est réciproque`);
-    }
-  },
-  wink() {
-    const r = sendWink(state, m.id);
-    if (r === 'mutual') { matched = true; liked = true; render(); }
-    else render();
-    toast(winkMessage(r, m.firstName));
-  },
-  pass() {
-    state.passed = [...new Set([...(state.passed || []), m.id])];
-    save(state);
-    toast('Profil passé');
-    setTimeout(() => history.length > 1 ? history.back() : (location.href = 'index.html'), 700);
-  },
-  more() {
-    const { sheet, close } = openSheet(`
-      <h2 class="h2">${esc(m.firstName)}</h2>
-      <div class="actions">
-        <button class="btn btn-ghost btn-block" type="button" id="s-report">Signaler</button>
-        <button class="btn btn-ghost btn-block" type="button" id="s-block">Bloquer</button>
-        <button class="btn btn-link btn-block" type="button" data-close>Annuler</button>
-      </div>`);
-    $('#s-report', sheet).addEventListener('click', () => { close(); ACTIONS.report(); });
-    $('#s-block', sheet).addEventListener('click', () => { close(); ACTIONS.block(); });
-  },
-  report() {
-    const { sheet, close } = openSheet(`
-      <h2 class="h2">Signaler ${esc(m.firstName)}</h2>
-      <p class="muted small">Il ne sera pas prévenu.</p>
-      <fieldset class="choices" style="border:0;padding:0;margin:18px 0 0">
-        <legend class="sr-only">Motif</legend>
-        ${REPORT_REASONS.map((r, i) => `
-          <label class="choice"><input type="radio" name="reason" value="${i}"><span class="dot"></span><span>${esc(r)}</span></label>`).join('')}
-      </fieldset>
-      <label class="item" style="padding-left:0;padding-right:0;margin-top:8px">
-        <span class="item-main">Bloquer aussi</span>
-        <span class="switch"><input type="checkbox" id="also-block" checked><span></span></span>
-      </label>
-      <div class="actions">
-        <button class="btn btn-primary btn-block" type="button" id="send" disabled><span>Envoyer</span>${ARROW}</button>
-        <button class="btn btn-link btn-block" type="button" data-close>Annuler</button>
-      </div>`);
-    sheet.addEventListener('change', (e) => { if (e.target.name === 'reason') $('#send', sheet).disabled = false; });
-    $('#send', sheet).addEventListener('click', () => {
-      // Plus tard : envoi à l'API de modération (motif + identifiant du profil).
-      const block = $('#also-block', sheet).checked;
-      if (block) { state.blocked = [...new Set([...(state.blocked || []), m.id])]; save(state); }
-      close();
-      toast('Merci. Notre équipe vérifie sous 24 h');
-      if (block) setTimeout(() => (location.href = 'index.html'), 1200);
-    });
-  },
-  block() {
-    const { sheet, close } = openSheet(`
-      <h2 class="h2">Bloquer ${esc(m.firstName)} ?</h2>
-      <p class="muted">Vous ne vous verrez plus. Il ne sera pas prévenu.</p>
-      <div class="actions">
-        <button class="btn btn-danger btn-block" type="button" id="confirm"><span>Bloquer</span>${ARROW}</button>
-        <button class="btn btn-link btn-block" type="button" data-close>Annuler</button>
-      </div>`);
-    $('#confirm', sheet).addEventListener('click', () => {
-      close();
-      state.blocked = [...new Set([...(state.blocked || []), m.id])];
-      save(state);
-      toast(`${m.firstName} est bloqué`);
-      setTimeout(() => (location.href = 'index.html'), 1200);
-    });
-  },
-};
-
-/* ---------- Sa question : réponse réservée aux intéressés ---------- */
-const FORBIDDEN = /(https?:\/\/|www\.|\.(com|fr|net|io)\b|@\w|(?:\d[\s.-]?){8,})/i;
-function sendInterest() { ACTIONS._like(); }
 function openQuestion() {
   const { sheet, close } = openSheet(`
     <p class="eyebrow">${esc(m.firstName)} vous pose une question</p>
@@ -264,43 +127,126 @@ function openQuestion() {
     </div>`);
   const ta = $('#q-answer', sheet), send = $('#q-send', sheet);
   ta.addEventListener('input', () => { send.disabled = ta.value.trim().length < 2; $('#q-count', sheet).textContent = `${ta.value.length} / 200`; });
-  send.addEventListener('click', () => {
-    if (FORBIDDEN.test(ta.value)) return toast('Pas de liens ni de numéros dans une réponse');
-    // Plus tard : envoi à l'API (intérêt + réponse), visible par lui seul.
-    answered = true;
-    close();
-    sendInterest();
-  });
-  $('#q-skip', sheet).addEventListener('click', () => { close(); sendInterest(); });
+  send.addEventListener('click', () => { close(); sendLike(ta.value.trim()); });
+  $('#q-skip', sheet).addEventListener('click', () => { close(); sendLike(); });
   ta.focus();
 }
-
-/* ---------- 7. C'est réciproque ---------- */
 function openMatch() {
   openSheet(`
-    <p class="eyebrow">Il vous avait remarqué</p>
-    <h2 class="match-title">C’est <em>réciproque.</em></h2>
-    <p class="muted">${esc(m.firstName)} et vous vous plaisez. Faites connaissance.</p>
+    <p class="eyebrow">C’est réciproque</p>
+    <h2 class="match-title">Vous vous <em>plaisez.</em></h2>
+    <p class="muted">${esc(m.firstName)} et vous pouvez maintenant vous écrire.</p>
     <div class="actions">
-      <a class="btn btn-primary btn-block" href="conversation.html?id=${encodeURIComponent(m.id)}"><span>Écrire à ${esc(m.firstName)}</span>${ARROW}</a>
+      <a class="btn btn-primary btn-block" href="conversation.html?id=${m.id}"><span>Écrire à ${esc(m.firstName)}</span>${ARROW}</a>
       <button class="btn btn-link btn-block" type="button" data-close>Plus tard</button>
     </div>`);
 }
 
-// Carrousel : met à jour l'indicateur de photo
-app.addEventListener('scroll', (e) => {
-  const t = e.target;
-  if (t.id !== 'track') return;
-  const i = Math.round(t.scrollLeft / t.clientWidth);
-  app.querySelectorAll('.m-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
-}, true);
+/* ---------- Signaler / bloquer ---------- */
+function openReport() {
+  const { sheet, close } = openSheet(`
+    <h2 class="h2">Signaler ${esc(m.firstName)}</h2>
+    <p class="muted small">Il ne sera pas prévenu.</p>
+    <fieldset class="choices" style="border:0;padding:0;margin:18px 0 0">
+      <legend class="sr-only">Motif</legend>
+      ${reasons.map((r) => `<label class="choice"><input type="radio" name="reason" value="${esc(r)}"><span class="dot"></span><span>${esc(r)}</span></label>`).join('')}
+    </fieldset>
+    <label class="item" style="padding-left:0;padding-right:0;margin-top:8px">
+      <span class="item-main">Bloquer aussi</span>
+      <span class="switch"><input type="checkbox" id="also-block" checked><span></span></span>
+    </label>
+    <div class="actions">
+      <button class="btn btn-primary btn-block" type="button" id="send" disabled><span>Envoyer</span>${ARROW}</button>
+      <button class="btn btn-link btn-block" type="button" data-close>Annuler</button>
+    </div>`);
+  sheet.addEventListener('change', (e) => { if (e.target.name === 'reason') $('#send', sheet).disabled = false; });
+  $('#send', sheet).addEventListener('click', async () => {
+    const reason = sheet.querySelector('input[name=reason]:checked')?.value;
+    const block = $('#also-block', sheet).checked;
+    try {
+      await api('report', { body: { id: m.id, reason, block } });
+      close();
+      toast('Merci. Notre équipe vérifie sous 24 h');
+      if (block) setTimeout(() => (location.href = 'app.html'), 1200);
+    } catch (e) { oops(e); }
+  });
+}
+function openMore() {
+  const { sheet, close } = openSheet(`
+    <h2 class="h2">${esc(m.firstName)}</h2>
+    <p class="muted small">Il ne sera pas prévenu.</p>
+    <div class="actions">
+      <button class="btn btn-ghost btn-block" type="button" id="s-report">Signaler</button>
+      <button class="btn btn-ghost btn-block" type="button" id="s-block">Bloquer</button>
+      <button class="btn btn-link btn-block" type="button" data-close>Annuler</button>
+    </div>`);
+  $('#s-report', sheet).addEventListener('click', () => { close(); openReport(); });
+  $('#s-block', sheet).addEventListener('click', async () => {
+    try { await api('block', { body: { id: m.id } }); close(); toast(`${m.firstName} est bloqué`); setTimeout(() => (location.href = 'app.html'), 1100); }
+    catch (e) { oops(e); }
+  });
+}
+
+/* ---------- Événements ---------- */
+const ACTIONS = {
+  common() {
+    commonOpen = !commonOpen;
+    const btn = $('.cc-head');
+    btn.setAttribute('aria-expanded', String(commonOpen));
+    btn.querySelector('.cc-plus').textContent = commonOpen ? '−' : '+';
+    $('#cc-list').hidden = !commonOpen;
+  },
+  voice() {
+    const a = $('#audio'), b = $('.voice-play'), box = $('#voice');
+    if (!a.paused) { a.pause(); return; }
+    a.onplay = () => { box.classList.add('playing'); b.innerHTML = PAUSE; };
+    a.onpause = a.onended = () => { box.classList.remove('playing'); b.innerHTML = PLAY; };
+    a.play().catch(() => toast('Lecture impossible'));
+  },
+  like: () => (m.question && !answered ? openQuestion() : sendLike()),
+  answer: () => openQuestion(),
+  async wink() {
+    try {
+      const r = await sendWink(m.id);
+      if (r === 'sent' || r === 'mutual') m.winked = true;
+      if (r === 'mutual') { m.connected = true; render(); return openMatch(); }
+      render();
+      toast(winkMessage(r, m.firstName));
+    } catch (e) { oops(e); }
+  },
+  async pass() {
+    try {
+      await api('pass', { body: { id: m.id } });
+      toast('Profil passé');
+      setTimeout(() => (history.length > 1 ? history.back() : (location.href = 'app.html')), 700);
+    } catch (e) { oops(e); }
+  },
+  more: () => openMore(),
+  report: () => openReport(),
+};
 
 app.addEventListener('click', (e) => {
   const act = e.target.closest('[data-act]')?.dataset.act;
   if (act) ACTIONS[act]?.();
 });
-window.addEventListener('pagehide', stopVoice);
+// Carrousel : met à jour l'indicateur de photo
+app.addEventListener('scroll', (e) => {
+  if (e.target.id !== 'track') return;
+  const i = Math.round(e.target.scrollLeft / e.target.clientWidth);
+  app.querySelectorAll('.m-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+}, true);
 
-render();
-// Depuis l'espace Proches : « Intéressé » ouvre directement sa question
-if (new URLSearchParams(location.search).get('act') === 'like' && !liked) ACTIONS.like();
+(async () => {
+  loading(app);
+  try {
+    const [me, member, cfg] = await Promise.all([api('me'), api('member', { query: { id } }), api('config')]);
+    applySettings(me.settings);
+    m = member;
+    reasons = cfg.reasons;
+    render();
+    // Depuis Voisins : « Intéressé » ouvre directement sa question
+    if (params.get('act') === 'like' && !m.liked && !m.connected) ACTIONS.like();
+  } catch (e) {
+    app.innerHTML = `<div class="view"><div class="topbar"><a class="icon-btn" href="app.html" aria-label="Retour">${ICON.back}</a></div><p class="muted">${esc(e.message)}</p></div>`;
+  }
+})();

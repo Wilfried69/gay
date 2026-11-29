@@ -1,60 +1,41 @@
-// Page « Aujourd'hui » : ce que voit l'utilisateur après sa connexion.
-import { $, esc, load, save, applySettings, registerSW, tabbar, toast } from './common.js';
-import { ICON, SILHOUETTE } from './icons.js';
-import { MEMBERS, DEMO_ME } from './data.js';
-import { commons, proximity } from './match.js';
-import { WINK_ICON, WINK_MEANING, sendWink, winked, winkMessage } from './wink.js';
+// Page « Aujourd'hui » : propositions du jour, clins d'œil et intérêts reçus, conversations.
+import { $, esc, api, oops, load, save, applySettings, registerSW, tabbar, toast, photoBox, loading } from './common.js';
+import { ICON } from './icons.js';
+import { WINK_ICON, WINK_MEANING, sendWink, winkMessage } from './wink.js';
+import { badge, profileLink, convRow } from './ui.js';
 
-const state = load();
-applySettings(state.settings);
 registerSW();
-
-if (!state.user) location.replace('index.html');
-
 const app = $('#app');
-// Démo : les champs absents de votre profil sont complétés par un profil d'exemple
-const me = { ...DEMO_ME, ...(state.user || {}) };
+const local = load(); // préférences locales (encart « Comment ça marche »)
+let me, home;
 
-// 3 propositions par jour : les plus proches d'abord, puis les plus compatibles.
-// Jamais mis en avant : ceux qui ont fait « Passer » sur vous, ceux que vous avez passés ou bloqués.
-// (En production, cette sélection est faite par le serveur.)
-const excluded = new Set([...(state.passed || []), ...(state.blocked || [])]);
-const TODAY = Object.values(MEMBERS)
-  .filter((m) => !m.passedYou && !excluded.has(m.id) && !state.chats?.[m.id])
-  .map((m) => ({ m, p: proximity(me, m), n: commons(me, m).shared.length }))
-  .sort((x, y) => x.p.rank - y.p.rank || y.n - x.n)
-  .slice(0, 3);
-
-function greeting() {
-  const h = new Date().getHours();
-  return h < 5 ? 'Bonsoir' : h < 18 ? 'Bonjour' : 'Bonsoir';
-}
+const greeting = () => { const h = new Date().getHours(); return h >= 5 && h < 18 ? 'Bonjour' : 'Bonsoir'; };
 const today = () => new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-const place = (m) => `${m.city}${m.district ? ` ${m.district}` : ''}`;
-const last = (thread) => [...thread].reverse().find((x) => x.type === 'text' || x.type === 'coffee');
 
-function card({ m, p, n }) {
-  const [a, b] = m.photos[0];
-  return `
-    <a class="day-card" href="membre.html?id=${encodeURIComponent(m.id)}">
-      <span class="portrait" style="--a:${a};--b:${b}">${SILHOUETTE}</span>
-      <span class="day-id">
-        ${m.likedYou ? '<span class="noticed">Il vous a remarqué</span>' : ''}
-        <span class="day-name">${esc(m.firstName)} <span class="age">${m.age}</span>${m.verified ? `<span class="verified">${ICON.verified}</span>` : ''}</span>
-        <span class="day-place">${esc(place(m))}${p.label ? ` · <b>${esc(p.label)}</b>` : ''}</span>
-      </span>
-      <span class="day-common"><em>${n}</em> en commun</span>
-    </a>`;
-}
+const card = (c) => `
+  <a class="day-card" href="${profileLink(c.id)}">
+    ${photoBox(c.photo)}
+    <span class="day-id">
+      ${c.likedYou ? '<span class="noticed">Il vous a remarqué</span>' : c.winkedYou ? '<span class="noticed">Clin d’œil reçu</span>' : ''}
+      <span class="day-name">${esc(c.firstName)} <span class="age">${c.age}</span>${badge(c.verified)}</span>
+      <span class="day-place">${esc(c.place)}${c.near ? ` · <b>${esc(c.near)}</b>` : ''}</span>
+    </span>
+    <span class="day-common"><em>${c.commons}</em> en commun</span>
+  </a>`;
+
+const winkRow = (c) => `
+  <div class="wink-row">
+    <a href="${profileLink(c.id)}" aria-label="Voir le profil de ${esc(c.firstName)}">${photoBox(c.photo, 'conv-avatar')}</a>
+    <a class="wink-main" href="${profileLink(c.id)}">
+      <span class="conv-name">${esc(c.firstName)}, ${c.age} <span class="muted small">· ${esc(c.place)}</span></span>
+      <span class="wink-text">${WINK_ICON}Vous fait un clin d’œil · ${WINK_MEANING}</span>
+    </a>
+    <button class="wink-back" type="button" data-wink-back="${c.id}" data-name="${esc(c.firstName)}">Renvoyer</button>
+  </div>`;
 
 function render() {
-  const u = state.user;
-  const verified = state.verification === 'verified';
-  const noticed = Object.values(MEMBERS).filter((x) => x.likedYou && !excluded.has(x.id));
-  const chats = Object.entries(state.chats || {})
-    .map(([id, thread]) => ({ m: MEMBERS[id], thread, last: last(thread) }))
-    .filter((x) => x.m);
-
+  const verified = me.verification === 'verified';
+  const unread = home.chats.reduce((n, c) => n + (c.unread ? 1 : 0), 0);
   app.innerHTML = `
     <div class="topbar">
       <a class="brand" href="app.html" aria-label="Solaire, aujourd’hui">${ICON.mark}<span class="brand-name">Solaire</span></a>
@@ -62,10 +43,16 @@ function render() {
 
     <header class="hello">
       <p class="eyebrow">${esc(today())}</p>
-      <h1 class="title">${greeting()}, <em>${esc(u.firstName)}</em>.</h1>
+      <h1 class="title">${greeting()}, <em>${esc(me.firstName)}</em>.</h1>
     </header>
 
-    ${state.settings.guideDone ? '' : `
+    ${verified ? '' : `
+      <div class="notice">
+        ${ICON.clock}
+        <span><strong>Vérification en cours</strong>Votre profil sera visible après validation. Vous pouvez déjà découvrir les profils.</span>
+      </div>`}
+
+    ${local.settings?.guideDone ? '' : `
       <section class="guide" aria-label="Comment ça marche">
         <p class="eyebrow">Comment ça marche</p>
         <ol class="guide-steps">
@@ -77,92 +64,65 @@ function render() {
         <button class="btn btn-ghost btn-block" type="button" data-guide-done>J’ai compris</button>
       </section>`}
 
-    ${verified ? '' : `
-      <div class="notice">
-        ${ICON.clock}
-        <span><strong>Vérification en cours</strong>Votre profil sera visible après validation.</span>
-      </div>`}
-
     <section class="block">
-      <div class="block-head">
-        <p class="eyebrow">Vos propositions du jour · ${TODAY.length}</p>
-      </div>
-      <div class="day-row">${TODAY.map(card).join('')}</div>
-      <p class="fineprint">Nouvelles propositions demain. Prenez le temps de les découvrir.</p>
+      <div class="block-head"><p class="eyebrow">Vos propositions du jour · ${home.proposals.length}</p></div>
+      ${home.proposals.length
+        ? `<div class="day-row">${home.proposals.map(card).join('')}</div>
+           <p class="fineprint">Les plus proches de chez vous d’abord. Nouvelles propositions demain.</p>`
+        : '<p class="empty-line">Vous avez tout vu pour aujourd’hui. De nouveaux profils arrivent chaque jour.</p>'}
       <a class="btn btn-ghost btn-block" href="proches.html" style="margin-top:14px">Voir tous les voisins</a>
     </section>
 
-    ${winksBlock()}
+    ${home.winks.length ? `
+      <section class="block">
+        <p class="eyebrow" style="margin-bottom:12px">Clins d’œil reçus · ${home.winks.length}</p>
+        <div class="wink-list">${home.winks.map(winkRow).join('')}</div>
+      </section>` : ''}
 
-    ${noticed.length ? `
+    ${home.noticed.length ? `
       <section class="block noticed-block">
-        <p class="eyebrow">Ils vous ont remarqué · ${noticed.length}</p>
+        <p class="eyebrow">Ils vous ont remarqué · ${home.noticed.length}</p>
         <div class="noticed-row">
-          ${noticed.map((x) => `
-            <a class="noticed-item" href="membre.html?id=${encodeURIComponent(x.id)}">
-              <span class="portrait" style="--a:${x.photos[0][0]};--b:${x.photos[0][1]}">${SILHOUETTE}</span>
-              <span>${esc(x.firstName)}, ${x.age}</span>
-            </a>`).join('')}
+          ${home.noticed.map((x) => `<a class="noticed-item" href="${profileLink(x.id)}">${photoBox(x.photo)}<span>${esc(x.firstName)}, ${x.age}</span></a>`).join('')}
         </div>
       </section>` : ''}
 
     <section class="block">
       <div class="block-head">
         <p class="eyebrow">Conversations</p>
-        ${chats.length ? '<a class="block-link" href="messages.html">Tout voir</a>' : ''}
+        ${home.chats.length ? '<a class="block-link" href="messages.html">Tout voir</a>' : ''}
       </div>
-      ${chats.length ? `<div class="conv-list">${chats.slice(0, 3).map(convRow).join('')}</div>`
+      ${home.chats.length ? `<div class="conv-list">${home.chats.map((c) => convRow(c)).join('')}</div>`
         : '<p class="empty-line">Quand un intérêt est réciproque, la conversation s’ouvre ici.</p>'}
     </section>
 
-    ${tabbar('today', { messages: chats.filter((c) => c.last?.from === 'them').length })}
+    ${tabbar('today', { messages: unread })}
   `;
 }
 
-/* ---------- Clins d'œil reçus ---------- */
-function winksBlock() {
-  const list = Object.values(MEMBERS).filter((x) => x.winkedYou && !excluded.has(x.id) && !state.chats?.[x.id]);
-  if (!list.length) return '';
-  return `
-    <section class="block">
-      <p class="eyebrow" style="margin-bottom:12px">Clins d’œil reçus · ${list.length}</p>
-      <div class="wink-list">${list.map((x) => {
-        const [a, b] = x.photos[0];
-        return `
-        <div class="wink-row">
-          <a class="portrait conv-avatar" href="membre.html?id=${encodeURIComponent(x.id)}" style="--a:${a};--b:${b}" aria-label="Voir le profil de ${esc(x.firstName)}">${SILHOUETTE}</a>
-          <a class="wink-main" href="membre.html?id=${encodeURIComponent(x.id)}">
-            <span class="conv-name">${esc(x.firstName)}, ${x.age} <span class="muted small">· ${esc(place(x))}</span></span>
-            <span class="wink-text">${WINK_ICON}Vous fait un clin d’œil · ${WINK_MEANING}</span>
-          </a>
-          <button class="wink-back" type="button" data-wink-back="${esc(x.id)}">Renvoyer</button>
-        </div>`;
-      }).join('')}</div>
-    </section>`;
-}
-
-app.addEventListener('click', (e) => {
-  if (e.target.closest('[data-guide-done]')) { state.settings.guideDone = true; save(state); render(); return; }
-  const id = e.target.closest('[data-wink-back]')?.dataset.winkBack;
-  if (!id) return;
-  const r = sendWink(state, id);
-  toast(winkMessage(r, MEMBERS[id].firstName));
-  if (r === 'mutual') setTimeout(() => (location.href = `conversation.html?id=${encodeURIComponent(id)}`), 900);
-  else render();
+app.addEventListener('click', async (e) => {
+  if (e.target.closest('[data-guide-done]')) {
+    local.settings = { ...(local.settings || {}), guideDone: true };
+    save(local);
+    return render();
+  }
+  const btn = e.target.closest('[data-wink-back]');
+  if (!btn) return;
+  btn.disabled = true;
+  try {
+    const r = await sendWink(btn.dataset.winkBack);
+    toast(winkMessage(r, btn.dataset.name));
+    if (r === 'mutual') setTimeout(() => (location.href = `conversation.html?id=${btn.dataset.winkBack}`), 900);
+    else start();
+  } catch (err) { oops(err); btn.disabled = false; }
 });
 
-export function convRow({ m, last: l }) {
-  const [a, b] = m.photos[0];
-  const text = !l ? 'Dites-lui bonjour' : l.type === 'coffee' ? 'Proposition : un verre' : `${l.from === 'me' ? 'Vous : ' : ''}${l.text}`;
-  return `
-    <a class="conv" href="conversation.html?id=${encodeURIComponent(m.id)}">
-      <span class="portrait conv-avatar" style="--a:${a};--b:${b}">${SILHOUETTE}</span>
-      <span class="conv-main">
-        <span class="conv-name">${esc(m.firstName)}</span>
-        <span class="conv-text">${esc(text)}</span>
-      </span>
-      ${l?.from === 'them' ? '<i class="conv-dot" aria-label="Nouveau message"></i>' : ''}
-    </a>`;
+async function start() {
+  if (!home) loading(app);
+  try {
+    [me, home] = await Promise.all([api('me'), api('home')]);
+    applySettings(me.settings);
+    render();
+  } catch (err) { oops(err); }
 }
-
-render();
+start();

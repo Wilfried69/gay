@@ -146,3 +146,29 @@ export function tabbar(active, badges = {}) {
     <a class="tab" href="${href}" ${k === active ? 'aria-current="page"' : ''}>${TAB_ICONS[k]}<span>${label}</span>${badges[k] ? `<i class="pip" aria-label="${badges[k]} nouveau${badges[k] > 1 ? 'x' : ''}"></i>` : ''}</a>`).join('')}
   </nav>`;
 }
+
+/* ---------- API du serveur ---------- */
+// api('home'), api('like', { body: { id } }), api('me/photo', { form }) ; GET par défaut, POST dès qu'il y a un corps.
+export async function api(route, { body, form, query, method, quiet } = {}) {
+  const url = new URL('api/', location.href);
+  url.searchParams.set('r', route);
+  for (const [k, v] of Object.entries(query || {})) url.searchParams.set(k, v);
+  const opts = { method: method || (body || form ? 'POST' : 'GET'), credentials: 'same-origin', headers: { 'X-Solaire': '1' } };
+  if (form) opts.body = form;
+  else if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  let res;
+  try { res = await fetch(url, opts); } catch { throw new Error('Pas de connexion. Vérifiez votre réseau.'); }
+  const data = await res.json().catch(() => null);
+  if (res.status === 401 && !quiet) { location.replace('index.html'); throw new Error('Session expirée'); }
+  if (!res.ok) throw Object.assign(new Error(data?.error || 'Une erreur est survenue.'), { status: res.status });
+  return data;
+}
+// Message d'erreur lisible pour l'utilisateur
+export const oops = (e) => toast(e?.message || 'Une erreur est survenue.');
+
+// Vignette photo (span, utilisable dans un lien) ; silhouette si pas de photo
+export const photoBox = (url, cls = '', label = '') =>
+  `<span class="portrait ${cls}" style="--a:#2E2822;--b:#9C8466"${label ? ` role="img" aria-label="${esc(label)}"` : ''}>${url ? `<img src="${esc(url)}" alt="" loading="lazy">` : SILHOUETTE}</span>`;
+
+// Écran de chargement discret
+export const loading = (el) => { el.innerHTML = '<div class="loading" role="status" aria-label="Chargement"><i></i><i></i><i></i></div>'; };

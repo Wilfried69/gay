@@ -5,12 +5,29 @@ Webapp de rencontre entre hommes, sérieuse et vérifiée. HTML, CSS et JavaScri
 ## Lancer en local
 
 ```bash
+php app/seed.php
+```
+
+```bash
 php -S localhost:8000 -t public
 ```
 
-Puis ouvrir http://localhost:8000. La caméra (vérification selfie) ne fonctionne qu'en `localhost` ou en HTTPS.
+Puis ouvrir http://localhost:8000. La base SQLite (`storage/solaire.sqlite`) se crée toute seule ; `app/seed.php` ajoute 8 membres de démonstration.
 
-Pour tester sur ton téléphone : sois sur le même Wi-Fi, lance `php -S 0.0.0.0:8000 -t public` et ouvre l'adresse IP de ton ordinateur. Sans HTTPS, la caméra sera bloquée : utilise le bouton « Continuer sans caméra (démo) ».
+En local (`env = dev`) :
+- le lien de connexion s'affiche à l'écran (et dans `storage/mail.log`) au lieu d'être envoyé par email ;
+- « Valider (mode local) » sur Mon profil remplace la modération ;
+- les membres de démo répondent aux messages et acceptent les verres ;
+- la modération est sur `/moderation.html`, mot de passe `solaire`.
+
+## Mettre en ligne chez Infomaniak
+
+1. **Envoyer le dépôt** sur l'hébergement (dossiers `app/`, `public/`, `storage/`).
+2. **Dossier racine du site** (Manager > Hébergement > Sites) : le régler sur `public/`. Les dossiers `app/` et `storage/` ne doivent jamais être accessibles en ligne.
+3. **Base MySQL** : la créer dans le Manager, puis copier `app/config.local.example.php` en `app/config.local.php` et remplir les accès, `base_url`, `mail_from` et `admin_password_hash`.
+4. **Droits d'écriture** sur `storage/` (photos, selfies, voix).
+5. **HTTPS** obligatoire (certificat Let's Encrypt gratuit dans le Manager) : la caméra et le micro en ont besoin.
+6. Ouvrir le site : les tables se créent automatiquement au premier appel.
 
 ## Les pages
 
@@ -59,8 +76,14 @@ public/
 
 - **Clin d'œil** (« Vous m'intriguez ») : un appui sur un profil ou dans Voisins, 10 par jour ; reçus sur Aujourd'hui avec « Renvoyer » ; réciproque, la conversation s'ouvre.
 
-## À venir (serveur PHP + MySQL)
+## Serveur
 
-Pour l'instant les données restent dans le navigateur (`localStorage`). Prochaines étapes :
-- API PHP : inscription, connexion par lien email, envoi des photos et du selfie.
-- Page de modération : file de validation des selfies et des photos.
+- `public/api/index.php` : point d'entrée unique (`api/?r=route`).
+- `app/routes/` : auth (inscription, lien email), me (fiche, photos, voix, réglages, export, suppression), social (Aujourd'hui, Voisins, profil, intérêt, clin d'œil, passer, bloquer, signaler), chat (messages, verre), media (fichiers privés), admin (modération).
+- `app/lib/` : base de données, sécurité, règles de correspondance, fichiers.
+- Sécurité : sessions HttpOnly, écritures en POST avec en-tête dédié, liens de connexion à usage unique (15 min), photos ré-encodées (métadonnées et GPS supprimés), fichiers servis uniquement aux membres connectés, selfies réservés à la modération puis supprimés, liens et numéros refusés.
+
+## À venir
+
+- Notifications push (nouveaux messages, intérêts).
+- Envoi d'emails via un service dédié si `mail()` ne suffit pas.
