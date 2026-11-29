@@ -184,7 +184,7 @@ a { color: inherit; }
   animation: fade .5s var(--ease);
 }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark { width: 26px; height: 30px; color: var(--ink); }
+.brand-mark { width: 30px; height: 30px; flex: none; }
 .brand-name { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; letter-spacing: 0; }
 .welcome-body { margin-top: auto; padding-top: 48px; }
 .welcome-body .display { margin-top: 18px; }
