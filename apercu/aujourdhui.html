@@ -108,6 +108,89 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sent { grid-column: span 2; display: grid; place-items: center; min-height: 40px; font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--neon); }
 @media (max-width: 360px) { .act { font-size: .56rem; letter-spacing: .06em; } }
 
+/* Mon profil */
+.me { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.me-photo { position: relative; flex: none; width: 84px; height: 104px; }
+.me-id p { margin: 0; }
+.me-name { display: flex; align-items: center; gap: 8px; font: 400 2rem/1 var(--serif); letter-spacing: -.02em; }
+.me-name .age { opacity: .75; }
+.me-name svg { width: 20px; height: 20px; }
+.me-sub { margin-top: 6px !important; font-size: .88rem; color: var(--muted); }
+.me-status { margin-top: 6px !important; font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--neon); }
+.gauge-me { display: grid; gap: 8px; margin-bottom: 22px; font-size: .82rem; color: var(--ink-2); }
+.gauge-me b { color: var(--neon); font-weight: 600; }
+.gauge-bar { height: 6px; background: var(--surface-2); }
+.gauge-bar i { display: block; height: 100%; width: 0; background: var(--neon); transition: width .4s; }
+.hub { display: grid; gap: 10px; }
+.hub-item { display: flex; align-items: center; gap: 16px; padding: 20px 16px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; }
+.hub-item > svg { width: 24px; height: 24px; flex: none; color: var(--neon); }
+.hub-main { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.hub-title { font: 400 1.45rem/1.1 var(--serif); }
+.hub-sub { font-size: .8rem; color: var(--muted); }
+.chev { font-size: 1.6rem; color: var(--muted); line-height: 1; }
+
+/* Ma fiche */
+.subbar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.subbar span:last-child { width: 44px; }
+.back { width: 44px; height: 44px; display: grid; place-items: center; font-size: 2rem; line-height: 1; text-decoration: none; }
+.hello h1 em { font-style: italic; color: var(--neon); }
+.edit-section { margin-bottom: 26px; }
+.edit-section > .eyebrow { margin-bottom: 12px; }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pgrid > * { position: relative; aspect-ratio: 3/4; }
+.pgrid > :first-child { grid-column: span 2; grid-row: span 2; }
+.pgrid .main-tag { color: var(--ink); position: absolute; z-index: 2; left: 8px; top: 8px; padding: 4px 8px; background: rgba(10,10,10,.6); font-size: .6rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.pgrid .empty-slot { border: 1px dashed var(--line); background: var(--surface); }
+.pgrid .add-slot { display: grid; place-items: center; border: 1px dashed var(--muted); background: var(--surface); color: var(--neon); font-size: 1.8rem; }
+.erows { border-top: 1px solid var(--line); }
+.erow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 12px 0; border-bottom: 1px solid var(--line); text-align: left; }
+.elabel { flex: none; width: 42%; display: grid; gap: 3px; font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.elabel small { font-size: .56rem; font-weight: 500; letter-spacing: .1em; }
+.evalue { flex: 1; min-width: 0; font-size: .95rem; text-align: right; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.evalue.empty { color: var(--neon); font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.choices { display: grid; gap: 8px; margin-top: 14px; }
+.choice { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice .dot { flex: none; width: 16px; height: 16px; border: 1px solid var(--muted); background: transparent; display: grid; place-items: center; }
+.choice .dot::after { content: ""; width: 8px; height: 8px; background: var(--ink); transform: scale(0); }
+.choice:has(input:checked) { border-color: var(--ink); }
+.choice:has(input:checked) .dot::after { transform: scale(1); }
+.chips-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pick { min-height: 42px; padding: 0 16px; border: 1px solid var(--line); background: var(--surface); font-size: .85rem; }
+.pick[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.sheet input.field { width: 100%; min-height: 50px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: 400 16px/1.4 var(--sans); }
+.sheet input.field:focus { outline: none; border-color: var(--ink); }
+.unit-row { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+.unit-row input { flex: 1; }
+.err { margin: 8px 0 0; font-size: .82rem; color: #FF6B5E; }
+
+/* Panneau du bas et boutons */
+.backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.7); }
+.sheet { position: fixed; z-index: 31; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 480px; max-height: 90%; overflow-y: auto; background: var(--bg); padding: 14px max(20px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); animation: up .35s ease; }
+@keyframes up { from { transform: translate(-50%, 100%); } to { transform: translate(-50%, 0); } }
+.sheet .grab { width: 40px; height: 1px; margin: 0 auto 18px; background: var(--muted); }
+.sheet .q { font: italic 400 1.45rem/1.3 var(--serif); }
+.sheet .stack { display: grid; gap: 8px; margin-top: 20px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 56px; padding: 0 18px; border: 1px solid transparent; font-size: .74rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
+.btn-primary { justify-content: space-between; background: var(--neon); border-color: var(--neon); color: #0A0A0A; }
+.btn-ghost { border-color: var(--line); }
+.btn-link { min-height: 48px; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 6px; }
+.arrow { width: 26px; height: 10px; flex: none; }
+
+/* Mon compte */
+.group { background: var(--surface); border: 1px solid var(--line); }
+.item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 14px 16px; border-top: 1px solid var(--line); text-align: left; }
+.item:first-child { border-top: 0; }
+.item-main { flex: 1; min-width: 0; }
+.item-main small { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); }
+.item.danger { color: #FF6B5E; }
+.switch { position: relative; width: 48px; height: 28px; flex: none; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.switch span { position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--muted); }
+.switch span::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; background: var(--muted); transition: transform .25s; }
+.switch input:checked + span { background: var(--ink); box-shadow: none; }
+.switch input:checked + span::after { transform: translateX(20px); background: var(--bg); }
+
 /* Barre d'onglets */
 .tabbar { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line); }
 .tab { position: relative; text-decoration: none; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 62px; color: var(--muted); font-size: .58rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
@@ -156,13 +239,64 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     <div id="near"></div>
   </div>
 
+  <div id="view-me" hidden>
+    <header class="hello"><h1>Mon profil</h1></header>
+    <section class="me">
+      <span class="photo me-photo" style="--a:#2E2822;--b:#9C8466"></span>
+      <div class="me-id">
+        <p class="me-name">Julien <span class="age">32</span><span id="me-badge"></span></p>
+        <p class="me-sub" id="me-place">Lyon 4e</p>
+        <p class="me-status">Profil vérifié</p>
+      </div>
+    </section>
+    <div class="gauge-me"><div class="gauge-bar"><i id="me-bar"></i></div><span>Fiche complétée à <b id="me-pct">0 %</b></span></div>
+    <nav class="hub" aria-label="Mon profil">
+      <a class="hub-item" href="#fiche">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+        <span class="hub-main"><span class="hub-title">Éditer ma fiche profil</span><span class="hub-sub">Photos, infos, présentation, question, voix</span></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="hub-item" href="#compte">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+        <span class="hub-main"><span class="hub-title">Gérer mon compte</span><span class="hub-sub">Confidentialité, déconnexion, suppression</span></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </nav>
+  </div>
+
+  <div id="view-edit" hidden>
+    <div class="subbar"><a class="back" href="#monprofil" aria-label="Retour à Mon profil">‹</a><span class="eyebrow" id="edit-pct">Ma fiche</span><span></span></div>
+    <header class="hello"><h1>Éditer ma <em>fiche</em></h1><p class="intro">Julien, 32 ans · vérifiés, non modifiables</p></header>
+    <section class="edit-section">
+      <p class="eyebrow">Mes photos · 2 / 6</p>
+      <div class="pgrid" id="pgrid"></div>
+      <p class="fine">Touchez une photo pour la mettre en principale. Chaque nouvelle photo est vérifiée.</p>
+    </section>
+    <div id="edit-body"></div>
+  </div>
+
+  <div id="view-account" hidden>
+    <div class="subbar"><a class="back" href="#monprofil" aria-label="Retour à Mon profil">‹</a><span class="eyebrow">Mon compte</span><span></span></div>
+    <header class="hello"><h1>Gérer mon <em>compte</em></h1></header>
+    <p class="eyebrow" style="margin-bottom:10px">Confidentialité</p>
+    <div class="group">
+      <label class="item"><span class="item-main">Mode discret<small>Titre et notifications neutres</small></span><span class="switch"><input type="checkbox" id="sw-discreet"><span></span></span></label>
+      <label class="item"><span class="item-main">Profil en pause<small>Vous n’apparaissez plus, vos conversations restent</small></span><span class="switch"><input type="checkbox" id="sw-pause"><span></span></span></label>
+    </div>
+    <p class="eyebrow" style="margin:26px 0 10px">Compte</p>
+    <div class="group">
+      <button class="item" type="button" data-demo>Déconnexion</button>
+      <button class="item danger" type="button" data-demo>Supprimer le compte</button>
+    </div>
+  </div>
+
   <p class="note">Aperçu de démonstration : Julien est à Lyon 4e. Les photos sont des silhouettes, aucune vraie personne.</p>
 
   <nav class="tabbar" aria-label="Navigation principale">
     <a class="tab" href="#aujourdhui" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="13" r="5"/><path d="M3 18h18M12 3v3M4.9 6.9l2.1 2.1M19.1 6.9 17 9"/></svg><span>Aujourd’hui</span></a>
     <a class="tab" href="#voisins" data-tab="near"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><rect x="11" y="11" width="2" height="2" fill="currentColor" stroke="none"/></svg><span>Voisins</span></a>
     <a class="tab" href="#" data-demo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Messages</span><i class="pip" aria-label="1 nouveau message"></i></a>
-    <a class="tab" href="#" data-demo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Profil</span></a>
+    <a class="tab" href="#monprofil" data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Mon profil</span></a>
   </nav>
 </div>
 
@@ -247,14 +381,110 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   };
   renderNear();
 
+  // ---------- Ma fiche (démo : les modifications restent dans la page) ----------
+  const ME = {
+    place: 'Lyon 4e', job: '', height: '', weight: '', languages: ['Français'], children: '', zodiac: 'Bélier',
+    intention: 'Relation', couple: 'Ouvert', position: '', visibility: '',
+    prompt: 'On s’entendra si : Vous riez facilement de vous-même.', interests: ['Cuisine', 'Voyages'], question: '',
+  };
+  const PLACES = ['Lyon 1er', 'Lyon 2e', 'Lyon 3e', 'Lyon 4e', 'Lyon 5e', 'Lyon 6e', 'Lyon 7e', 'Lyon 8e', 'Lyon 9e', 'Villeurbanne'];
+  const SECTIONS = [
+    ['À propos de moi', [
+      { k: 'place', l: 'Où j’habite', t: 'choice', o: PLACES },
+      { k: 'job', l: 'Métier', t: 'text' },
+      { k: 'height', l: 'Taille', t: 'number', unit: 'cm', min: 100, max: 230, f: (v) => `${(v / 100).toFixed(2).replace('.', ',')} m` },
+      { k: 'weight', l: 'Poids', t: 'number', unit: 'kg', min: 30, max: 250, f: (v) => `${v} kg`, opt: 1 },
+      { k: 'languages', l: 'Langues', t: 'multi', o: ['Français', 'Anglais', 'Espagnol', 'Italien', 'Allemand', 'Arabe'], max: 4 },
+      { k: 'children', l: 'Enfants', t: 'choice', o: ['Oui', 'Non', 'Un jour, peut-être', 'Je ne sais pas encore'] },
+      { k: 'zodiac', l: 'Signe astro', t: 'choice', o: ['Bélier', 'Taureau', 'Gémeaux', 'Cancer', 'Lion', 'Vierge', 'Balance', 'Scorpion', 'Sagittaire', 'Capricorne', 'Verseau', 'Poissons'], opt: 1 },
+    ]],
+    ['Ce que je recherche', [
+      { k: 'intention', l: 'Recherche', t: 'choice', o: ['Relation', 'Des rencontres sérieuses', 'L’amitié d’abord'] },
+      { k: 'couple', l: 'La relation pour moi', t: 'choice', o: ['Exclusif', 'Ouvert', 'À discuter'] },
+      { k: 'position', l: 'Position', t: 'choice', o: ['Actif', 'Passif', 'Versatile'], opt: 1, priv: 1 },
+      { k: 'visibility', l: 'Visibilité', t: 'choice', o: ['Out', 'Out auprès des proches', 'Discret'], opt: 1, priv: 1 },
+    ]],
+    ['Ma présentation', [
+      { k: 'prompt', l: 'Question de présentation', t: 'text' },
+      { k: 'interests', l: 'Intérêts', t: 'multi', o: ['Cuisine', 'Voyages', 'Cinéma', 'Lecture', 'Musique', 'Sport', 'Randonnée', 'Art', 'Vin', 'Photo'], max: 5 },
+      { k: 'question', l: 'Ma question', t: 'text', q: 1 },
+    ]],
+  ];
+  const FIELDS = SECTIONS.flatMap(([, f]) => f);
+  const val = (f) => { const v = ME[f.k]; if (Array.isArray(v)) return v.join(', '); if (v === '' || v == null) return ''; return f.f ? f.f(v) : String(v); };
+  const pct = () => { const req = FIELDS.filter((f) => !f.opt); return Math.round(((req.filter((f) => val(f)).length + 1) / (req.length + 2)) * 100); };
+  const BADGE_SM = BADGE.replace('role="img"', 'role="img" width="20" height="20"');
+  function renderMe() {
+    const p = pct();
+    $('#me-pct').textContent = `${p} %`; $('#me-bar').style.width = `${p}%`; $('#edit-pct').textContent = `Ma fiche · ${p} %`;
+    $('#me-place').textContent = ME.place; $('#me-badge').innerHTML = BADGE_SM;
+    document.querySelector('.me-photo').innerHTML = SIL;
+    $('#pgrid').innerHTML = [['#2E2822', '#9C8466'], ['#2A2421', '#80695A']].map(([a, b], i) => `<button class="photo" type="button" data-ph="${i}" style="--a:${a};--b:${b}">${SIL}${i === 0 ? '<span class="main-tag">Principale</span>' : ''}</button>`).join('')
+      + '<button class="add-slot" type="button" data-demo aria-label="Ajouter une photo">+</button>' + '<span class="empty-slot"></span>'.repeat(3);
+    $('#edit-body').innerHTML = SECTIONS.map(([title, fields]) => `
+      <section class="edit-section">
+        <p class="eyebrow">${title}</p>
+        <div class="erows">${fields.map((f) => { const v = val(f); return `
+          <button class="erow" type="button" data-field="${f.k}">
+            <span class="elabel">${f.l}${f.priv ? '<small>Facultatif</small>' : ''}</span>
+            <span class="evalue ${v ? '' : 'empty'}">${v || 'Ajouter'}</span><span class="chev" aria-hidden="true">›</span>
+          </button>`; }).join('')}</div>
+      </section>`).join('') + `
+      <section class="edit-section">
+        <p class="eyebrow">Ma voix · 15 s</p>
+        <button class="btn btn-ghost" type="button" data-demo style="width:100%">Enregistrer ma voix</button>
+        <p class="fine">Dites bonjour, parlez de vous. 15 secondes maximum.</p>
+      </section>`;
+  }
+  const FORBID = /(https?:\/\/|www\.|\.(com|fr|net|io)\b|@\w|(?:\d[\s.-]?){8,})/i;
+  function openSheet(html) {
+    const layer = document.createElement('div');
+    layer.innerHTML = `<div class="backdrop" data-close></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+    document.body.append(layer);
+    const close = () => layer.remove();
+    layer.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) close(); });
+    return { sheet: layer.querySelector('.sheet'), close };
+  }
+  const okBar = '<div class="stack"><button class="btn btn-primary" type="button" id="ok"><span>Enregistrer</span><svg class="arrow" viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h25M20.5 1l4.5 4-4.5 4"/></svg></button><button class="btn btn-link" type="button" data-close>Annuler</button></div>';
+  function editField(k) {
+    const f = FIELDS.find((x) => x.k === k);
+    const head = `<p class="eyebrow" style="margin-bottom:6px">Ma fiche</p><p class="q" style="margin:0">${f.l}</p>`;
+    const done = (close) => { close(); renderMe(); toast('Enregistré'); };
+    if (f.t === 'choice') {
+      const { sheet, close } = openSheet(`${head}<div class="choices">${f.o.map((o) => `<label class="choice"><input type="radio" name="o" value="${o}" ${ME[k] === o ? 'checked' : ''}><span class="dot"></span><span>${o}</span></label>`).join('')}${f.opt ? `<label class="choice"><input type="radio" name="o" value="" ${!ME[k] ? 'checked' : ''}><span class="dot"></span><span style="color:var(--muted)">Ne pas afficher</span></label>` : ''}</div>${okBar}`);
+      sheet.querySelector('#ok').addEventListener('click', () => { ME[k] = sheet.querySelector('input[name=o]:checked')?.value || ''; done(close); });
+    } else if (f.t === 'multi') {
+      const { sheet, close } = openSheet(`${head}<p class="fine">${f.max} maximum.</p><div class="chips-pick">${f.o.map((o) => `<button type="button" class="pick" data-o="${o}" aria-pressed="${ME[k].includes(o)}">${o}</button>`).join('')}</div>${okBar}`);
+      sheet.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; const on = b.getAttribute('aria-pressed') === 'true'; if (!on && sheet.querySelectorAll('[aria-pressed="true"]').length >= f.max) return toast(`${f.max} maximum`); b.setAttribute('aria-pressed', String(!on)); });
+      sheet.querySelector('#ok').addEventListener('click', () => { ME[k] = [...sheet.querySelectorAll('[aria-pressed="true"]')].map((b) => b.dataset.o); done(close); });
+    } else {
+      const num = f.t === 'number';
+      const { sheet, close } = openSheet(`${head}<div class="unit-row"><input class="field" id="v" ${num ? `type="number" inputmode="numeric" min="${f.min}" max="${f.max}"` : 'maxlength="120"'} value="${ME[k] ?? ''}" placeholder="${f.q ? 'Une question pour ceux qui s’intéressent à vous' : ''}">${f.unit ? `<span class="fine" style="margin:0">${f.unit}</span>` : ''}</div><p class="err" id="e"></p>${okBar}`);
+      const input = sheet.querySelector('#v'); input.focus();
+      sheet.querySelector('#ok').addEventListener('click', () => {
+        const raw = input.value.trim();
+        if (num && raw) { const n = Math.round(Number(raw)); if (!(n >= f.min && n <= f.max)) { sheet.querySelector('#e').textContent = `Entre ${f.min} et ${f.max} ${f.unit}.`; return; } ME[k] = n; }
+        else { if (FORBID.test(raw)) { sheet.querySelector('#e').textContent = 'Pas de liens ni de numéros.'; return; } ME[k] = f.q && raw && !raw.endsWith('?') ? `${raw} ?` : raw; }
+        done(close);
+      });
+    }
+  }
+  document.addEventListener('click', (e) => {
+    const fld = e.target.closest('[data-field]');
+    if (fld) return editField(fld.dataset.field);
+    const ph = e.target.closest('[data-ph]');
+    if (ph && ph.dataset.ph !== '0') toast('Aperçu : photo principale changée');
+  });
+
   // Navigation entre les deux vues par l'adresse (#voisins)
+  const VIEWS = { '#voisins': ['view-near', 'near'], '#monprofil': ['view-me', 'me'], '#fiche': ['view-edit', 'me'], '#compte': ['view-account', 'me'] };
   const show = () => {
-    const near = location.hash === '#voisins';
-    $('#view-today').hidden = near;
-    $('#view-near').hidden = !near;
+    const [view, tab] = VIEWS[location.hash] || ['view-today', 'today'];
+    ['view-today', 'view-near', 'view-me', 'view-edit', 'view-account'].forEach((v) => { $('#' + v).hidden = v !== view; });
     document.querySelectorAll('[data-tab]').forEach((t) => {
-      if ((t.dataset.tab === 'near') === near) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+      if (t.dataset.tab === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
     });
+    if (view === 'view-me' || view === 'view-edit') renderMe();
     window.scrollTo(0, 0);
   };
   window.addEventListener('hashchange', show);
