@@ -21,7 +21,7 @@ function render() {
 
   app.innerHTML = `
     <div class="topbar">
-      <a class="brand" href="index.html" aria-label="Accueil Alcôve">${ICON.arch}<span class="brand-name">Alcôve</span></a>
+      <a class="brand" href="index.html" aria-label="Accueil Solaire">${ICON.mark}<span class="brand-name">Solaire</span></a>
       <button class="icon-btn" type="button" data-act="edit" aria-label="Modifier mon profil">${ICON.edit}</button>
     </div>
 

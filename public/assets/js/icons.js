@@ -3,7 +3,7 @@ const s = (body, vb = '0 0 24 24') =>
   `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">${body}</svg>`;
 
 export const ICON = {
-  arch: `<svg class="brand-mark" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 29V2h20v27"/><path d="M8 29V7h10v22" opacity=".55"/><path d="M0 29h26"/></svg>`,
+  mark: `<svg class="brand-mark" viewBox="0 0 26 30" aria-hidden="true"><rect x="6" y="15" width="14" height="7" fill="currentColor"/><path d="M1 23.5h24" stroke="currentColor" stroke-width="1.6"/></svg>`,
   today: s('<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'),
   chat: s('<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/>'),
   user: s('<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>'),

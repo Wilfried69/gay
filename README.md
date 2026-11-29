@@ -1,4 +1,4 @@
-# Alcôve
+# Solaire
 
 Webapp de rencontre entre hommes, sérieuse et vérifiée. HTML, CSS et JavaScript purs, sans framework, pensée d'abord pour le mobile et installable comme une app (PWA).
 

@@ -9,7 +9,7 @@ export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
 ));
 
 /* ---------- Stockage local (maquette, avant l'API PHP) ---------- */
-const KEY = 'alcove:v1';
+const KEY = 'solaire:v1';
 const DEFAULTS = {
   user: null,               // { firstName, birthdate, email, intention, bio, prompt, interests, photos: [thumb] }
   verification: 'none',     // none | pending | verified | rejected
@@ -34,7 +34,7 @@ export function reset() {
 /* ---------- Mode discret ---------- */
 export function applySettings(settings) {
   // Mode discret : un titre d'onglet neutre.
-  document.title = settings.discreet ? 'Carnet' : (document.body.dataset.title || 'Alcôve');
+  document.title = settings.discreet ? 'Carnet' : (document.body.dataset.title || 'Solaire');
 }
 
 /* ---------- Âge ---------- */
