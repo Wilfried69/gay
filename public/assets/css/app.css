@@ -581,7 +581,7 @@ body.is-welcome, body.is-welcome .shell { background: var(--neon); }
 .home .welcome-body { margin-top: auto; padding: 40px 28px 0; display: flex; flex-direction: column; }
 .home .display { margin-top: 0; font-size: min(calc((100vw - 56px) / 4.1), 103px); line-height: .9; letter-spacing: -.025em; }
 .home .display em { white-space: nowrap; }
-.home .lead { margin-top: 20px; font-size: .95rem; color: var(--ink-2); }
+.home .lead { max-width: none; white-space: nowrap; margin-top: 20px; font-size: .95rem; color: var(--ink-2); }
 .home .welcome-actions { margin-top: 28px; }
 @media (max-width: 360px) {
   .home .hero { margin-left: 22px; width: 64px; height: 64px; }
