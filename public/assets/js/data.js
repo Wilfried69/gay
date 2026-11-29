@@ -48,7 +48,7 @@ export const MEMBERS = {
     position: 'Actif',
     couple: 'Exclusif',
     visibility: 'Out',
-    zodiac: 'Lion',
+    zodiac: 'Bélier',
     facts: [
       ['Métier', 'Architecte d’intérieur'],
       ['Taille', '1,80 m'],
