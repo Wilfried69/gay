@@ -1,0 +1,47 @@
+# Alcôve
+
+Webapp de rencontre entre hommes, sérieuse et vérifiée. HTML, CSS et JavaScript purs, sans framework, pensée d'abord pour le mobile et installable comme une app (PWA).
+
+## Lancer en local
+
+```bash
+php -S localhost:8000 -t public
+```
+
+Puis ouvrir http://localhost:8000. La caméra (vérification selfie) ne fonctionne qu'en `localhost` ou en HTTPS.
+
+Pour tester sur ton téléphone : sois sur le même Wi-Fi, lance `php -S 0.0.0.0:8000 -t public` et ouvre l'adresse IP de ton ordinateur. Sans HTTPS, la caméra sera bloquée : utilise le bouton « Continuer sans caméra (démo) ».
+
+## Les 3 pages
+
+| Page | Fichier | Rôle |
+|---|---|---|
+| Accueil | `public/index.html` | Présentation, accès à l'inscription |
+| Inscription | `public/inscription.html` | 4 étapes : identité (18 ans minimum), intention et présentation, photos, selfie de vérification avec geste aléatoire |
+| Mon profil | `public/profil.html` | Aperçu « comme les autres te voient », statut de vérification, confidentialité, thème, suppression du compte |
+
+## Structure
+
+```
+public/
+  index.html, inscription.html, profil.html
+  manifest.webmanifest   installation sur l'écran d'accueil
+  sw.js                  cache hors ligne (changer VERSION à chaque mise en ligne)
+  .htaccess              HTTPS, en-têtes de sécurité, cache (Infomaniak / Apache)
+  assets/css/app.css     toute la charte : couleurs, typographie, composants
+  assets/js/common.js    stockage, photos (redimension + suppression GPS), feuilles, toasts
+  assets/js/*.js         un fichier par page + icônes + contenus
+  assets/fonts/          Fraunces + Inter, hébergées sur le serveur (aucun appel à Google)
+```
+
+## Charte
+
+- Typographies : **Fraunces** (titres, italiques dorés) et **Inter** (texte).
+- Couleurs : ivoire et encre en clair, noir chaud en sombre, accent bronze / or. Toutes définies en variables dans `app.css` (`:root`).
+- Mode clair / sombre automatique, ou forcé depuis le profil.
+
+## À venir (serveur PHP + MySQL)
+
+Pour l'instant les données restent dans le navigateur (`localStorage`). Prochaines étapes :
+- API PHP : inscription, connexion par lien email, envoi des photos et du selfie.
+- Page de modération : file de validation des selfies et des photos.
