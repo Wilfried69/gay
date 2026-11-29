@@ -804,6 +804,6 @@ body:has(.composer) .toast { bottom: calc(var(--safe-b) + 84px); }
 .private { display: flex; align-items: center; gap: 8px; }
 .private svg { width: 14px; height: 14px; flex: none; color: var(--neon); }
 
-/* Logo rond de l'accueil : bordure noire de 1 px, le soleil remplit le cercle */
-.home .hero { border: 1px solid #0A0A0A; }
-.home .hero svg { display: block; width: 100%; height: 100%; }
+/* Logo rond de l'accueil : dessiné en SVG (cercle, bordure 1 px, horizon qui dépasse) */
+.home .hero { background: none; border-radius: 0; overflow: visible; }
+.home .hero svg { display: block; width: 100%; height: 100%; overflow: visible; }
