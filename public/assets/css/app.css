@@ -100,7 +100,7 @@ a { color: inherit; }
   letter-spacing: -.02em;
   margin: 0;
 }
-.display em, .title em { font-style: italic; font-weight: 400; color: var(--accent); }
+.display em, .title em { font-style: italic; font-weight: 400; color: inherit; }
 .title {
   font-family: var(--serif);
   font-weight: 400;
@@ -164,7 +164,7 @@ a { color: inherit; }
 .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; justify-content: space-between; }
 .btn-link {
   min-height: 48px; padding: 0 4px; color: var(--ink);
-  text-decoration: underline; text-decoration-color: var(--neon); text-decoration-thickness: 1px; text-underline-offset: 6px;
+  text-decoration: underline; text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 6px;
 }
 .btn-block { width: 100%; }
 
@@ -184,11 +184,11 @@ a { color: inherit; }
   animation: fade .5s var(--ease);
 }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark { width: 26px; height: 30px; color: var(--accent); }
+.brand-mark { width: 26px; height: 30px; color: var(--ink); }
 .brand-name { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; letter-spacing: 0; }
 .welcome-body { margin-top: auto; padding-top: 48px; }
 .welcome-body .display { margin-top: 18px; }
-.welcome-body .lead { margin-top: 20px; max-width: 30ch; }
+.welcome-body .lead { margin-top: 18px; max-width: 26ch; }
 .welcome-actions { display: grid; gap: 10px; margin-top: 40px; }
 .welcome-foot { margin-top: 22px; font-size: .78rem; color: var(--muted); text-align: center; line-height: 1.5; }
 
@@ -211,7 +211,7 @@ a { color: inherit; }
   -webkit-appearance: none; appearance: none;
 }
 .textarea { min-height: 110px; padding: 14px; border: 1px solid var(--line); resize: vertical; line-height: 1.5; margin-top: 6px; }
-.input:focus, .textarea:focus, .select:focus { outline: none; border-color: var(--neon); }
+.input:focus, .textarea:focus, .select:focus { outline: none; border-color: var(--ink); }
 .hint { font-size: .8rem; color: var(--muted); }
 .error { font-size: .82rem; color: var(--danger); }
 
@@ -232,18 +232,18 @@ a { color: inherit; }
   display: grid; place-items: center;
   transition: border-color .2s;
 }
-.choice .dot::after { content: ""; width: 8px; height: 8px; background: var(--neon); transform: scale(0); transition: transform .2s var(--ease); }
+.choice .dot::after { content: ""; width: 8px; height: 8px; background: var(--ink); transform: scale(0); transition: transform .2s var(--ease); }
 .choice strong { display: block; font-weight: 560; }
 .choice span.muted { font-size: .85rem; }
-.choice:has(input:checked) { border-color: var(--neon); background: var(--surface); }
-.choice:has(input:checked) .dot { border-color: var(--neon); }
+.choice:has(input:checked) { border-color: var(--ink); background: var(--surface); }
+.choice:has(input:checked) .dot { border-color: var(--ink); }
 .choice:has(input:checked) .dot::after { transform: scale(1); }
 .choice:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Étapes */
 .steps { display: flex; gap: 4px; margin: 4px 0 28px; }
 .steps i { flex: 1; height: 1px; background: var(--line); transition: background .3s; }
-.steps i.on { background: var(--neon); }
+.steps i.on { background: var(--ink); }
 .step-foot {
   position: sticky; bottom: 0;
   padding: 16px 0 calc(var(--safe-b) + 16px);
@@ -297,14 +297,14 @@ a { color: inherit; }
   display: flex; gap: 12px; align-items: flex-start;
   padding: 14px 16px;
   background: var(--surface);
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--ink);
   color: var(--ink-2);
   font-size: .88rem;
   margin-bottom: 20px;
 }
-.notice svg { flex: none; width: 20px; height: 20px; color: var(--accent); margin-top: 1px; }
+.notice svg { flex: none; width: 20px; height: 20px; color: var(--muted); margin-top: 1px; }
 .notice strong { display: block; color: var(--ink); font-weight: 580; }
-.notice button { color: var(--accent); font-weight: 560; text-decoration: underline; text-underline-offset: 3px; margin-top: 4px; font-size: .85rem; }
+.notice button { color: var(--ink); font-weight: 560; text-decoration: underline; text-underline-offset: 3px; margin-top: 4px; font-size: .85rem; }
 
 /* ---------- Carte profil (aperçu) ---------- */
 
@@ -340,7 +340,7 @@ a { color: inherit; }
   border: 1px solid var(--line);
   font-size: .82rem; color: var(--ink-2);
 }
-.chip.accent { border-color: var(--neon); background: transparent; color: var(--neon); }
+.chip.accent { border-color: var(--line); background: transparent; color: var(--ink); }
 .chip svg { width: 14px; height: 14px; }
 
 .prompt { padding: 22px 0; border-top: 1px solid var(--line); }
@@ -411,7 +411,7 @@ a { color: inherit; }
 .verify-stage video.mirror { transform: scaleX(-1); }
 .verify-stage .oval {
   position: absolute; left: 14%; right: 14%; top: 10%; height: 64%; pointer-events: none;
-  --c: var(--neon);
+  --c: rgba(255,255,255,.85);
   background:
     linear-gradient(var(--c), var(--c)) top left / 28px 1.5px no-repeat,
     linear-gradient(var(--c), var(--c)) top left / 1.5px 28px no-repeat,
@@ -427,13 +427,13 @@ a { color: inherit; }
   position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
   color: #CFC7BA; padding: 32px; font-size: .9rem;
 }
-.verify-stage .placeholder svg { width: 40px; height: 40px; margin: 0 auto 12px; color: var(--neon); }
+.verify-stage .placeholder svg { width: 40px; height: 40px; margin: 0 auto 12px; color: var(--muted); }
 .gesture {
   display: flex; gap: 14px; align-items: center;
   padding: 16px 18px;
   border: 1px solid var(--line); background: var(--surface);
 }
-.gesture .g-ico { font-size: 1.8rem; width: 48px; height: 48px; display: grid; place-items: center; background: var(--neon); flex: none; }
+.gesture .g-ico { font-size: 1.8rem; width: 48px; height: 48px; display: grid; place-items: center; background: var(--surface-2); flex: none; }
 .gesture strong { display: block; font-weight: 580; }
 .shutter { width: 72px; height: 72px; margin: 0 auto; display: grid; place-items: center; border: 1px solid var(--ink); }
 .shutter::after { content: ""; width: 56px; height: 56px; background: var(--neon); transition: transform .15s; }
@@ -504,9 +504,9 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: .5; }
 
 /* Centres d'intérêt sélectionnables (cible tactile ≥ 44 px avec l'écart) */
 .chip.toggle { min-height: 42px; padding: 0 16px; background: var(--surface); transition: background .2s, border-color .2s, color .2s; }
-.chip.toggle[aria-pressed="true"] { background: var(--neon); border-color: var(--neon); color: var(--on-accent); }
+.chip.toggle[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
-.slot.add { border-color: var(--neon); color: var(--accent); cursor: pointer; }
+.slot.add { border-color: var(--muted); color: var(--accent); cursor: pointer; }
 .slot.add svg { width: 28px; height: 28px; }
 
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -548,8 +548,8 @@ label.item { cursor: pointer; }
 /* Interrupteur : bien lisible éteint comme allumé */
 .switch span { background: transparent; box-shadow: inset 0 0 0 1px var(--muted); }
 .switch span::after { background: var(--muted); }
-.switch input:checked + span { background: var(--neon); box-shadow: none; }
-.switch input:checked + span::after { background: var(--on-accent); }
+.switch input:checked + span { background: var(--ink); box-shadow: none; }
+.switch input:checked + span::after { background: var(--bg); }
 
 /* Bouton de suppression : texte contrasté dans les deux thèmes */
 .btn-danger { color: var(--bg); }
@@ -563,3 +563,8 @@ body.is-welcome, body.is-welcome .shell { background: var(--neon); }
 .welcome .btn-link { text-decoration-color: #0A0A0A; }
 .welcome ::selection { background: #0A0A0A; color: var(--neon); }
 ::selection { background: var(--neon); color: #0A0A0A; }
+
+/* Sobriété : listes sans icônes, petites mentions discrètes */
+.item { gap: 12px; }
+.fineprint { font-size: .78rem; color: var(--muted); margin-top: 18px; }
+.welcome-foot a { color: inherit; text-decoration: none; }

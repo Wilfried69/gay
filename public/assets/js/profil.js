@@ -30,24 +30,23 @@ function render() {
         ${ICON.clock}
         <span>
           <strong>Vérification en cours</strong>
-          Notre équipe valide ton selfie et tes photos, généralement en quelques heures. Ton profil reste invisible jusque-là.
-          <br><button type="button" data-act="simulate">Simuler la validation (démo)</button>
+          Ton profil sera visible après validation.
+          <br><button type="button" data-act="simulate">Valider (démo)</button>
         </span>
       </div>`}
 
-    <p class="eyebrow" style="margin-bottom:12px">Aperçu · comme les autres te voient</p>
+    <p class="eyebrow" style="margin-bottom:12px">Aperçu</p>
     <article class="card">
       <div class="card-photo portrait" style="--a:#2E2822;--b:#9C8466">
         ${main ? `<img src="${esc(main)}" alt="Ta photo principale">` : ''}
         <div class="card-id">
           <h2>${esc(u.firstName)} <span class="age">${age ?? ''}</span>${verified ? `<span class="verified" title="Profil vérifié">${ICON.verified}</span>` : ''}</h2>
-          <p>${verified ? 'Profil vérifié' : 'En attente de vérification'}</p>
+          ${verified ? '' : '<p>En attente</p>'}
         </div>
       </div>
       <div class="card-body">
         <div class="chips">
-          ${intention ? `<span class="chip accent">${ICON.heart}${esc(intention.label)}</span>` : ''}
-          ${s.showDistance ? `<span class="chip">${ICON.pin}Distance arrondie</span>` : ''}
+          ${intention ? `<span class="chip accent">${esc(intention.label)}</span>` : ''}
         </div>
         <div class="prompt">
           <p class="eyebrow">${esc(u.prompt)}</p>
@@ -55,7 +54,7 @@ function render() {
         </div>
         ${u.interests?.length ? `
           <div class="prompt">
-            <p class="eyebrow">Centres d’intérêt</p>
+            <p class="eyebrow">Intérêts</p>
             <div class="chips">${u.interests.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
           </div>` : ''}
         ${others.length ? `
@@ -68,26 +67,24 @@ function render() {
 
     <p class="eyebrow" style="margin-top:32px">Confidentialité</p>
     <div class="group">
-      ${toggle('discreet', ICON.eyeOff, 'Mode discret', 'Titre et notifications neutres', s.discreet)}
-      ${toggle('showDistance', ICON.pin, 'Afficher ma distance', 'Toujours arrondie, jamais exacte', s.showDistance)}
-      ${toggle('paused', ICON.pause, 'Mettre mon profil en pause', 'Tu deviens invisible, tes conversations restent', s.paused)}
+      ${toggle('discreet', 'Mode discret', s.discreet)}
+      ${toggle('showDistance', 'Afficher ma distance', s.showDistance)}
+      ${toggle('paused', 'Profil en pause', s.paused)}
     </div>
 
     <p class="eyebrow" style="margin-top:28px">Compte</p>
     <div class="group">
-      <button class="item" type="button" data-act="edit">${ICON.edit}<span class="item-main">Modifier mon profil</span><span class="chev">${ICON.chevR}</span></button>
-      <button class="item" type="button" data-act="logout">${ICON.logout}<span class="item-main">Se déconnecter</span></button>
-      <button class="item danger" type="button" data-act="delete">${ICON.trash}<span class="item-main">Supprimer mon compte<small>Toutes tes données sont effacées</small></span></button>
+      <button class="item" type="button" data-act="edit"><span class="item-main">Modifier le profil</span><span class="chev">${ICON.chevR}</span></button>
+      <button class="item" type="button" data-act="logout"><span class="item-main">Déconnexion</span></button>
+      <button class="item danger" type="button" data-act="delete"><span class="item-main">Supprimer le compte</span></button>
     </div>
 
-    <p class="center small muted" style="margin-top:32px">Inscrit depuis le ${new Date(u.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
   `;
 }
 
-function toggle(key, icon, label, hint, on) {
+function toggle(key, label, on) {
   return `<label class="item">
-    ${icon}
-    <span class="item-main">${label}<small>${hint}</small></span>
+    <span class="item-main">${label}</span>
     <span class="switch"><input type="checkbox" data-setting="${key}" ${on ? 'checked' : ''}><span></span></span>
   </label>`;
 }
@@ -99,8 +96,7 @@ app.addEventListener('change', (e) => {
   state.settings[key] = e.target.checked;
   save(state);
   applySettings(state.settings);
-  if (key === 'showDistance') render();
-  if (key === 'paused') toast(e.target.checked ? 'Profil en pause' : 'Profil de nouveau visible');
+    if (key === 'paused') toast(e.target.checked ? 'Profil en pause' : 'Profil de nouveau visible');
 });
 
 app.addEventListener('click', (e) => {
@@ -109,7 +105,7 @@ app.addEventListener('click', (e) => {
 });
 
 const ACTIONS = {
-  edit: () => toast('La modification arrive bientôt'),
+  edit: () => toast('Bientôt disponible'),
   simulate() {
     state.verification = 'verified';
     save(state);
@@ -123,9 +119,9 @@ const ACTIONS = {
   delete() {
     const { sheet, close } = openSheet(`
       <h2 class="h2">Supprimer ton compte ?</h2>
-      <p class="muted">Ton profil, tes photos et tes conversations seront définitivement effacés. Cette action est irréversible.</p>
+      <p class="muted">Tout sera effacé définitivement.</p>
       <div class="actions">
-        <button class="btn btn-danger btn-block" type="button" id="confirm"><span>Supprimer définitivement</span>${ARROW}</button>
+        <button class="btn btn-danger btn-block" type="button" id="confirm"><span>Supprimer</span>${ARROW}</button>
         <button class="btn btn-ghost btn-block" type="button" data-close>Annuler</button>
       </div>`);
     $('#confirm', sheet).addEventListener('click', () => {

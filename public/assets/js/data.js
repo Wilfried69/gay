@@ -1,9 +1,9 @@
 // Contenus fixes de l'app. Les données des membres viendront de l'API PHP.
 
 export const INTENTIONS = [
-  { id: 'durable', label: 'Une relation durable', hint: 'Construire quelque chose à deux' },
-  { id: 'serieux', label: 'Des rencontres sérieuses', hint: 'Prendre le temps de se connaître' },
-  { id: 'amitie', label: "L'amitié d'abord", hint: 'Et voir où ça mène' },
+  { id: 'durable', label: 'Une relation durable' },
+  { id: 'serieux', label: 'Des rencontres sérieuses' },
+  { id: 'amitie', label: "L'amitié d'abord" },
 ];
 
 export const PROMPTS = [

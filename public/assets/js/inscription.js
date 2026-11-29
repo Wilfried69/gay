@@ -26,16 +26,16 @@ let stream = null;
 let selfie = null;
 
 /* ---------- Rendu ---------- */
-function header(title, sub) {
+function header(title, sub = '') {
   return `
     <div class="topbar">
       <button class="icon-btn" type="button" data-back aria-label="Retour">${ICON.back}</button>
-      <span class="eyebrow">Étape ${step} sur ${TOTAL}</span>
+      <span class="eyebrow">${step} / ${TOTAL}</span>
       <span style="width:44px" aria-hidden="true"></span>
     </div>
     <div class="steps" aria-hidden="true">${Array.from({ length: TOTAL }, (_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join('')}</div>
     <h1 class="title">${title}</h1>
-    <p class="lead muted" style="margin-top:10px">${sub}</p>`;
+    ${sub ? `<p class="lead muted" style="margin-top:10px">${sub}</p>` : ''}`;
 }
 
 function render() {
@@ -63,7 +63,7 @@ function maxBirthdate() {
 
 const VIEWS = {
   1: () => `
-    ${header('Faisons <em>connaissance</em>', 'Quelques informations pour commencer.')}
+    ${header('Faisons <em>connaissance</em>')}
     <form id="f" class="stack" style="--gap:20px;margin-top:30px" novalidate>
       <div class="field">
         <label class="label" for="firstName">Prénom</label>
@@ -72,12 +72,11 @@ const VIEWS = {
       <div class="field">
         <label class="label" for="birthdate">Date de naissance</label>
         <input class="input" id="birthdate" name="birthdate" type="date" autocomplete="bday" max="${maxBirthdate()}" required value="${esc(draft.birthdate)}">
-        <span class="hint">Seuls ton prénom et ton âge seront visibles.</span>
       </div>
       <div class="field">
         <label class="label" for="email">Email</label>
         <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" required value="${esc(draft.email)}">
-        <span class="hint">Pour te connecter, sans mot de passe. Jamais affiché.</span>
+        <span class="hint">Jamais affiché.</span>
       </div>
       <p class="error" id="err" role="alert"></p>
       <div class="step-foot"><button class="btn btn-primary btn-block" type="submit"><span>Continuer</span>${ARROW}</button></div>
@@ -85,29 +84,29 @@ const VIEWS = {
 
   /* ---------- Étape 2 : intention + présentation ---------- */
   2: () => `
-    ${header('Ce que tu <em>recherches</em>', 'Tu es mis en relation avec des hommes qui veulent la même chose.')}
+    ${header('Ce que tu <em>recherches</em>')}
     <form id="f" style="margin-top:30px" novalidate>
       <fieldset class="choices" style="border:0;padding:0;margin:0">
-        <legend class="label" style="margin-bottom:10px">Ton intention</legend>
+        <legend class="sr-only">Ton intention</legend>
         ${INTENTIONS.map((it) => `
           <label class="choice">
             <input type="radio" name="intention" value="${it.id}" ${draft.intention === it.id ? 'checked' : ''}>
             <span class="dot"></span>
-            <span><strong>${esc(it.label)}</strong><span class="muted">${esc(it.hint)}</span></span>
+            <span>${esc(it.label)}</span>
           </label>`).join('')}
       </fieldset>
 
       <div class="field" style="margin-top:28px">
-        <label class="label" for="prompt">Une question pour te présenter</label>
+        <label class="label" for="prompt">Te présenter</label>
         <select class="select" id="prompt" name="prompt">
           ${PROMPTS.map((p) => `<option ${draft.prompt === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}
         </select>
-        <textarea class="textarea" id="answer" name="answer" maxlength="200" enterkeyhint="done" placeholder="Ta réponse, en quelques mots…">${esc(draft.answer)}</textarea>
+        <textarea class="textarea" id="answer" name="answer" maxlength="200" enterkeyhint="done" placeholder="Ta réponse">${esc(draft.answer)}</textarea>
         <span class="hint" id="count">${draft.answer.length} / 200</span>
       </div>
 
       <div class="field" style="margin-top:24px">
-        <span class="label" id="int-label">Tes centres d'intérêt <span class="muted">(jusqu'à ${MAX_INTERESTS})</span></span>
+        <span class="label" id="int-label">Centres d'intérêt · ${MAX_INTERESTS} max</span>
         <div class="chips" role="group" aria-labelledby="int-label">
           ${INTERESTS.map((t) => `<button type="button" class="chip toggle" data-interest="${esc(t)}" aria-pressed="${draft.interests.includes(t)}">${esc(t)}</button>`).join('')}
         </div>
@@ -119,27 +118,24 @@ const VIEWS = {
 
   /* ---------- Étape 3 : photos ---------- */
   3: () => `
-    ${header('Tes <em>photos</em>', `${MIN_PHOTOS} photos minimum. Ton visage doit être bien visible sur la première.`)}
+    ${header('Tes <em>photos</em>', 'Deux minimum, visage visible.')}
     <div class="photo-grid" id="grid" style="margin-top:28px">${slots()}</div>
     <input type="file" id="file" accept="image/*" multiple hidden>
-    <div class="notice" style="margin-top:20px">
-      ${ICON.shield}
-      <span><strong>Chaque photo est vérifiée</strong>Pas de nudité ni de photo d'une autre personne. Les informations de localisation contenues dans tes photos sont supprimées automatiquement.</span>
-    </div>
+    <p class="fineprint">Photos vérifiées. Pas de nudité. Localisation retirée.</p>
     <div class="step-foot"><button class="btn btn-primary btn-block" id="next" type="button" ${draft.photos.length < MIN_PHOTOS ? 'disabled' : ''}><span>Continuer</span>${ARROW}</button></div>`,
 
   /* ---------- Étape 4 : vérification selfie ---------- */
   4: () => `
-    ${header('Vérifions que <em>c’est bien toi</em>', 'Un selfie avec un geste précis. Il ne sera jamais affiché sur ton profil.')}
+    ${header('<em>Vérification</em>', 'Un selfie avec ce geste. Jamais publié.')}
     <div class="gesture" style="margin-top:26px">
       <span class="g-ico" aria-hidden="true">${gesture.ico}</span>
-      <div><span class="eyebrow">Ton geste</span><strong>${esc(gesture.label)}</strong></div>
+      <strong>${esc(gesture.label)}</strong>
     </div>
     <div class="verify-stage" id="stage">
-      <div class="placeholder">${ICON.camera}<p>Place ton visage dans l’ovale, fais le geste, puis prends la photo.</p></div>
+      <div class="placeholder">${ICON.camera}</div>
     </div>
     <div id="controls">${controls('idle')}</div>
-    <p class="privacy">${ICON.lock}<span>Ce selfie est vu uniquement par notre équipe de modération, puis supprimé dès la décision.</span></p>`,
+    <p class="fineprint center">Vu par la modération uniquement, puis supprimé.</p>`,
 };
 
 function slots() {
@@ -165,14 +161,14 @@ function controls(mode) {
       return '<button class="shutter" type="button" id="shoot" aria-label="Prendre la photo"></button>';
     case 'shot':
       return `<div style="display:grid;gap:10px">
-        <button class="btn btn-primary btn-block" type="button" id="submit"><span>Envoyer pour vérification</span>${ARROW}</button>
+        <button class="btn btn-primary btn-block" type="button" id="submit"><span>Envoyer</span>${ARROW}</button>
         <button class="btn btn-ghost btn-block" type="button" id="retake">Reprendre</button>
       </div>`;
     case 'error':
-      return `<p class="error" style="margin-bottom:12px">Caméra indisponible. Autorise l’accès à la caméra, ou ouvre Alcôve sur ton téléphone.</p>
+      return `<p class="error" style="margin-bottom:12px">Caméra indisponible.</p>
         <div style="display:grid;gap:10px">
           <button class="btn btn-primary btn-block" type="button" id="start">Réessayer</button>
-          <button class="btn btn-link btn-block" type="button" id="demo">Continuer sans caméra (démo)</button>
+          <button class="btn btn-link btn-block" type="button" id="demo">Passer (démo)</button>
         </div>`;
     default:
       return '<button class="btn btn-primary btn-block" type="button" id="start"><span>Activer la caméra</span>${ARROW}</button>';
@@ -192,9 +188,9 @@ const BIND = {
       const err = $('#err');
       if (firstName.length < 2) return fail(err, 'Indique ton prénom.', f.firstName);
       if (age === null) return fail(err, 'Indique ta date de naissance.', f.birthdate);
-      if (age < 18) return fail(err, 'Alcôve est réservé aux personnes majeures.', f.birthdate);
+      if (age < 18) return fail(err, 'Réservé aux majeurs.', f.birthdate);
       if (age > 99) return fail(err, 'Vérifie ta date de naissance.', f.birthdate);
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(err, 'Cette adresse email ne semble pas valide.', f.email);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(err, 'Email invalide.', f.email);
       Object.assign(draft, { firstName, birthdate, email });
       step = 2; render();
     });
@@ -218,8 +214,8 @@ const BIND = {
       const err = $('#err');
       const intention = f.intention.value;
       const answer = f.answer.value.trim();
-      if (!intention) return fail(err, 'Choisis ce que tu recherches.');
-      if (answer.length < 10) return fail(err, 'Écris au moins une phrase pour te présenter.', f.answer);
+      if (!intention) return fail(err, 'Choisis une intention.');
+      if (answer.length < 10) return fail(err, 'Une phrase au moins.', f.answer);
       Object.assign(draft, {
         intention, answer,
         prompt: f.prompt.value,
