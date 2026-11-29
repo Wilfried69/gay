@@ -265,6 +265,7 @@ function openQuestion() {
     <label class="sr-only" for="q-answer">Votre réponse</label>
     <textarea class="textarea" id="q-answer" maxlength="200" placeholder="Votre réponse…"></textarea>
     <span class="hint" id="q-count">0 / 200</span>
+    <p class="fineprint private">${ICON.lock}<span>Seul ${esc(m.firstName)} verra votre réponse.</span></p>
     <div class="actions">
       <button class="btn btn-primary btn-block" type="button" id="q-send" disabled><span>Envoyer avec mon intérêt</span>${ARROW}</button>
       <button class="btn btn-link btn-block" type="button" id="q-skip">Envoyer sans répondre</button>

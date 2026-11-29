@@ -801,3 +801,5 @@ body:has(.composer) .toast { bottom: calc(var(--safe-b) + 84px); }
 .answers .eyebrow + .answer { border-top: 0; }
 .answer-who { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--neon); }
 .answer-text { display: block; margin-top: 4px; font: italic 400 1.15rem/1.35 var(--serif); }
+.private { display: flex; align-items: center; gap: 8px; }
+.private svg { width: 14px; height: 14px; flex: none; color: var(--neon); }

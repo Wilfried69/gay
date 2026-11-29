@@ -110,6 +110,7 @@ function answersBlock() {
   return `
     <div class="answers">
       <p class="eyebrow">Réponses reçues · ${list.length}</p>
+      <p class="fineprint private" style="margin:0 0 6px">${ICON.lock}<span>Visibles par vous seul.</span></p>
       ${list.map((x) => `
         <a class="answer" href="membre.html?id=${encodeURIComponent(x.id)}">
           <span class="answer-who">${esc(x.firstName)}, ${x.age}</span>
