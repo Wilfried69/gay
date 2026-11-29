@@ -37,7 +37,7 @@ export const MEMBERS = {
     firstName: 'Maxime',
     age: 29,
     city: 'Lyon',
-    distanceKm: 3, // toujours arrondie côté serveur
+    district: '6e', // arrondissement : pas de distance affichée
     verified: true,
     intention: 'durable',
     position: 'Actif',

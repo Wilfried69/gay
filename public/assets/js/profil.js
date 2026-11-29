@@ -68,7 +68,6 @@ function render() {
     <p class="eyebrow" style="margin-top:32px">Confidentialité</p>
     <div class="group">
       ${toggle('discreet', 'Mode discret', s.discreet)}
-      ${toggle('showDistance', 'Afficher ma distance', s.showDistance)}
       ${toggle('paused', 'Profil en pause', s.paused)}
     </div>
 

@@ -13,7 +13,7 @@ const KEY = 'solaire:v1';
 const DEFAULTS = {
   user: null,               // { firstName, birthdate, email, intention, bio, prompt, interests, photos: [thumb] }
   verification: 'none',     // none | pending | verified | rejected
-  settings: { discreet: false, showDistance: true, paused: false },
+  settings: { discreet: false, paused: false },
 };
 
 export function load() {

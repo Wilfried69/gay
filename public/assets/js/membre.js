@@ -34,7 +34,7 @@ function render() {
         ${photo(p1, '', `Photo de ${m.firstName}`)}
         <div class="m-id">
           <h1>${esc(m.firstName)} <span class="age">${m.age}</span>${m.verified ? `<span class="verified" title="Profil vérifié">${ICON.verified}</span>` : ''}</h1>
-          <p>${esc(m.city)} · à ${m.distanceKm} km</p>
+          <p>${esc(m.city)}${m.district ? ` ${esc(m.district)}` : ''}</p>
         </div>
       </section>
 
