@@ -3,7 +3,16 @@ const s = (body, vb = '0 0 24 24') =>
   `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">${body}</svg>`;
 
 export const ICON = {
-  mark: `<svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true"><clipPath id="pmf"><rect width="200" height="200"/></clipPath><g clip-path="url(#pmf)"><rect width="200" height="200" fill="#0A0A0A"/><defs><clipPath id="pm"><circle cx="100" cy="98" r="72"/></clipPath></defs><circle cx="100" cy="98" r="72" fill="#DFFF1F"/><g fill="#0A0A0A"><circle cx="80" cy="88" r="20"/><rect x="37" y="114.4" width="86" height="80" rx="30"/></g><g fill="none" stroke="#DFFF1F" stroke-width="12" clip-path="url(#pm)"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g><g fill="#0A0A0A"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g></g></svg>`,
+  mark: `<svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#0A0A0A"/><defs><clipPath id="pma"><rect x="0" y="0" width="200" height="146"/></clipPath><clipPath id="pms"><circle cx="100" cy="98" r="72"/></clipPath></defs>
+  <g clip-path="url(#pma)">
+    <circle cx="100" cy="100" r="64" fill="#DFFF1F"/>
+    <g transform="translate(11.111111111111114 12.8888888888889) scale(0.8888888888888888)">
+      <g fill="#0A0A0A"><circle cx="80" cy="88" r="20"/><rect x="37" y="114.4" width="86" height="80" rx="30"/></g>
+      <g fill="none" stroke="#DFFF1F" stroke-width="12" clip-path="url(#pms)"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g>
+      <g fill="#0A0A0A"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g>
+    </g>
+  </g>
+  <rect x="24" y="144.5" width="152" height="3" fill="#DFFF1F"/></svg>`,
   today: s('<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'),
   chat: s('<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/>'),
   user: s('<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>'),

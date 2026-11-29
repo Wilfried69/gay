@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0A0A0A"/><clipPath id="f"><rect x="20" y="20" width="160" height="160"/></clipPath><g clip-path="url(#f)"><g transform="translate(20 20) scale(.8)"><defs><clipPath id="m"><circle cx="100" cy="98" r="72"/></clipPath></defs><circle cx="100" cy="98" r="72" fill="#DFFF1F"/><g fill="#0A0A0A"><circle cx="80" cy="88" r="20"/><rect x="37" y="114.4" width="86" height="80" rx="30"/></g><g fill="none" stroke="#DFFF1F" stroke-width="12" clip-path="url(#m)"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g><g fill="#0A0A0A"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0A0A0A"/><g transform="translate(20 20) scale(.8)"><defs><clipPath id="ma"><rect x="0" y="0" width="200" height="146"/></clipPath><clipPath id="ms"><circle cx="100" cy="98" r="72"/></clipPath></defs>
+  <g clip-path="url(#ma)">
+    <circle cx="100" cy="100" r="64" fill="#DFFF1F"/>
+    <g transform="translate(11.111111111111114 12.8888888888889) scale(0.8888888888888888)">
+      <g fill="#0A0A0A"><circle cx="80" cy="88" r="20"/><rect x="37" y="114.4" width="86" height="80" rx="30"/></g>
+      <g fill="none" stroke="#DFFF1F" stroke-width="12" clip-path="url(#ms)"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g>
+      <g fill="#0A0A0A"><circle cx="118" cy="80" r="21"/><rect x="72.85" y="107.72" width="90.3" height="84" rx="31.5"/></g>
+    </g>
+  </g>
+  <rect x="24" y="144.5" width="152" height="3" fill="#DFFF1F"/></g></svg>
